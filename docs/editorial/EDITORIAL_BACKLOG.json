@@ -1,0 +1,2195 @@
+{
+  "version": "1.0",
+  "generatedFrom": "EDITORIAL_AUDIT.json",
+  "items": [
+    {
+      "id": "TC-ED-001",
+      "articleId": "TC-A-001",
+      "currentTitle": "Why Distributed Systems Remain Hard to Diagnose",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2020-01-04-quantum-computings-promise-depends-on-the-problem.md",
+      "url": "/posts/2020-01-04-quantum-computings-promise-depends-on-the-problem",
+      "currentScore": 81,
+      "editorialAction": "MINOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TECHNICAL_ARTICLE",
+      "technicalDomain": "Distributed Systems",
+      "priority": "P1",
+      "status": "READY_FOR_REVISION",
+      "editorialObjective": "Separate trace mechanics from architectural implications; check sampling and clock caveats.",
+      "identifiedWeaknesses": "Trace diagnosis is detailed and sourced; the hypothetical order incident overlaps the observability essay.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Why Distributed Systems Remain Hard to Diagnose”: Separate trace mechanics from architectural implications; check sampling and clock caveats.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “Detection is the start of diagnosis”, “The trace is a map of recorded operations”, “A slow order, investigated without a shortcut”, “OpenTelemetry standardizes the evidence pipeline” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Separate trace mechanics from architectural implications; check sampling and clock caveats.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "OpenTelemetry trace data model; W3C Trace Context; Google SRE monitoring chapter.",
+        "Original protocol specifications; Google SRE and AWS Builders Library engineering accounts; OpenTelemetry specifications.",
+        "https://sre.google/sre-book/monitoring-distributed-systems/",
+        "https://opentelemetry.io/docs/specs/otel/trace/data-model/",
+        "https://www.w3.org/TR/trace-context/"
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [
+        "Observability in Microservices: Beyond the Data: From 2026-03-08: trace context at trust boundaries; head versus tail sampling and added state cost; distinction between Collector health and instrumentation coverage."
+      ],
+      "dependencies": [
+        "Consolidation TC-CG-01",
+        "Technical review"
+      ],
+      "estimatedComplexity": "Small",
+      "acceptanceCriteria": [
+        "Demonstrate: Map every claimed diagnosis step to a specific trace, metric or log signal.",
+        "Demonstrate: Show the effect of a missing span and of head sampling on the hypothetical order trace.",
+        "Demonstrate: Separate local connection acquisition from remote partner processing in the decision table.",
+        "Separate trace mechanics from architectural implications; check sampling and clock caveats.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 11 explicit external links and 1973 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Map every claimed diagnosis step to a specific trace, metric or log signal.",
+        "Show the effect of a missing span and of head sampling on the hypothetical order trace.",
+        "Separate local connection acquisition from remote partner processing in the decision table."
+      ]
+    },
+    {
+      "id": "TC-ED-004",
+      "articleId": "TC-A-004",
+      "currentTitle": "Comunicação entre stakeholders técnicos e de negócio",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2020-02-04-stakeholders-communication-challenge.md",
+      "url": "/posts/2020-02-04-stakeholders-communication-challenge",
+      "currentScore": 40,
+      "editorialAction": "REWRITE",
+      "currentPublicationType": "article",
+      "targetPublicationType": "ENGINEERING_PERSPECTIVE",
+      "technicalDomain": "Engineering Practice",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Replace generic practices with a concrete requirements ambiguity and decision record.",
+      "identifiedWeaknesses": "Requirements-communication checklist and invented transfer example lack evidence, but domain-language issue is valuable.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Comunicação entre stakeholders técnicos e de negócio”: Replace generic practices with a concrete requirements ambiguity and decision record.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “Fatores que Contribuem para o Desafio”, “Lacunas de Comunicação”, “Requisitos Vagos”, “Necessidades em Evolução” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Replace generic practices with a concrete requirements ambiguity and decision record.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Original domain-driven design and requirements-engineering literature.",
+        "Original research on the named practice; official framework documentation; authentic implementation reports."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Large",
+      "acceptanceCriteria": [
+        "Demonstrate: Rewrite the money-transfer example as a labeled hypothetical requirement with preconditions and failure paths.",
+        "Demonstrate: Compare a user story, a use case and a domain vocabulary on the same ambiguity.",
+        "Demonstrate: Specify how a stakeholder would verify the resulting acceptance criteria.",
+        "Replace generic practices with a concrete requirements ambiguity and decision record.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 993 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Rewrite the money-transfer example as a labeled hypothetical requirement with preconditions and failure paths.",
+        "Compare a user story, a use case and a domain vocabulary on the same ambiguity.",
+        "Specify how a stakeholder would verify the resulting acceptance criteria."
+      ]
+    },
+    {
+      "id": "TC-ED-006",
+      "articleId": "TC-A-006",
+      "currentTitle": "PostgreSQL vs MySQL: Benefícios e Contras de Cada Um",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2020-03-08-postgres-vs-mysql-benefits.md",
+      "url": "/posts/2020-03-08-postgres-vs-mysql-benefits",
+      "currentScore": 39,
+      "editorialAction": "REWRITE",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TECHNICAL_SURVEY",
+      "technicalDomain": "Computing Infrastructure",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Build a versioned capability matrix and reproducible query examples.",
+      "identifiedWeaknesses": "PostgreSQL/MySQL comparison is unsourced and does not pin versions or workload assumptions.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “PostgreSQL vs MySQL: Benefícios e Contras de Cada Um”: Build a versioned capability matrix and reproducible query examples.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review the lead and closing recommendation for claims to keep or remove.",
+      "requiredTechnicalChanges": "Build a versioned capability matrix and reproducible query examples.",
+      "requiredResearch": "Define the scope and source-selection rules for PostgreSQL vs MySQL: Benefícios e Contras de Cada Um; compare approaches on declared axes; record exclusions and unresolved disagreements.",
+      "primarySourcesToInvestigate": [
+        "PostgreSQL and MySQL official manuals for the pinned releases.",
+        "Official product/version documentation; relevant RFCs or JDK specifications; original engineering measurements."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "Define the scope and source-selection rules for PostgreSQL vs MySQL: Benefícios e Contras de Cada Um; compare approaches on declared axes; record exclusions and unresolved disagreements.",
+      "requiredVisualsAndCode": "Source-selection table and versioned comparison matrix.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Large",
+      "acceptanceCriteria": [
+        "Demonstrate: Pin PostgreSQL and MySQL release lines before comparing behavior.",
+        "Demonstrate: Choose a transaction, indexing and JSON-query workload and document the schema.",
+        "Demonstrate: Mark configuration-dependent behavior instead of declaring a universal winner.",
+        "Build a versioned capability matrix and reproducible query examples.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 654 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Pin PostgreSQL and MySQL release lines before comparing behavior.",
+        "Choose a transaction, indexing and JSON-query workload and document the schema.",
+        "Mark configuration-dependent behavior instead of declaring a universal winner."
+      ]
+    },
+    {
+      "id": "TC-ED-007",
+      "articleId": "TC-A-007",
+      "currentTitle": "Serverless Functions: vantagens e desafios",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2020-04-04-serverless-pros-cons.md",
+      "url": "/posts/2020-04-04-serverless-pros-cons",
+      "currentScore": 51,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TECHNICAL_ARTICLE",
+      "technicalDomain": "Computing Infrastructure",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Choose one event workload and compare concrete runtime limits.",
+      "identifiedWeaknesses": "Serverless benefits and limits are generic; cold starts, quotas and billing lack platform-specific evidence.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Serverless Functions: vantagens e desafios”: Choose one event workload and compare concrete runtime limits.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “O que é Serverless Function?”, “Benefícios das Serverless Functions”, “Malefícios das Serverless Functions” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Choose one event workload and compare concrete runtime limits.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Official provider function quotas, billing and event-delivery contracts.",
+        "Official product/version documentation; relevant RFCs or JDK specifications; original engineering measurements."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Select a named provider and runtime, then record timeout, concurrency and payload limits.",
+        "Demonstrate: Trace one event through retries, duplicate delivery and idempotency requirements.",
+        "Demonstrate: Show a cost model with invocation, duration and idle-capacity assumptions.",
+        "Choose one event workload and compare concrete runtime limits.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 669 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Select a named provider and runtime, then record timeout, concurrency and payload limits.",
+        "Trace one event through retries, duplicate delivery and idempotency requirements.",
+        "Show a cost model with invocation, duration and idle-capacity assumptions."
+      ]
+    },
+    {
+      "id": "TC-ED-008",
+      "articleId": "TC-A-008",
+      "currentTitle": "JVM vs GraalVM: diferenças de execução",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2020-04-08-jvm_vs_graalvm_differences.md",
+      "url": "/posts/2020-04-08-jvm_vs_graalvm_differences",
+      "currentScore": 41,
+      "editorialAction": "REWRITE",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TECHNICAL_ARTICLE",
+      "technicalDomain": "Computing Infrastructure",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Correct execution-model taxonomy and benchmark only defined workloads.",
+      "identifiedWeaknesses": "JVM/GraalVM comparison conflates a runtime, JIT and native-image deployment and asserts performance without benchmarks.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “JVM vs GraalVM: diferenças de execução”: Correct execution-model taxonomy and benchmark only defined workloads.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “1. Origem e Objetivo”, “2. Linguagens Suportadas”, “3. Compilação Just-In-Time (JIT) vs AOT (Ahead-Of-Time)”, “4. Performance e Otimizações” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Correct execution-model taxonomy and benchmark only defined workloads.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "OpenJDK/Oracle JDK and GraalVM official documentation.",
+        "Official product/version documentation; relevant RFCs or JDK specifications; original engineering measurements."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Large",
+      "acceptanceCriteria": [
+        "Demonstrate: Distinguish HotSpot JVM execution, GraalVM JIT and Native Image ahead-of-time deployment.",
+        "Demonstrate: Verify startup, steady-state and memory claims under one pinned JDK and workload.",
+        "Demonstrate: Document reflection and dynamic-proxy configuration needed by the example.",
+        "Correct execution-model taxonomy and benchmark only defined workloads.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 1425 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Distinguish HotSpot JVM execution, GraalVM JIT and Native Image ahead-of-time deployment.",
+        "Verify startup, steady-state and memory claims under one pinned JDK and workload.",
+        "Document reflection and dynamic-proxy configuration needed by the example."
+      ]
+    },
+    {
+      "id": "TC-ED-013",
+      "articleId": "TC-A-013",
+      "currentTitle": "LeetCode em entrevistas técnicas: limites",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2020-09-04-leetcode-do-not-work.md",
+      "url": "/posts/2020-09-04-leetcode-do-not-work",
+      "currentScore": 51,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "ENGINEERING_PERSPECTIVE",
+      "technicalDomain": "Engineering Practice",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Specify job criteria, alternatives and validity limits.",
+      "identifiedWeaknesses": "Interview-puzzle critique has a coherent thesis but repeats limitations and has no hiring-outcome evidence.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “LeetCode em entrevistas técnicas: limites”: Specify job criteria, alternatives and validity limits.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “Riscos e limites”, “Riscos e limites”, “Riscos e limites” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Specify job criteria, alternatives and validity limits.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Peer-reviewed hiring and job-sample validity research.",
+        "Original research on the named practice; official framework documentation; authentic implementation reports."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Define the software-engineering abilities the interview is meant to measure.",
+        "Demonstrate: Compare a timed puzzle with a job-sample task using the same scoring rubric.",
+        "Demonstrate: Separate personal judgment from measured predictive-validity research.",
+        "Specify job criteria, alternatives and validity limits.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 1114 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Define the software-engineering abilities the interview is meant to measure.",
+        "Compare a timed puzzle with a job-sample task using the same scoring rubric.",
+        "Separate personal judgment from measured predictive-validity research."
+      ]
+    },
+    {
+      "id": "TC-ED-015",
+      "articleId": "TC-A-015",
+      "currentTitle": "Internet das Coisas com Java",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2020-11-04-internet-das-coisas-com-java.md",
+      "url": "/posts/2020-11-04-internet-das-coisas-com-java",
+      "currentScore": 52,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TUTORIAL",
+      "technicalDomain": "Computing Infrastructure",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Make the sample executable and specify protocol and hardware assumptions.",
+      "identifiedWeaknesses": "Java IoT article includes code but omits versions, build steps, failure cases and device constraints.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Internet das Coisas com Java”: Make the sample executable and specify protocol and hardware assumptions.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “Aplicações práticas”, “Exemplo: Monitoramento de Temperatura com Java”, “1. Configuração do Ambiente”, “2. Código do Sensor de Temperatura” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Make the sample executable and specify protocol and hardware assumptions.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Official JDK, device SDK and transport protocol documentation.",
+        "Official product/version documentation; relevant RFCs or JDK specifications; original engineering measurements."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Provide a buildable repository or complete source for the sensor and server.",
+        "Demonstrate: Pin JDK, board or simulator, transport protocol and library versions.",
+        "Demonstrate: Demonstrate reconnection, malformed readings and device-credential handling.",
+        "Make the sample executable and specify protocol and hardware assumptions.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 886 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Provide a buildable repository or complete source for the sensor and server.",
+        "Pin JDK, board or simulator, transport protocol and library versions.",
+        "Demonstrate reconnection, malformed readings and device-credential handling."
+      ]
+    },
+    {
+      "id": "TC-ED-022",
+      "articleId": "TC-A-022",
+      "currentTitle": "Refatoração de código: práticas e exemplos",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2021-04-04-best-practices-for-code-refactoring.md",
+      "url": "/posts/2021-04-04-best-practices-for-code-refactoring",
+      "currentScore": 52,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TUTORIAL",
+      "technicalDomain": "Software Engineering",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Create a compiling example with characterization tests and incremental commits.",
+      "identifiedWeaknesses": "Refactoring advice and Java examples have a useful practical direction but no verified before/after behavior.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Refatoração de código: práticas e exemplos”: Create a compiling example with characterization tests and incremental commits.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “1. Mantenha os Testes”, “2. Refatore em Pequenos Passos”, “3. Não Faça Mudanças Desnecessárias”, “4. Aplicar os Princípios de Design de Software” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Create a compiling example with characterization tests and incremental commits.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Original refactoring literature and Java language/tool documentation.",
+        "Original research on the named practice; official framework documentation; authentic implementation reports."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Choose one Java method with a real code smell and compile its before state.",
+        "Demonstrate: Write characterization tests before each small refactor.",
+        "Demonstrate: Show how behavior and public API remain stable across the steps.",
+        "Create a compiling example with characterization tests and incremental commits.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 945 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Choose one Java method with a real code smell and compile its before state.",
+        "Write characterization tests before each small refactor.",
+        "Show how behavior and public API remain stable across the steps."
+      ]
+    },
+    {
+      "id": "TC-ED-023",
+      "articleId": "TC-A-023",
+      "currentTitle": "Avaliando soluções de blockchain na BMW",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2021-05-04-evaluating-the-feasibility-of-blockchain-solutions.md",
+      "url": "/posts/2021-05-04-evaluating-the-feasibility-of-blockchain-solutions",
+      "currentScore": 41,
+      "editorialAction": "REWRITE",
+      "currentPublicationType": "article",
+      "targetPublicationType": "CASE_STUDY",
+      "technicalDomain": "Cybersecurity",
+      "priority": "P1",
+      "status": "DATA_REQUIRED",
+      "editorialObjective": "Keep unpublished until author supplies authentic constraints, artifacts and outcomes.",
+      "identifiedWeaknesses": "Draft BMW blockchain assessment claims methodology and outcomes without linked primary project evidence.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Avaliando soluções de blockchain na BMW”: Keep unpublished until author supplies authentic constraints, artifacts and outcomes.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “Resumo”, “O que é o blockchain ?”, “Sobre as tecnologias utilizadas”, “Ethereum” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Keep unpublished until author supplies authentic constraints, artifacts and outcomes.",
+      "requiredResearch": "Obtain consent and authentic design records; reconstruct context, constraints, alternatives, decisions and observed outcomes; label any unavailable data.",
+      "primarySourcesToInvestigate": [
+        "BMW/project primary records and original AWS QLDB/Ethereum documentation.",
+        "NIST or relevant official security standards; vendor advisories; original protocol specifications."
+      ],
+      "requiredEvidence": "Author-verified implementation artifacts, constraints, decision records and observed outcomes; otherwise reclassify or leave unpublished.",
+      "requiredDatasets": "Authentic project records if available; redact confidential material with an explicit omission note.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "Obtain consent and authentic design records; reconstruct context, constraints, alternatives, decisions and observed outcomes; label any unavailable data.",
+      "requiredVisualsAndCode": "Verified system boundary diagram and decision timeline; no invented metrics.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Author-supplied authentic implementation evidence"
+      ],
+      "estimatedComplexity": "Research-intensive",
+      "acceptanceCriteria": [
+        "Demonstrate: Request BMW/project records, author identity and permission to describe the work.",
+        "Demonstrate: Separate actual evaluation data from explanatory Ethereum and QLDB background.",
+        "Demonstrate: If decision records or outcomes are unavailable, remove case-study claims and reclassify.",
+        "Keep unpublished until author supplies authentic constraints, artifacts and outcomes.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "Author verifies context, decisions and observed outcomes; no simulated case results.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 2129 words; source presence alone does not verify accuracy. Keep unpublished until the publication gate is met.",
+      "openQuestions": [
+        "Which original author can verify the implementation and share records?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Request BMW/project records, author identity and permission to describe the work.",
+        "Separate actual evaluation data from explanatory Ethereum and QLDB background.",
+        "If decision records or outcomes are unavailable, remove case-study claims and reclassify."
+      ]
+    },
+    {
+      "id": "TC-ED-026",
+      "articleId": "TC-A-026",
+      "currentTitle": "Descontinuação de serviços AWS: como reagir",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2021-08-04-deprecation-services-challenges-and-strategies.md",
+      "url": "/posts/2021-08-04-deprecation-services-challenges-and-strategies",
+      "currentScore": 52,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TECHNICAL_NOTE",
+      "technicalDomain": "Computing Infrastructure",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Choose one documented deprecation and trace dependency inventory to migration.",
+      "identifiedWeaknesses": "AWS service-deprecation checklist names real operational concerns but no specific API or migration path.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Descontinuação de serviços AWS: como reagir”: Choose one documented deprecation and trace dependency inventory to migration.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “1. Interrupção nas operações e planejamento estratégico”, “2. Custos adicionais com migração e adaptação”, “3. Impacto na produtividade da equipe”, “4. Risco de perda de dados e downtime” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Choose one documented deprecation and trace dependency inventory to migration.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "AWS deprecation notice, service API documentation and migration guide.",
+        "Official product/version documentation; relevant RFCs or JDK specifications; original engineering measurements."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Identify one specific AWS deprecation notice and exact end-of-support date from official documentation.",
+        "Demonstrate: List API consumers, data formats and operational dependencies.",
+        "Demonstrate: Lay out migration verification, rollback and customer-communication steps.",
+        "Choose one documented deprecation and trace dependency inventory to migration.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 829 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Identify one specific AWS deprecation notice and exact end-of-support date from official documentation.",
+        "List API consumers, data formats and operational dependencies.",
+        "Lay out migration verification, rollback and customer-communication steps."
+      ]
+    },
+    {
+      "id": "TC-ED-027",
+      "articleId": "TC-A-027",
+      "currentTitle": "Código e complexidade: como manter o controle",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2021-08-08-code_is_not_the_problem_controling_complexity_is.md",
+      "url": "/posts/2021-08-08-code_is_not_the_problem_controling_complexity_is",
+      "currentScore": 53,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "ENGINEERING_PERSPECTIVE",
+      "technicalDomain": "Software Architecture",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Build a decision model with change coupling and counterexamples.",
+      "identifiedWeaknesses": "Complexity article identifies coupling and change cost but asserts remedies as universal best practices.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Código e complexidade: como manter o controle”: Build a decision model with change coupling and counterexamples.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “O que é complexidade de software?”, “Como a complexidade afeta o desenvolvimento de software?”, “Causas da complexidade”, “1. Falta de Planejamento” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Build a decision model with change coupling and counterexamples.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Original software architecture and maintainability research.",
+        "Original research on the named practice; official framework documentation; authentic implementation reports."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Define complexity as separate code, coordination and runtime costs.",
+        "Demonstrate: Use a change scenario to expose coupling between modules.",
+        "Demonstrate: Offer a counterexample where an abstraction or service split reduces total cost.",
+        "Build a decision model with change coupling and counterexamples.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 1309 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Define complexity as separate code, coordination and runtime costs.",
+        "Use a change scenario to expose coupling between modules.",
+        "Offer a counterexample where an abstraction or service split reduces total cost."
+      ]
+    },
+    {
+      "id": "TC-ED-028",
+      "articleId": "TC-A-028",
+      "currentTitle": "MongoDB vs Couchbase: Prós e Contras",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2021-08-16-mongodb_vs_couchbase_pros_and_cons.md",
+      "url": "/posts/2021-08-16-mongodb_vs_couchbase_pros_and_cons",
+      "currentScore": 39,
+      "editorialAction": "REWRITE",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TECHNICAL_SURVEY",
+      "technicalDomain": "Computing Infrastructure",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Define comparison axes and verify current product documentation.",
+      "identifiedWeaknesses": "MongoDB/Couchbase comparison lacks product versions, workload, consistency model and sources.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “MongoDB vs Couchbase: Prós e Contras”: Define comparison axes and verify current product documentation.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “MongoDB”, “Couchbase” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Define comparison axes and verify current product documentation.",
+      "requiredResearch": "Define the scope and source-selection rules for MongoDB vs Couchbase: Prós e Contras; compare approaches on declared axes; record exclusions and unresolved disagreements.",
+      "primarySourcesToInvestigate": [
+        "MongoDB and Couchbase official versioned manuals.",
+        "Official product/version documentation; relevant RFCs or JDK specifications; original engineering measurements."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "Define the scope and source-selection rules for MongoDB vs Couchbase: Prós e Contras; compare approaches on declared axes; record exclusions and unresolved disagreements.",
+      "requiredVisualsAndCode": "Source-selection table and versioned comparison matrix.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Large",
+      "acceptanceCriteria": [
+        "Demonstrate: Pin MongoDB and Couchbase release lines and licensing/deployment assumptions.",
+        "Demonstrate: Compare query model, indexing, consistency and failure behavior using official docs.",
+        "Demonstrate: Specify a workload before discussing latency or throughput.",
+        "Define comparison axes and verify current product documentation.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 669 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Pin MongoDB and Couchbase release lines and licensing/deployment assumptions.",
+        "Compare query model, indexing, consistency and failure behavior using official docs.",
+        "Specify a workload before discussing latency or throughput."
+      ]
+    },
+    {
+      "id": "TC-ED-034",
+      "articleId": "TC-A-034",
+      "currentTitle": "Zero Trust: Uma Abordagem de Segurança em Evolução",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2022-02-04-zero_trust.md",
+      "url": "/posts/2022-02-04-zero_trust",
+      "currentScore": 51,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TECHNICAL_ARTICLE",
+      "technicalDomain": "Cybersecurity",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Model one access path and map controls to NIST guidance.",
+      "identifiedWeaknesses": "Zero Trust principles are relevant but treated as generic advice without identity, policy or enforcement design.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Zero Trust: Uma Abordagem de Segurança em Evolução”: Model one access path and map controls to NIST guidance.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review the lead and closing recommendation for claims to keep or remove.",
+      "requiredTechnicalChanges": "Model one access path and map controls to NIST guidance.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "NIST SP 800-207 and applicable identity protocol specifications.",
+        "NIST or relevant official security standards; vendor advisories; original protocol specifications."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Draw identity, device, policy decision and enforcement boundaries for one access request.",
+        "Demonstrate: Map each control to NIST SP 800-207 concepts and explain residual trust.",
+        "Demonstrate: Test an expired token, compromised device and service-to-service access path.",
+        "Model one access path and map controls to NIST guidance.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 619 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Draw identity, device, policy decision and enforcement boundaries for one access request.",
+        "Map each control to NIST SP 800-207 concepts and explain residual trust.",
+        "Test an expired token, compromised device and service-to-service access path."
+      ]
+    },
+    {
+      "id": "TC-ED-036",
+      "articleId": "TC-A-036",
+      "currentTitle": "Redis vs Memcached: Compreendendo as Diferenças",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2022-03-08-redis-vs-memcached-understanding-the-differences.md",
+      "url": "/posts/2022-03-08-redis-vs-memcached-understanding-the-differences",
+      "currentScore": 52,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TECHNICAL_SURVEY",
+      "technicalDomain": "Computing Infrastructure",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Verify persistence and eviction behavior against current docs; benchmark only if claimed.",
+      "identifiedWeaknesses": "Redis/Memcached comparison has useful feature axes but unqualified performance claims and no versions.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Redis vs Memcached: Compreendendo as Diferenças”: Verify persistence and eviction behavior against current docs; benchmark only if claimed.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “O que é Cache?”, “O que é o Redis?”, “O que é o Memcached?”, “Principais Diferenças entre Redis e Memcached” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Verify persistence and eviction behavior against current docs; benchmark only if claimed.",
+      "requiredResearch": "Define the scope and source-selection rules for Redis vs Memcached: Compreendendo as Diferenças; compare approaches on declared axes; record exclusions and unresolved disagreements.",
+      "primarySourcesToInvestigate": [
+        "Redis and Memcached official manuals and release notes.",
+        "Official product/version documentation; relevant RFCs or JDK specifications; original engineering measurements."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "Define the scope and source-selection rules for Redis vs Memcached: Compreendendo as Diferenças; compare approaches on declared axes; record exclusions and unresolved disagreements.",
+      "requiredVisualsAndCode": "Source-selection table and versioned comparison matrix.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Pin Redis and Memcached versions and supported persistence modes.",
+        "Demonstrate: Separate cache-only operation from Redis-as-database claims.",
+        "Demonstrate: Describe eviction, failover and consistency behavior under one concrete workload.",
+        "Verify persistence and eviction behavior against current docs; benchmark only if claimed.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 1298 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Pin Redis and Memcached versions and supported persistence modes.",
+        "Separate cache-only operation from Redis-as-database claims.",
+        "Describe eviction, failover and consistency behavior under one concrete workload."
+      ]
+    },
+    {
+      "id": "TC-ED-039",
+      "articleId": "TC-A-039",
+      "currentTitle": "A virtualização é um risco à segurança ?",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2022-06-04-risks-of-virtualization.md",
+      "url": "/posts/2022-06-04-risks-of-virtualization",
+      "currentScore": 51,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TECHNICAL_NOTE",
+      "technicalDomain": "Cybersecurity",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Map guest, host and hypervisor trust boundaries with primary advisories.",
+      "identifiedWeaknesses": "Virtualization risks are a focused topic but currently lack isolation boundary and exploit conditions.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “A virtualização é um risco à segurança ?”: Map guest, host and hypervisor trust boundaries with primary advisories.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review the lead and closing recommendation for claims to keep or remove.",
+      "requiredTechnicalChanges": "Map guest, host and hypervisor trust boundaries with primary advisories.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Hypervisor vendor security advisories and isolation documentation.",
+        "NIST or relevant official security standards; vendor advisories; original protocol specifications."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Define guest-to-host and tenant-to-tenant threat models separately.",
+        "Demonstrate: Use a primary hypervisor advisory to trace one plausible escape path.",
+        "Demonstrate: Distinguish configuration hardening from guarantees supplied by isolation.",
+        "Map guest, host and hypervisor trust boundaries with primary advisories.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 715 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Define guest-to-host and tenant-to-tenant threat models separately.",
+        "Use a primary hypervisor advisory to trace one plausible escape path.",
+        "Distinguish configuration hardening from guarantees supplied by isolation."
+      ]
+    },
+    {
+      "id": "TC-ED-040",
+      "articleId": "TC-A-040",
+      "currentTitle": "Java e JCA no CANIS KMS",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2022-06-08-java-and-jca-in-the-development-of-canis-key-management-system-kms-a-technical-perspective.md.md",
+      "url": "/posts/2022-06-08-java-and-jca-in-the-development-of-canis-key-management-system-kms-a-technical-perspective.md",
+      "currentScore": 37,
+      "editorialAction": "REWRITE",
+      "currentPublicationType": "article",
+      "targetPublicationType": "CASE_STUDY",
+      "technicalDomain": "Cybersecurity",
+      "priority": "P0",
+      "status": "DATA_REQUIRED",
+      "editorialObjective": "Unpublish pending authentic implementation evidence and key-lifecycle review.",
+      "identifiedWeaknesses": "CANIS KMS article asserts a real implementation and secure outcomes without code, design artifacts or author validation.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Java e JCA no CANIS KMS”: Unpublish pending authentic implementation evidence and key-lifecycle review.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “1. Java como Linguagem de Programação”, “Portabilidade e Desempenho”, “Gerenciamento de Exceções e Robustez”, “2. JCA (Java Cryptography Architecture)” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Unpublish pending authentic implementation evidence and key-lifecycle review.",
+      "requiredResearch": "Obtain consent and authentic design records; reconstruct context, constraints, alternatives, decisions and observed outcomes; label any unavailable data.",
+      "primarySourcesToInvestigate": [
+        "Original CANIS code/design artifacts; JCA reference guide; NIST key-management guidance.",
+        "NIST or relevant official security standards; vendor advisories; original protocol specifications."
+      ],
+      "requiredEvidence": "Author-verified implementation artifacts, constraints, decision records and observed outcomes; otherwise reclassify or leave unpublished.",
+      "requiredDatasets": "Authentic project records if available; redact confidential material with an explicit omission note.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "Obtain consent and authentic design records; reconstruct context, constraints, alternatives, decisions and observed outcomes; label any unavailable data.",
+      "requiredVisualsAndCode": "Verified system boundary diagram and decision timeline; no invented metrics.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Author-supplied authentic implementation evidence"
+      ],
+      "estimatedComplexity": "Research-intensive",
+      "acceptanceCriteria": [
+        "Demonstrate: Obtain original CANIS architecture, code or design records and the responsible author’s confirmation.",
+        "Demonstrate: Map key creation, storage, rotation, revocation and backup to actual implementation.",
+        "Demonstrate: Remove statements that JCA alone guarantees secure storage or successful deployment.",
+        "Unpublish pending authentic implementation evidence and key-lifecycle review.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "Author verifies context, decisions and observed outcomes; no simulated case results.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 1211 words; source presence alone does not verify accuracy. Keep unpublished until the publication gate is met.",
+      "openQuestions": [
+        "Which original author can verify the implementation and share records?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Obtain original CANIS architecture, code or design records and the responsible author’s confirmation.",
+        "Map key creation, storage, rotation, revocation and backup to actual implementation.",
+        "Remove statements that JCA alone guarantees secure storage or successful deployment."
+      ]
+    },
+    {
+      "id": "TC-ED-041",
+      "articleId": "TC-A-041",
+      "currentTitle": "Desafios e Práticas de Segurança em um SaaS",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2022-07-04-security-challenges-and-practices.md",
+      "url": "/posts/2022-07-04-security-challenges-and-practices",
+      "currentScore": 51,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TECHNICAL_ARTICLE",
+      "technicalDomain": "Cybersecurity",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Develop tenant-isolation and authorization failure paths.",
+      "identifiedWeaknesses": "SaaS security piece has a useful deployment context but only a general control checklist.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Desafios e Práticas de Segurança em um SaaS”: Develop tenant-isolation and authorization failure paths.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “Desafios de Segurança”, “Práticas de Segurança” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Develop tenant-isolation and authorization failure paths.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "OWASP ASVS and relevant SaaS tenant-isolation primary reports.",
+        "NIST or relevant official security standards; vendor advisories; original protocol specifications."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Define a SaaS tenant-isolation boundary and authentication flow.",
+        "Demonstrate: Show how a cross-tenant object-reference bug would be detected and prevented.",
+        "Demonstrate: Separate provider responsibility from application responsibility.",
+        "Develop tenant-isolation and authorization failure paths.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 745 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Define a SaaS tenant-isolation boundary and authentication flow.",
+        "Show how a cross-tenant object-reference bug would be detected and prevented.",
+        "Separate provider responsibility from application responsibility."
+      ]
+    },
+    {
+      "id": "TC-ED-043",
+      "articleId": "TC-A-043",
+      "currentTitle": "Tecnologias Emergentes para a Agricultura Inteligente",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2022-09-04-emerging-technologies-in-smart-agriculture-iot.md",
+      "url": "/posts/2022-09-04-emerging-technologies-in-smart-agriculture-iot",
+      "currentScore": 53,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TECHNICAL_SURVEY",
+      "technicalDomain": "Computing Infrastructure",
+      "priority": "P1",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Narrow to sensor-network design, source selection and field constraints.",
+      "identifiedWeaknesses": "Agriculture IoT survey has connectivity and edge-processing material but mixes applications and unverified outcome claims.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Tecnologias Emergentes para a Agricultura Inteligente”: Narrow to sensor-network design, source selection and field constraints.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “Sensores e conectividade”, “Rede e processamento”, “Aplicações práticas”, “Gestão da produção” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Narrow to sensor-network design, source selection and field constraints.",
+      "requiredResearch": "Define the scope and source-selection rules for Tecnologias Emergentes para a Agricultura Inteligente; compare approaches on declared axes; record exclusions and unresolved disagreements.",
+      "primarySourcesToInvestigate": [
+        "Peer-reviewed field trials and LoRa/cellular protocol specifications.",
+        "Official product/version documentation; relevant RFCs or JDK specifications; original engineering measurements."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "Define the scope and source-selection rules for Tecnologias Emergentes para a Agricultura Inteligente; compare approaches on declared axes; record exclusions and unresolved disagreements.",
+      "requiredVisualsAndCode": "Source-selection table and versioned comparison matrix.",
+      "contributionsFromDeletedArticles": [
+        "Agricultura inteligente com IoT: From 2022-10-04: connect soil readings to irrigation actuation and evaluate device maintenance, connectivity and data-quality constraints."
+      ],
+      "dependencies": [
+        "Consolidation TC-CG-04",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Set source-selection criteria for field studies and wireless specifications.",
+        "Demonstrate: Compare LoRa, cellular and local mesh on range, power, payload and outage tolerance.",
+        "Demonstrate: Separate observed agricultural results from proposed sensor-network benefits.",
+        "Narrow to sensor-network design, source selection and field constraints.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 1407 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Set source-selection criteria for field studies and wireless specifications.",
+        "Compare LoRa, cellular and local mesh on range, power, payload and outage tolerance.",
+        "Separate observed agricultural results from proposed sensor-network benefits."
+      ]
+    },
+    {
+      "id": "TC-ED-050",
+      "articleId": "TC-A-050",
+      "currentTitle": "Nuvem pública vs infraestrutura interna: custos",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2023-08-04-public-cloud-vs-internal-infrastructure-cost-comparison.md",
+      "url": "/posts/2023-08-04-public-cloud-vs-internal-infrastructure-cost-comparison",
+      "currentScore": 52,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "ENGINEERING_PERSPECTIVE",
+      "technicalDomain": "Computing Infrastructure",
+      "priority": "P1",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Build a transparent TCO worksheet and sensitivity analysis.",
+      "identifiedWeaknesses": "Cloud/on-premises cost axes are useful but the text has no workload, horizon or cost model.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Nuvem pública vs infraestrutura interna: custos”: Build a transparent TCO worksheet and sensitivity analysis.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “Custos Iniciais: Investimento de Capital versus Custos Operacionais”, “Custos Operacionais: Manutenção e Escalabilidade”, “Escalabilidade e Flexibilidade”, “Custos de Longo Prazo: Previsibilidade versus Incerteza” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Build a transparent TCO worksheet and sensitivity analysis.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Actual provider price sheets and infrastructure purchase/operations records.",
+        "Official product/version documentation; relevant RFCs or JDK specifications; original engineering measurements."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Build a cost worksheet with hardware amortization, labor, egress, reserved capacity and utilization.",
+        "Demonstrate: Choose a workload and multi-year horizon before comparing cloud and local hosting.",
+        "Demonstrate: Run sensitivity analysis for traffic, failure recovery and price changes.",
+        "Build a transparent TCO worksheet and sensitivity analysis.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 770 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Build a cost worksheet with hardware amortization, labor, egress, reserved capacity and utilization.",
+        "Choose a workload and multi-year horizon before comparing cloud and local hosting.",
+        "Run sensitivity analysis for traffic, failure recovery and price changes."
+      ]
+    },
+    {
+      "id": "TC-ED-053",
+      "articleId": "TC-A-053",
+      "currentTitle": "Kanban: Um Processo Prático no Desenvolvimento de Software",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2023-12-04-kanban-process-in-software-development.md",
+      "url": "/posts/2023-12-04-kanban-process-in-software-development",
+      "currentScore": 52,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TECHNICAL_NOTE",
+      "technicalDomain": "Engineering Practice",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Measure cycle time and blocked work in a defined delivery workflow.",
+      "identifiedWeaknesses": "Kanban walkthrough contains a usable WIP example but prescribes ceremonies without flow evidence.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Kanban: Um Processo Prático no Desenvolvimento de Software”: Measure cycle time and blocked work in a defined delivery workflow.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “Riscos e limites”, “Exemplo de um processo Kanban no desenvolvimento de software”, “1. Defina os estágios do processo de desenvolvimento:”, “2. Crie cartões de tarefa:” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Measure cycle time and blocked work in a defined delivery workflow.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Official Kanban guidance and empirical flow-metric studies.",
+        "Original research on the named practice; official framework documentation; authentic implementation reports."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [
+        "Kanban Kaizen: práticas e benefícios: From 2024-08-04: treat a visible bottleneck as a testable small change with a feedback cycle, not a guaranteed productivity gain."
+      ],
+      "dependencies": [
+        "Consolidation TC-CG-05",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Specify a software-delivery workflow and explicit WIP policy.",
+        "Demonstrate: Collect lead time, cycle time and blocked-work data before and after one policy change.",
+        "Demonstrate: Explain why a daily stand-up is optional rather than a defining Kanban rule.",
+        "Measure cycle time and blocked work in a defined delivery workflow.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 818 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Specify a software-delivery workflow and explicit WIP policy.",
+        "Collect lead time, cycle time and blocked-work data before and after one policy change.",
+        "Explain why a daily stand-up is optional rather than a defining Kanban rule."
+      ]
+    },
+    {
+      "id": "TC-ED-054",
+      "articleId": "TC-A-054",
+      "currentTitle": "Scrum vs Kanban Kaizen: diferenças práticas",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2024-01-04-scrum-process-in-software-development.md",
+      "url": "/posts/2024-01-04-scrum-process-in-software-development",
+      "currentScore": 52,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "ENGINEERING_PERSPECTIVE",
+      "technicalDomain": "Engineering Practice",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Use official method definitions and explicit team constraints.",
+      "identifiedWeaknesses": "Scrum/Kanban comparison is useful but conflates Kaizen with a single method and has no decision conditions.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Scrum vs Kanban Kaizen: diferenças práticas”: Use official method definitions and explicit team constraints.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “O Processo Scrum”, “Desvantagens do Scrum”, “Kanban Kaizen: A Abordagem Fluida”, “Desvantagens do Scrum em relação ao Kanban Kaizen” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Use official method definitions and explicit team constraints.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "The Scrum Guide and official Kanban guidance.",
+        "Original research on the named practice; official framework documentation; authentic implementation reports."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Check Scrum terminology against the current Scrum Guide.",
+        "Demonstrate: Distinguish Kanban flow policy from Kaizen improvement philosophy.",
+        "Demonstrate: Compare the methods using work arrival, planning horizon and coordination constraints.",
+        "Use official method definitions and explicit team constraints.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 826 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Check Scrum terminology against the current Scrum Guide.",
+        "Distinguish Kanban flow policy from Kaizen improvement philosophy.",
+        "Compare the methods using work arrival, planning horizon and coordination constraints."
+      ]
+    },
+    {
+      "id": "TC-ED-056",
+      "articleId": "TC-A-056",
+      "currentTitle": "Waterfall voltou? Quando o modelo faz sentido",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2024-04-04-waterfall-is-back.md",
+      "url": "/posts/2024-04-04-waterfall-is-back",
+      "currentScore": 52,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "ENGINEERING_PERSPECTIVE",
+      "technicalDomain": "Engineering Practice",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Compare delivery risk under stable versus changing requirements.",
+      "identifiedWeaknesses": "Waterfall essay raises a valid choice question but its return narrative and regulatory claims are unsubstantiated.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Waterfall voltou? Quando o modelo faz sentido”: Compare delivery risk under stable versus changing requirements.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “O que é o modelo Waterfall?”, “Por que o Waterfall foi substituído pelo Agile?”, “O que está impulsionando o retorno do Waterfall?”, “1. Projetos com requisitos bem definidos e estáveis” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Compare delivery risk under stable versus changing requirements.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Original software life-cycle research and applicable regulatory text.",
+        "Original research on the named practice; official framework documentation; authentic implementation reports."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Define which requirement stability and regulatory evidence would favor sequential delivery.",
+        "Demonstrate: Compare rework and validation risk in two bounded scenarios.",
+        "Demonstrate: Remove unsupported claims that Waterfall has returned as a general trend.",
+        "Compare delivery risk under stable versus changing requirements.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 861 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Define which requirement stability and regulatory evidence would favor sequential delivery.",
+        "Compare rework and validation risk in two bounded scenarios.",
+        "Remove unsupported claims that Waterfall has returned as a general trend."
+      ]
+    },
+    {
+      "id": "TC-ED-057",
+      "articleId": "TC-A-057",
+      "currentTitle": "Linux Kernel: impacto nos sistemas operacionais",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2024-05-04-how-linux-kernel-changed-technology.md",
+      "url": "/posts/2024-05-04-how-linux-kernel-changed-technology",
+      "currentScore": 40,
+      "editorialAction": "REWRITE",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TECHNICAL_NOTE",
+      "technicalDomain": "Computing Infrastructure",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Select one concrete mechanism such as namespaces and show its effect.",
+      "identifiedWeaknesses": "Linux kernel article is an impact list without a kernel mechanism or primary source.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Linux Kernel: impacto nos sistemas operacionais”: Select one concrete mechanism such as namespaces and show its effect.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “1. Código Aberto e Colaboração Global”, “2. Desempenho e Eficiência”, “3. Segurança”, “4. Diversidade de Ambientes e Aplicações” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Select one concrete mechanism such as namespaces and show its effect.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Linux kernel documentation and source for the chosen mechanism.",
+        "Official product/version documentation; relevant RFCs or JDK specifications; original engineering measurements."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Large",
+      "acceptanceCriteria": [
+        "Demonstrate: Choose one kernel mechanism such as namespaces, cgroups or the scheduler.",
+        "Demonstrate: Trace its interface and a specific use in containers or performance engineering.",
+        "Demonstrate: Replace the broad impact list with a versioned, reproducible example.",
+        "Select one concrete mechanism such as namespaces and show its effect.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 955 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Choose one kernel mechanism such as namespaces, cgroups or the scheduler.",
+        "Trace its interface and a specific use in containers or performance engineering.",
+        "Replace the broad impact list with a versioned, reproducible example."
+      ]
+    },
+    {
+      "id": "TC-ED-061",
+      "articleId": "TC-A-061",
+      "currentTitle": "Open Source Maintenance Is an Engineering Responsibility",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2024-11-04-open-source-struggles.md",
+      "url": "/posts/2024-11-04-open-source-struggles",
+      "currentScore": 78,
+      "editorialAction": "MINOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "ENGINEERING_PERSPECTIVE",
+      "technicalDomain": "Engineering Practice",
+      "priority": "P1",
+      "status": "READY_FOR_REVISION",
+      "editorialObjective": "Add a reproducible dependency-review checklist and bound the xz lesson.",
+      "identifiedWeaknesses": "Open-source maintenance essay makes a concrete dependency-risk argument and cites the xz case and primary guidance.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Open Source Maintenance Is an Engineering Responsibility”: Add a reproducible dependency-review checklist and bound the xz lesson.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “A dependency includes its release process”, “Maintenance signals are evidence, not verdicts”, “The cost appears when something changes”, “Adopt according to consequence” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Add a reproducible dependency-review checklist and bound the xz lesson.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Original xz advisory and source project release records.",
+        "Original research on the named practice; official framework documentation; authentic implementation reports.",
+        "https://access.redhat.com/security/cve/cve-2024-3094",
+        "https://openssf.org/blog/2024/03/30/xz-backdoor-cve-2024-3094/",
+        "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review"
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Technical review"
+      ],
+      "estimatedComplexity": "Small",
+      "acceptanceCriteria": [
+        "Demonstrate: Verify the xz timeline against the original security advisory and project records.",
+        "Demonstrate: Define observable maintenance signals: release process, maintainer access and response time.",
+        "Demonstrate: Show how a dependency review changes for a high-consequence package.",
+        "Add a reproducible dependency-review checklist and bound the xz lesson.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 4 explicit external links and 884 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Verify the xz timeline against the original security advisory and project records.",
+        "Define observable maintenance signals: release process, maintainer access and response time.",
+        "Show how a dependency review changes for a high-consequence package."
+      ]
+    },
+    {
+      "id": "TC-ED-063",
+      "articleId": "TC-A-063",
+      "currentTitle": "Duplicação de código vs flexibilidade",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2024-12-08-code-duplication-vs-flexibility.md",
+      "url": "/posts/2024-12-08-code-duplication-vs-flexibility",
+      "currentScore": 52,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "ENGINEERING_PERSPECTIVE",
+      "technicalDomain": "Software Engineering",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Show two evolving code paths and measure change coupling.",
+      "identifiedWeaknesses": "Duplication-versus-abstraction trade-off has a useful thesis but examples and evidence are thin.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Duplicação de código vs flexibilidade”: Show two evolving code paths and measure change coupling.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “O Conceito de Duplicação de Código”, “A Filosofia de Evitar a Duplicação: O Princípio DRY”, “Duplicação de Código: Uma Solução Estratégica”, “1. Simplicidade e Clareza” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Show two evolving code paths and measure change coupling.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Original abstraction and software-change research; versioned code example.",
+        "Original research on the named practice; official framework documentation; authentic implementation reports."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Create two evolving code paths with initially duplicated logic.",
+        "Demonstrate: Show the cost of a shared abstraction when requirements diverge.",
+        "Demonstrate: Name the change pattern that would justify extracting a common component later.",
+        "Show two evolving code paths and measure change coupling.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 1204 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Create two evolving code paths with initially duplicated logic.",
+        "Show the cost of a shared abstraction when requirements diverge.",
+        "Name the change pattern that would justify extracting a common component later."
+      ]
+    },
+    {
+      "id": "TC-ED-064",
+      "articleId": "TC-A-064",
+      "currentTitle": "Novas tecnologias: quando adotar",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2024-12-16-adopting-new-technologies-in-software-engineering.md",
+      "url": "/posts/2024-12-16-adopting-new-technologies-in-software-engineering",
+      "currentScore": 51,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "ENGINEERING_PERSPECTIVE",
+      "technicalDomain": "Engineering Practice",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Create a decision record with cost, reversibility and exit criteria.",
+      "identifiedWeaknesses": "Technology-adoption essay offers decision criteria but repeats generic risks without a worked case.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Novas tecnologias: quando adotar”: Create a decision record with cost, reversibility and exit criteria.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “Riscos e limites”, “Pontos de atenção”, “Pontos de atenção” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Create a decision record with cost, reversibility and exit criteria.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Architecture decision-record literature and original technology documentation.",
+        "Original research on the named practice; official framework documentation; authentic implementation reports."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Create an architecture decision record for a named technology adoption question.",
+        "Demonstrate: Estimate migration, training, lock-in and rollback costs.",
+        "Demonstrate: Define a bounded pilot and success/failure criteria before recommending adoption.",
+        "Create a decision record with cost, reversibility and exit criteria.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 1164 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Create an architecture decision record for a named technology adoption question.",
+        "Estimate migration, training, lock-in and rollback costs.",
+        "Define a bounded pilot and success/failure criteria before recommending adoption."
+      ]
+    },
+    {
+      "id": "TC-ED-066",
+      "articleId": "TC-A-066",
+      "currentTitle": "SRE vs DevOps vs engenharia de plataforma",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2025-01-04-sre_vs_devops_vs_platform_engineering.md",
+      "url": "/posts/2025-01-04-sre_vs_devops_vs_platform_engineering",
+      "currentScore": 52,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "ENGINEERING_PERSPECTIVE",
+      "technicalDomain": "Engineering Practice",
+      "priority": "P1",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Ground each practice in one delivery or reliability decision and official sources.",
+      "identifiedWeaknesses": "SRE/DevOps/platform comparison is the strongest operations overview but remains a broad role taxonomy.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “SRE vs DevOps vs engenharia de plataforma”: Ground each practice in one delivery or reliability decision and official sources.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “O que é DevOps?”, “O que é SRE (Site Reliability Engineering)?”, “O que é Engenharia de Plataforma?”, “Diferenças entre SRE, DevOps e Engenharia de Plataforma” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Ground each practice in one delivery or reliability decision and official sources.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Google SRE materials, DORA research and authentic platform case reports.",
+        "Original research on the named practice; official framework documentation; authentic implementation reports."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [
+        "Cultura DevOps: benefícios e mal-entendidos: From 2021-07-04: DevOps is a collaboration practice, not simply a job title. From 2024-12-24: a platform should expose self-service capabilities to product teams.",
+        "DevOps vs engenharia de plataforma: From 2021-07-04: DevOps is a collaboration practice, not simply a job title. From 2024-12-24: a platform should expose self-service capabilities to product teams."
+      ],
+      "dependencies": [
+        "Consolidation TC-CG-03",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Use one service-delivery problem to compare DevOps collaboration, SRE SLOs and a platform interface.",
+        "Demonstrate: Clarify that roles overlap by organization rather than implying universal job boundaries.",
+        "Demonstrate: Add an ownership matrix and the cost of introducing a platform team.",
+        "Ground each practice in one delivery or reliability decision and official sources.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 1223 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Use one service-delivery problem to compare DevOps collaboration, SRE SLOs and a platform interface.",
+        "Clarify that roles overlap by organization rather than implying universal job boundaries.",
+        "Add an ownership matrix and the cost of introducing a platform team."
+      ]
+    },
+    {
+      "id": "TC-ED-067",
+      "articleId": "TC-A-067",
+      "currentTitle": "Segurança em inteligência artificial: riscos",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2025-01-08-security-challenges-in-artificial-intelligence.md",
+      "url": "/posts/2025-01-08-security-challenges-in-artificial-intelligence",
+      "currentScore": 51,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TECHNICAL_SURVEY",
+      "technicalDomain": "Artificial Intelligence",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Compare prompt injection, data leakage and model-supply-chain controls.",
+      "identifiedWeaknesses": "AI-security overview identifies risk classes but has no system boundary or source-selection method.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Segurança em inteligência artificial: riscos”: Compare prompt injection, data leakage and model-supply-chain controls.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “Riscos e limites”, “Aplicações práticas” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Compare prompt injection, data leakage and model-supply-chain controls.",
+      "requiredResearch": "Define the scope and source-selection rules for Segurança em inteligência artificial: riscos; compare approaches on declared axes; record exclusions and unresolved disagreements.",
+      "primarySourcesToInvestigate": [
+        "NIST AI RMF, OWASP LLM guidance and original attack research.",
+        "Original AI evaluation and security papers; model and tool documentation; reproducible benchmark protocols."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "Define the scope and source-selection rules for Segurança em inteligência artificial: riscos; compare approaches on declared axes; record exclusions and unresolved disagreements.",
+      "requiredVisualsAndCode": "Source-selection table and versioned comparison matrix.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Define an AI application boundary and attacker capabilities.",
+        "Demonstrate: Compare prompt injection, training-data poisoning and model-supply-chain compromise separately.",
+        "Demonstrate: Map controls to the NIST AI RMF and OWASP guidance, noting evidence gaps.",
+        "Compare prompt injection, data leakage and model-supply-chain controls.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 859 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Define an AI application boundary and attacker capabilities.",
+        "Compare prompt injection, training-data poisoning and model-supply-chain compromise separately.",
+        "Map controls to the NIST AI RMF and OWASP guidance, noting evidence gaps."
+      ]
+    },
+    {
+      "id": "TC-ED-068",
+      "articleId": "TC-A-068",
+      "currentTitle": "Engenheiro de plataforma vs software",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2025-01-16-platform_engineer_vs_software_engineer.md",
+      "url": "/posts/2025-01-16-platform_engineer_vs_software_engineer",
+      "currentScore": 52,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "ENGINEERING_PERSPECTIVE",
+      "technicalDomain": "Engineering Practice",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Describe ownership interfaces and handoff failure modes.",
+      "identifiedWeaknesses": "Platform/software engineer comparison has a distinct role-boundary question but no organizational evidence.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Engenheiro de plataforma vs software”: Describe ownership interfaces and handoff failure modes.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “O que é um Engenheiro de Plataforma?”, “O que é um Engenheiro de Software?”, “Diferenças Chave entre Engenheiro de Plataforma e Engenheiro de Software”, “1. Foco e Responsabilidades” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Describe ownership interfaces and handoff failure modes.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Primary platform engineering case reports and service ownership records.",
+        "Original research on the named practice; official framework documentation; authentic implementation reports."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Specify a platform product interface and service-level expectations.",
+        "Demonstrate: Contrast product-team and platform-team responsibilities during an incident.",
+        "Demonstrate: Document failure modes of unclear ownership and an escalation path.",
+        "Describe ownership interfaces and handoff failure modes.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 1161 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Specify a platform product interface and service-level expectations.",
+        "Contrast product-team and platform-team responsibilities during an incident.",
+        "Document failure modes of unclear ownership and an escalation path."
+      ]
+    },
+    {
+      "id": "TC-ED-069",
+      "articleId": "TC-A-069",
+      "currentTitle": "Monolith First: quando começar simples",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2025-01-24-monolith_first_approach.md",
+      "url": "/posts/2025-01-24-monolith_first_approach",
+      "currentScore": 52,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "ENGINEERING_PERSPECTIVE",
+      "technicalDomain": "Software Architecture",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Define extraction triggers, module boundaries and reversibility costs.",
+      "identifiedWeaknesses": "Monolith First has a useful sequencing thesis but broad claims about monolith coupling and scalability.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Monolith First: quando começar simples”: Define extraction triggers, module boundaries and reversibility costs.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “O que é \"Monolith First\"?”, “Vantagens do \"Monolith First\"”, “Desvantagens do \"Monolith First\"”, “Quando usar o \"Monolith First\"?” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Define extraction triggers, module boundaries and reversibility costs.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Original microservices and modular-monolith architecture literature.",
+        "Original research on the named practice; official framework documentation; authentic implementation reports."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Define a module boundary and the trigger for extracting it as a service.",
+        "Demonstrate: Compare deployment coupling with runtime coupling.",
+        "Demonstrate: Replace blanket monolith scalability claims with workload-conditional analysis.",
+        "Define extraction triggers, module boundaries and reversibility costs.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 570 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Define a module boundary and the trigger for extracting it as a service.",
+        "Compare deployment coupling with runtime coupling.",
+        "Replace blanket monolith scalability claims with workload-conditional analysis."
+      ]
+    },
+    {
+      "id": "TC-ED-070",
+      "articleId": "TC-A-070",
+      "currentTitle": "Arquitetura de Software: O Modular Monolith",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2025-02-04-modular_monolith_architecture.md",
+      "url": "/posts/2025-02-04-modular_monolith_architecture",
+      "currentScore": 36,
+      "editorialAction": "REWRITE",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TECHNICAL_ARTICLE",
+      "technicalDomain": "Software Architecture",
+      "priority": "P0",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Unpublish and correct deployment semantics before adding boundary examples.",
+      "identifiedWeaknesses": "Modular-monolith text incorrectly says modules can be deployed independently while remaining one deployment.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Arquitetura de Software: O Modular Monolith”: Unpublish and correct deployment semantics before adding boundary examples.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review the lead and closing recommendation for claims to keep or remove.",
+      "requiredTechnicalChanges": "Unpublish and correct deployment semantics before adding boundary examples.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Official module/build-tool documentation and actual deployment model.",
+        "Original research on the named practice; official framework documentation; authentic implementation reports."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Large",
+      "acceptanceCriteria": [
+        "Demonstrate: Correct the false assertion that modules of a single deployable can be independently deployed.",
+        "Demonstrate: Provide a build-boundary and dependency-rule example.",
+        "Demonstrate: Explain which changes require the whole application to be released.",
+        "Unpublish and correct deployment semantics before adding boundary examples.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 472 words; source presence alone does not verify accuracy. Keep unpublished until the publication gate is met.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Correct the false assertion that modules of a single deployable can be independently deployed.",
+        "Provide a build-boundary and dependency-rule example.",
+        "Explain which changes require the whole application to be released."
+      ]
+    },
+    {
+      "id": "TC-ED-071",
+      "articleId": "TC-A-071",
+      "currentTitle": "SonarQube: limites da cobertura de testes",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2025-03-08-why-high-test-coverage-in-sonarqube-is-not-a-good-practice.md",
+      "url": "/posts/2025-03-08-why-high-test-coverage-in-sonarqube-is-not-a-good-practice",
+      "currentScore": 40,
+      "editorialAction": "REWRITE",
+      "currentPublicationType": "article",
+      "targetPublicationType": "EXPERIMENTAL_STUDY",
+      "technicalDomain": "Software Engineering",
+      "priority": "P1",
+      "status": "EXPERIMENT_REQUIRED",
+      "editorialObjective": "Compare line, branch and mutation measures in controlled code changes.",
+      "identifiedWeaknesses": "Coverage article rightly questions a single percentage but treats high coverage itself as bad without evidence.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “SonarQube: limites da cobertura de testes”: Compare line, branch and mutation measures in controlled code changes.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, method, results, validity threats and a conclusion supported by evidence. Review “Por que ter uma cobertura de testes muito alta no SonarQube não é uma boa prática?”, “Questões de Satisfação de Testes”, “Foco no Número em vez da Qualidade”, “Custo e Tempo de Desenvolvimento” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Compare line, branch and mutation measures in controlled code changes.",
+      "requiredResearch": "Pre-register a falsifiable objective for SonarQube: limites da cobertura de testes; hold workload and environment constant; compare a baseline; report versions, repetitions, raw observations and threats to validity.",
+      "primarySourcesToInvestigate": [
+        "JaCoCo, SonarQube and PIT official docs; original mutation-testing papers.",
+        "Original tool specifications; software-testing research papers; versioned product documentation."
+      ],
+      "requiredEvidence": "Actual raw measurements, versioned code and environment logs; no illustrative numbers presented as results.",
+      "requiredDatasets": "Versioned task inputs, test fixtures and raw result files; specify license and privacy constraints.",
+      "requiredExperiments": "Define baseline, treatment, repeated runs and exclusion rules for SonarQube: limites da cobertura de testes; capture raw output and scripts.",
+      "requiredMethodology": "Pre-register a falsifiable objective for SonarQube: limites da cobertura de testes; hold workload and environment constant; compare a baseline; report versions, repetitions, raw observations and threats to validity.",
+      "requiredVisualsAndCode": "Environment table, baseline/result table and reproduction commands; plot only collected data.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Reproducible experiment and raw data"
+      ],
+      "estimatedComplexity": "Research-intensive",
+      "acceptanceCriteria": [
+        "Demonstrate: Define a hypothesis comparing tests with similar line coverage but different mutation scores.",
+        "Demonstrate: Pin SonarQube, coverage and mutation-testing tool versions.",
+        "Demonstrate: Release test sets, mutants, raw reports and equivalent-mutant handling.",
+        "Compare line, branch and mutation measures in controlled code changes.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "Raw data, environment, baseline and reproduction steps are supplied; validity threats are discussed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 496 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which reference implementation and sample size can be reproduced?"
+      ],
+      "executionSteps": [
+        "Define a hypothesis comparing tests with similar line coverage but different mutation scores.",
+        "Pin SonarQube, coverage and mutation-testing tool versions.",
+        "Release test sets, mutants, raw reports and equivalent-mutant handling."
+      ]
+    },
+    {
+      "id": "TC-ED-073",
+      "articleId": "TC-A-073",
+      "currentTitle": "Consistência e Confiabilidade em Testes de Integração",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2025-05-04-integration-testing-consistency-financial-systems.md",
+      "url": "/posts/2025-05-04-integration-testing-consistency-financial-systems",
+      "currentScore": 40,
+      "editorialAction": "REWRITE",
+      "currentPublicationType": "article",
+      "targetPublicationType": "EXPERIMENTAL_STUDY",
+      "technicalDomain": "Software Engineering",
+      "priority": "P1",
+      "status": "EXPERIMENT_REQUIRED",
+      "editorialObjective": "Keep unpublished and test transactional behavior on real and substitute DBs.",
+      "identifiedWeaknesses": "Draft integration-test claim about in-memory databases is plausible but lacks a reproducible dialect comparison.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Consistência e Confiabilidade em Testes de Integração”: Keep unpublished and test transactional behavior on real and substitute DBs.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, method, results, validity threats and a conclusion supported by evidence. Review “Testes de Integração e a Necessidade de Consistência em Sistemas Financeiros”, “A Natureza dos Sistemas Financeiros”, “Desafios do Uso de Bancos em Memória”, “Alternativas para Garantir Consistência” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Keep unpublished and test transactional behavior on real and substitute DBs.",
+      "requiredResearch": "Pre-register a falsifiable objective for Consistência e Confiabilidade em Testes de Integração; hold workload and environment constant; compare a baseline; report versions, repetitions, raw observations and threats to validity.",
+      "primarySourcesToInvestigate": [
+        "Production and substitute database manuals; actual SQL test artifacts.",
+        "Original tool specifications; software-testing research papers; versioned product documentation."
+      ],
+      "requiredEvidence": "Actual raw measurements, versioned code and environment logs; no illustrative numbers presented as results.",
+      "requiredDatasets": "Versioned task inputs, test fixtures and raw result files; specify license and privacy constraints.",
+      "requiredExperiments": "Define baseline, treatment, repeated runs and exclusion rules for Consistência e Confiabilidade em Testes de Integração; capture raw output and scripts.",
+      "requiredMethodology": "Pre-register a falsifiable objective for Consistência e Confiabilidade em Testes de Integração; hold workload and environment constant; compare a baseline; report versions, repetitions, raw observations and threats to validity.",
+      "requiredVisualsAndCode": "Environment table, baseline/result table and reproduction commands; plot only collected data.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Reproducible experiment and raw data"
+      ],
+      "estimatedComplexity": "Research-intensive",
+      "acceptanceCriteria": [
+        "Demonstrate: Run the same integration tests against the production database and the proposed in-memory substitute.",
+        "Demonstrate: Include transaction isolation, constraint, collation and SQL-dialect cases.",
+        "Demonstrate: Pin database/container versions and publish failing tests and reproduction commands.",
+        "Keep unpublished and test transactional behavior on real and substitute DBs.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "Raw data, environment, baseline and reproduction steps are supplied; validity threats are discussed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 671 words; source presence alone does not verify accuracy. Keep unpublished until the publication gate is met.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which reference implementation and sample size can be reproduced?"
+      ],
+      "executionSteps": [
+        "Run the same integration tests against the production database and the proposed in-memory substitute.",
+        "Include transaction isolation, constraint, collation and SQL-dialect cases.",
+        "Pin database/container versions and publish failing tests and reproduction commands."
+      ]
+    },
+    {
+      "id": "TC-ED-074",
+      "articleId": "TC-A-074",
+      "currentTitle": "Cloud repatriation: quando trazer cargas de volta",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2025-09-04.md",
+      "url": "/posts/2025-09-04",
+      "currentScore": 52,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "ENGINEERING_PERSPECTIVE",
+      "technicalDomain": "Computing Infrastructure",
+      "priority": "P2",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Tie location choice to workload cost, latency and control evidence.",
+      "identifiedWeaknesses": "Repatriation argument has relevant trade-offs but unsupported cost and compliance generalizations.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Cloud repatriation: quando trazer cargas de volta”: Tie location choice to workload cost, latency and control evidence.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “Por que a nuvem nem sempre é a melhor opção?”, “Segurança, conformidade e controle”, “Cloud repatriation não é um retrocesso”, “Casos comuns de repatriação” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Tie location choice to workload cost, latency and control evidence.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Actual cost records, provider pricing and applicable compliance primary text.",
+        "Official product/version documentation; relevant RFCs or JDK specifications; original engineering measurements."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Choose one workload and record egress, storage, capacity and operations costs.",
+        "Demonstrate: Test whether compliance requirements truly demand local hosting in the stated jurisdiction.",
+        "Demonstrate: Compare repatriation, hybrid placement and optimization in place with a common horizon.",
+        "Tie location choice to workload cost, latency and control evidence.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 757 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Choose one workload and record egress, storage, capacity and operations costs.",
+        "Test whether compliance requirements truly demand local hosting in the stated jurisdiction.",
+        "Compare repatriation, hybrid placement and optimization in place with a common horizon."
+      ]
+    },
+    {
+      "id": "TC-ED-075",
+      "articleId": "TC-A-075",
+      "currentTitle": "IA na escrita de código: riscos para seniores",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2025-11-04.md",
+      "url": "/posts/2025-11-04",
+      "currentScore": 51,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "EXPERIMENTAL_STUDY",
+      "technicalDomain": "Artificial Intelligence",
+      "priority": "P1",
+      "status": "EXPERIMENT_REQUIRED",
+      "editorialObjective": "Design a consented task study with review quality and time metrics.",
+      "identifiedWeaknesses": "AI coding-risk essay has a useful evaluation question but asserts skill loss and quality effects without data.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “IA na escrita de código: riscos para seniores”: Design a consented task study with review quality and time metrics.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, method, results, validity threats and a conclusion supported by evidence. Review the lead and closing recommendation for claims to keep or remove.",
+      "requiredTechnicalChanges": "Design a consented task study with review quality and time metrics.",
+      "requiredResearch": "Pre-register a falsifiable objective for IA na escrita de código: riscos para seniores; hold workload and environment constant; compare a baseline; report versions, repetitions, raw observations and threats to validity.",
+      "primarySourcesToInvestigate": [
+        "Peer-reviewed AI-assisted development studies and tool documentation.",
+        "Original tool specifications; software-testing research papers; versioned product documentation."
+      ],
+      "requiredEvidence": "Actual raw measurements, versioned code and environment logs; no illustrative numbers presented as results.",
+      "requiredDatasets": "Versioned task inputs, test fixtures and raw result files; specify license and privacy constraints.",
+      "requiredExperiments": "Define baseline, treatment, repeated runs and exclusion rules for IA na escrita de código: riscos para seniores; capture raw output and scripts.",
+      "requiredMethodology": "Pre-register a falsifiable objective for IA na escrita de código: riscos para seniores; hold workload and environment constant; compare a baseline; report versions, repetitions, raw observations and threats to validity.",
+      "requiredVisualsAndCode": "Environment table, baseline/result table and reproduction commands; plot only collected data.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Reproducible experiment and raw data"
+      ],
+      "estimatedComplexity": "Research-intensive",
+      "acceptanceCriteria": [
+        "Demonstrate: Separate code-generation speed, defect rate, review effort and maintainability outcomes.",
+        "Demonstrate: Design a consented baseline task set and avoid assuming skill loss.",
+        "Demonstrate: Pin tool versions and preserve prompts, generated code and reviewer judgments where allowed.",
+        "Design a consented task study with review quality and time metrics.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "Raw data, environment, baseline and reproduction steps are supplied; validity threats are discussed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 777 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which reference implementation and sample size can be reproduced?"
+      ],
+      "executionSteps": [
+        "Separate code-generation speed, defect rate, review effort and maintainability outcomes.",
+        "Design a consented baseline task set and avoid assuming skill loss.",
+        "Pin tool versions and preserve prompts, generated code and reviewer judgments where allowed."
+      ]
+    },
+    {
+      "id": "TC-ED-077",
+      "articleId": "TC-A-077",
+      "currentTitle": "Microservices: When the Complexity Isn't Worth It",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2026-02-08.md",
+      "url": "/posts/2026-02-08",
+      "currentScore": 55,
+      "editorialAction": "MAJOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "ENGINEERING_PERSPECTIVE",
+      "technicalDomain": "Software Architecture",
+      "priority": "P1",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Refocus on cost of boundaries and the threshold for service extraction.",
+      "identifiedWeaknesses": "Microservices-complexity essay is sourced but repeats the observability investigation in another article.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Microservices: When the Complexity Isn't Worth It”: Refocus on cost of boundaries and the threshold for service extraction.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “The dashboard detects the slowdown; the investigation must explain the path”, “What a trace can establish”, “A hypothetical incident, step by step”, “Standardizing collection does not close every gap” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Refocus on cost of boundaries and the threshold for service extraction.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Original microservices writing and primary operational case reports.",
+        "Original research on the named practice; official framework documentation; authentic implementation reports.",
+        "https://sre.google/sre-book/monitoring-distributed-systems/",
+        "https://opentelemetry.io/docs/specs/otel/trace/data-model/",
+        "https://opentelemetry.io/docs/concepts/context-propagation/"
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [
+        "Microsserviços: benefícios e desvantagens: From 2020-07-04: service sizing and ownership, independent deployment, failure isolation caveat, and coordination of cross-service features."
+      ],
+      "dependencies": [
+        "Consolidation TC-CG-02",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Medium",
+      "acceptanceCriteria": [
+        "Demonstrate: Remove repeated trace tutorial material already covered by the canonical diagnosis article.",
+        "Demonstrate: Quantify or explicitly model the recurring cost of a service boundary.",
+        "Demonstrate: Contrast modular-monolith and microservice decisions with one coherent ownership scenario.",
+        "Refocus on cost of boundaries and the threshold for service extraction.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 8 explicit external links and 1790 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Remove repeated trace tutorial material already covered by the canonical diagnosis article.",
+        "Quantify or explicitly model the recurring cost of a service boundary.",
+        "Contrast modular-monolith and microservice decisions with one coherent ownership scenario."
+      ]
+    },
+    {
+      "id": "TC-ED-079",
+      "articleId": "TC-A-079",
+      "currentTitle": "Thread dumps em Java com dumpThreads()",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2026-06-08.md",
+      "url": "/posts/2026-06-08",
+      "currentScore": 37,
+      "editorialAction": "REWRITE",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TECHNICAL_NOTE",
+      "technicalDomain": "Computing Infrastructure",
+      "priority": "P0",
+      "status": "RESEARCH_REQUIRED",
+      "editorialObjective": "Unpublish until JDK-specific sample output and security/overhead claims are verified.",
+      "identifiedWeaknesses": "Thread-dump note has real API code but omits JDK baseline and depicts illustrative JSON and jstack comparison as fact.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “Thread dumps em Java com dumpThreads()”: Unpublish until JDK-specific sample output and security/overhead claims are verified.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “O que é um Thread Dump?”, “A Nova API `dumpThreads()`”, “Criando um Utilitário para Gerar Thread Dumps”, “Atenção ao Caminho do Arquivo” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Unpublish until JDK-specific sample output and security/overhead claims are verified.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "Oracle/OpenJDK API docs for pinned JDK; jcmd and JMX documentation.",
+        "Official product/version documentation; relevant RFCs or JDK specifications; original engineering measurements."
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Primary-source verification"
+      ],
+      "estimatedComplexity": "Large",
+      "acceptanceCriteria": [
+        "Demonstrate: Verify `dumpThreads()` availability and JSON format against a named JDK release.",
+        "Demonstrate: Compile and run the sample, then replace illustrative output with real captured output.",
+        "Demonstrate: Evaluate dump cost, sensitive data exposure, file permissions and JMX access.",
+        "Unpublish until JDK-specific sample output and security/overhead claims are verified.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 0 explicit external links and 842 words; source presence alone does not verify accuracy. Keep unpublished until the publication gate is met.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Verify `dumpThreads()` availability and JSON format against a named JDK release.",
+        "Compile and run the sample, then replace illustrative output with real captured output.",
+        "Evaluate dump cost, sensitive data exposure, file permissions and JMX access."
+      ]
+    },
+    {
+      "id": "TC-ED-080",
+      "articleId": "TC-A-080",
+      "currentTitle": "When Retries Make an Outage Worse",
+      "proposedTitle": null,
+      "filePath": "app/content/posts/2026-11-24-when-retries-make-an-outage-worse.md",
+      "url": "/posts/2026-11-24-when-retries-make-an-outage-worse",
+      "currentScore": 80,
+      "editorialAction": "MINOR_REVISION",
+      "currentPublicationType": "article",
+      "targetPublicationType": "TECHNICAL_ARTICLE",
+      "technicalDomain": "Distributed Systems",
+      "priority": "P1",
+      "status": "READY_FOR_REVISION",
+      "editorialObjective": "Add explicit retry eligibility matrix and clarify fleet budget implementation.",
+      "identifiedWeaknesses": "Retries article bounds its illustrative arithmetic, distinguishes side effects and cites primary operational sources.",
+      "expectedIntellectualContribution": "A bounded, evidence-backed answer to the engineering question in “When Retries Make an Outage Worse”: Add explicit retry eligibility matrix and clarify fleet budget implementation.",
+      "requiredStructuralChanges": "Replace list-like exposition with problem, context, alternatives, trade-offs, limitations and a conclusion supported by evidence. Review “The multiplication happens between layers”, “A timeout leaves the outcome uncertain”, “Deadlines determine whether another attempt can help”, “Containing retries without hiding failure” for claims to keep or remove.",
+      "requiredTechnicalChanges": "Add explicit retry eligibility matrix and clarify fleet budget implementation.",
+      "requiredResearch": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "primarySourcesToInvestigate": [
+        "AWS Builders Library retries and idempotency; gRPC deadlines and retry docs.",
+        "Original protocol specifications; Google SRE and AWS Builders Library engineering accounts; OpenTelemetry specifications.",
+        "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+        "https://sre.google/sre-book/addressing-cascading-failures/",
+        "https://sre.google/sre-book/handling-overload/"
+      ],
+      "requiredEvidence": "Traceable primary citations for material claims and a documented worked engineering example.",
+      "requiredDatasets": "None required unless a statistical or comparative claim is retained.",
+      "requiredExperiments": "None required unless a quantitative claim is retained; do not invent measurements.",
+      "requiredMethodology": "State a bounded engineering question; trace each factual claim to a primary source or a reproducible artifact; test counterexamples and state limits.",
+      "requiredVisualsAndCode": "Decision table or boundary diagram grounded in the chosen example; working code only when relevant.",
+      "contributionsFromDeletedArticles": [],
+      "dependencies": [
+        "No consolidation dependency",
+        "Technical review"
+      ],
+      "estimatedComplexity": "Small",
+      "acceptanceCriteria": [
+        "Demonstrate: Classify retryable errors and non-retryable side-effect outcomes in a table.",
+        "Demonstrate: Show how a local token bucket differs from a fleet-wide retry budget.",
+        "Demonstrate: Tie each retry attempt to a remaining deadline and a stable idempotency key.",
+        "Add explicit retry eligibility matrix and clarify fleet budget implementation.",
+        "Every material technical claim has a traceable primary source or a reproducible artifact.",
+        "Examples are clearly labeled as hypothetical unless supported by authentic evidence.",
+        "Trade-offs and known limitations are explicit.",
+        "At least one concrete decision or implementation example is technically reviewed.",
+        "Named technical reviewer and editor approve only after actual review; status then advances."
+      ],
+      "knownLimitations": "Original body has 8 explicit external links and 1552 words; source presence alone does not verify accuracy. Current published text predates this revision.",
+      "openQuestions": [
+        "Which engineering context makes the decision meaningful?",
+        "Which disputed claim can be verified from a primary source?"
+      ],
+      "executionSteps": [
+        "Classify retryable errors and non-retryable side-effect outcomes in a table.",
+        "Show how a local token bucket differs from a fleet-wide retry budget.",
+        "Tie each retry attempt to a remaining deadline and a stable idempotency key."
+      ]
+    }
+  ]
+}
