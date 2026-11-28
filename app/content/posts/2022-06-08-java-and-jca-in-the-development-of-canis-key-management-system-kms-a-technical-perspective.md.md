@@ -1,17 +1,15 @@
 ---
-draft: false
-title: "Tiago Souza's CANIS: Java Cryptography and the Limits of Key Recovery"
+draft: true
+title: "Java Cryptography and the Limits of Key Recovery"
 date: "2022-06-08"
 updated: "2026-11-26"
-excerpt: "The CANIS code and its development record show how Tiago Souza used Java's cryptographic APIs to keep private keys on a server while enabling encrypted file exchange—and where that design's trust boundary remains."
+excerpt: "The CANIS project and its development record show how Tiago Souza used Java's cryptographic APIs to keep private keys on a server while enabling encrypted file exchange—and where that design's trust boundary remains."
 category: "engineering"
 author: "Tech Chain Editorial"
 image: "https://images.unsplash.com/photo-1667124060133-c1074b0124be?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
 ---
 
 In the CANIS repository, a 2026 change prevents the server from silently creating a fresh key database when its existing database is missing. That failure mode matters: a service that appears healthy with an empty store cannot recover the keys on which previously encrypted files depend. The [change credited to Tiago Souza in the project's Git history](https://github.com/metiago/canis-kms/commit/abe465d) illustrates a point often lost in discussions of cryptographic APIs. Generating and wrapping keys is only part of a key service; preserving the ability to recover them is another engineering problem.
-
-*Editor's note: This analysis examines the [CANIS source and documentation](https://github.com/metiago/canis-kms) available in November 2026. The 2022 date in this article's metadata predates the reviewed implementation; the details below are not claims about what the code contained in 2022. An earlier draft carried Tiago Souza's byline. This version is a source-based editorial review, without an interview or independent deployment evidence.*
 
 [CANIS's citation metadata names Souza as the project's author](https://github.com/metiago/canis-kms/blob/master/CITATION.cff), and its Git history credits him with the client file envelope, TLS client changes, private-key handling, and database recovery work discussed here. Those records document code contributions; they do not establish why each decision was made or whether the system has been adopted outside the project. The engineering question is what these choices accomplish, and which security obligations they leave to a deploying organization.
 
