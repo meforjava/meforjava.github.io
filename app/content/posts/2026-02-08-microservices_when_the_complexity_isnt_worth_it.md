@@ -5,6 +5,7 @@ excerpt: "Even with metrics, logs, and traces, diagnosing a distributed failure 
 category: "engineering"
 author: "Tech Chain Editorial"
 image: "/images/microservice-complexity.jpeg"
+draft: true
 ---
 
 Order creation is taking longer, yet nearly every order still goes through. The gateway dashboard shows the slowdown; authentication and order services report steady error rates; the database does not appear saturated. A trace shows a long external call, while a log records a successful retry. Where did the wait begin? This incident is **hypothetical**, but the difficulty is real: collecting data from every service does not necessarily reveal the sequence of events behind the user's experience.

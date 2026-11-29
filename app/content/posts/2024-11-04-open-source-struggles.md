@@ -36,5 +36,3 @@ Commercial support can buy a response commitment or tested packages, but the con
 For a critical dependency, map where it is used, retain the exact resolved version, and test the path for updating or replacing it. Review release and maintainer practices before making it a hard dependency. Define how quickly a security update must reach production, which team will approve it, and what the service can do if the dependency becomes unavailable or unmaintained. These checks are proportionate decisions: a low-risk internal tool need not receive the same review as a library that parses customer-controlled input in a public service.
 
 Open source is valuable partly because it lets users inspect, adapt, and participate in software they depend on. Those capabilities improve resilience only when an organization funds the maintenance work they enable. The serious adoption decision is therefore a continuing one: which external code is essential, what evidence makes its releases trustworthy enough, and who will respond when that evidence changes.
-
-Related reading: [How the Linux Kernel Changed Technology](/posts/2024-05-04-how-linux-kernel-changed-technology).

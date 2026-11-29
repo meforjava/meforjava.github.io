@@ -1,6 +1,6 @@
 # TechChain editorial workspace
 
-The current article collection is the Markdown files in `app/content/posts/`. On 2026-11-29, the collection contained 11 articles, including one draft. `EDITORIAL_AUDIT.json` records that reset as a historical snapshot; it is not a list of required future articles or a claim that the articles passed independent review. Earlier audit, backlog, consolidation, and removed-content records are available in Git history.
+The current article collection is the Markdown files in `app/content/posts/`. At the 2026-11-29 reset, the collection contained 11 articles, including one draft. `EDITORIAL_AUDIT.json` records that moment as a historical snapshot; it is not a list of required future articles or a claim that the articles passed independent review. Three overlapping articles were subsequently marked as drafts and entered in the [current backlog](backlog.md). Earlier audit, backlog, consolidation, and removed-content records are available in Git history.
 
 ## Accepting a new article
 
