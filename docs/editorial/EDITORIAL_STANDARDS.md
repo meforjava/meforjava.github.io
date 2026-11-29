@@ -1,6 +1,6 @@
 # TechChain Editorial Standards v1.0
 
-**Adopted as an editorial target:** 2026-11-25. **Operational status:** the content audit and backlog exist; the review, disclosure, correction and research workflows below are proposed gates for future work. TechChain does not currently claim independent peer review, IEEE or ACM affiliation, DOI registration or an editorial board.
+**Adopted as an editorial target:** 2026-11-25. **Operational status:** the earlier 80-article audit and backlog have been retired. The review, disclosure, correction and research workflows below are proposed gates for future work. TechChain does not currently claim independent peer review, IEEE or ACM affiliation, DOI registration or an editorial board.
 
 ## 1. Mission and scope
 
@@ -10,7 +10,7 @@ The editorial quality benchmarks are IEEE Software, IEEE Computer, IEEE Spectrum
 
 ## 2. Publication formats
 
-The target formats are `TECHNICAL_ARTICLE`, `CASE_STUDY`, `RESEARCH_ARTICLE`, `EXPERIMENTAL_STUDY`, `TECHNICAL_SURVEY`, `ENGINEERING_PERSPECTIVE`, `TECHNICAL_NOTE`, `EXPERIENCE_REPORT`, `TUTORIAL`, `INTERVIEW` and `EDITORIAL`. The audit's target label is a development goal, not a present quality claim. An editor selects the shortest format that can carry the contribution.
+The target formats are `TECHNICAL_ARTICLE`, `CASE_STUDY`, `RESEARCH_ARTICLE`, `EXPERIMENTAL_STUDY`, `TECHNICAL_SURVEY`, `ENGINEERING_PERSPECTIVE`, `TECHNICAL_NOTE`, `EXPERIENCE_REPORT`, `TUTORIAL`, `INTERVIEW` and `EDITORIAL`. These labels describe editorial intent, not completed review or a publication credential. An editor selects the shortest format that can carry the contribution.
 
 - A **technical article** defines an engineering problem, alternatives, mechanisms, trade-offs and limitations.
 - A **case study** or **experience report** requires authentic, author-verifiable implementation or professional evidence. Hypothetical examples remain hypothetical.
@@ -61,7 +61,7 @@ An experimental article should provide code, data or a lawful access route, vers
 2. **Evidence review:** inspect sources, versions, code, data and factual uncertainties.
 3. **Technical review:** a competent independent reviewer checks the technical argument, artifacts and limits; record name, date, findings and disposition internally. This is not described publicly as academic peer review.
 4. **Editorial review:** check structure, language, attribution, disclosures, links and metadata.
-5. **Approval:** a named editor confirms all required gates and the original publication date. A backlog status alone is not approval.
+5. **Approval:** a named editor confirms all required gates and the original publication date. Draft status or metadata alone is not approval.
 6. **Post-publication review:** accept correction reports through the site contact page and revisit articles when specifications or evidence change.
 
 This workflow is a target. The repository does not yet record completed independent reviews for existing articles.

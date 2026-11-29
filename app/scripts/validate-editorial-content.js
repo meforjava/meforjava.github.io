@@ -48,32 +48,36 @@ for (const [start, target] of destinations) {
   if (destinations.has(target)) errors.push(`${start}: redirect chain or loop through ${target}`);
 }
 
-const audit = JSON.parse(fs.readFileSync(path.join(root, 'docs/editorial/EDITORIAL_AUDIT.json'), 'utf8')).articles;
-const backlog = JSON.parse(fs.readFileSync(path.join(root, 'docs/editorial/EDITORIAL_BACKLOG.json'), 'utf8')).items;
 const editorialDir = path.join(root, 'docs/editorial');
-for (const name of ['EDITORIAL_AUDIT.md', 'EDITORIAL_BACKLOG.md', 'CONTENT_CONSOLIDATION.md', 'REMOVED_CONTENT.md', 'EDITORIAL_ROADMAP.md', 'EDITORIAL_STANDARDS.md']) {
+for (const name of ['README.md', 'EDITORIAL_STANDARDS.md']) {
   const file = path.join(editorialDir, name);
   if (!fs.existsSync(file)) { errors.push(`missing editorial document ${name}`); continue; }
   const body = fs.readFileSync(file, 'utf8');
   if (!body.startsWith('# ')) errors.push(`${name}: missing primary Markdown heading`);
   if ([...body.matchAll(/^\s*```/gm)].length % 2) errors.push(`${name}: unbalanced code fences`);
 }
-if (audit.length !== 80 || new Set(audit.map(a => a.id)).size !== 80) errors.push('audit inventory does not contain 80 unique IDs');
-const auditMd = fs.readFileSync(path.join(editorialDir, 'EDITORIAL_AUDIT.md'), 'utf8');
-for (const article of audit) {
-  if ((auditMd.match(new RegExp(`^\\| ${article.id} \\|`, 'gm')) || []).length !== 1) errors.push(`${article.id}: expected exactly one primary audit row`);
-}
-const retained = audit.filter(a => a.finalDisposition.startsWith('RETAINED'));
-if (retained.length !== posts.size) errors.push('retained audit count differs from collection size');
-if (retained.filter(a => a.finalDisposition === 'RETAINED_PUBLISHED').length !== publicSlugs.size) errors.push('published audit count differs from collection');
-if (backlog.length !== retained.filter(a => a.action !== 'KEEP').length) errors.push('backlog count differs from retained revision count');
-const md = fs.readFileSync(path.join(root, 'docs/editorial/EDITORIAL_BACKLOG.md'), 'utf8');
-for (const item of backlog) {
-  if (!md.includes(`## ${item.id} — ${item.currentTitle}`)) errors.push(`${item.id}: missing Markdown backlog item`);
-  if (!md.includes(`- **Score, action, format:** ${item.currentScore}; \`${item.editorialAction}\`; current \`${item.currentPublicationType}\`; target \`${item.targetPublicationType}\``)) errors.push(`${item.id}: Markdown/JSON metadata mismatch`);
-  if (!item.executionSteps?.length || item.executionSteps.some(step => !md.includes(`- ${step}`))) errors.push(`${item.id}: article-specific execution steps missing from Markdown or JSON`);
-  if (!posts.has(item.url.replace('/posts/', ''))) errors.push(`${item.id}: missing retained article`);
-  if (!item.acceptanceCriteria?.length || !item.targetPublicationType) errors.push(`${item.id}: incomplete acceptance criteria or target type`);
+const snapshotFile = path.join(editorialDir, 'EDITORIAL_AUDIT.json');
+if (!fs.existsSync(snapshotFile)) errors.push('missing editorial collection snapshot EDITORIAL_AUDIT.json');
+else {
+  try {
+    const snapshot = JSON.parse(fs.readFileSync(snapshotFile, 'utf8'));
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(snapshot.snapshotDate || '')) errors.push('collection snapshot needs a YYYY-MM-DD snapshotDate');
+    if (!Array.isArray(snapshot.articles) || !snapshot.articles.length) errors.push('collection snapshot needs article entries');
+    else {
+      const paths = snapshot.articles.map(article => article.path);
+      if (new Set(paths).size !== paths.length) errors.push('collection snapshot has duplicate article paths');
+      for (const article of snapshot.articles) {
+        if (typeof article.path !== 'string' || !article.path.startsWith('app/content/posts/') ||
+            typeof article.title !== 'string' || !article.title.trim() ||
+            typeof article.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(article.date) ||
+            !['published', 'draft'].includes(article.status)) {
+          errors.push(`invalid collection snapshot entry: ${article.path || '(missing path)'}`);
+        }
+      }
+    }
+  } catch (error) {
+    errors.push(`invalid editorial collection snapshot: ${error.message}`);
+  }
 }
 
 const sitemap = path.join(root, 'public/sitemap.xml');
@@ -111,5 +115,5 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log(`Validated ${posts.size} Markdown articles, ${publicSlugs.size} published slugs, ${redirects.length} redirect fallbacks, ${audit.length} audit records and ${backlog.length} backlog items.`);
+  console.log(`Validated ${posts.size} Markdown articles, ${publicSlugs.size} published slugs, ${redirects.length} redirect fallbacks and editorial documentation.`);
 }

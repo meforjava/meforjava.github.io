@@ -1,6 +1,6 @@
 # Tech Chain
 
-Tech Chain is a technical blog built with Next.js and exported as a static site. The original articles are stored as Markdown in `app/content/posts/`. The CANIS KMS, Java thread dumps, and BMW blockchain posts retain their original titles, publication dates, and article text.
+Tech Chain is a technical publication built with Next.js and exported as a static site. Its article sources are Markdown files in `app/content/posts/`; each filename determines the article URL.
 
 ## Articles
 
@@ -29,4 +29,4 @@ The contact form writes to `public.contact_submissions` in the existing Supabase
 
 Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to the same values used by the reference project. Set those variables in the deployment environment as well. Only the public anon key belongs in this client-side application; do not use a service-role key. The form is part of the static export, so it sends directly to Supabase.
 
-The internal editorial audit, backlog, consolidation records, standards, and roadmap live in `docs/editorial/`. They are not part of the public article collection. Run `npm run validate:editorial` to check the retained collection, internal article links, redirect fallbacks, and audit/backlog consistency. After a build, run `node app/scripts/validate-editorial-content.js --export` to verify exported routes and that editorial documents were not published. GitHub Pages supports the six HTML redirect fallbacks in `public/posts/`, but cannot issue HTTP 301 redirects from this static export.
+The [editorial workspace](docs/editorial/README.md) contains the standards, a guide for accepting new articles, and a snapshot of the 11 article sources present on 2026-11-29. It is not part of the public article collection. Run `npm run validate:editorial` to check article links, redirect fallbacks, and editorial documentation. After a build, run `node app/scripts/validate-editorial-content.js --export` to verify exported routes and that editorial documents were not published. GitHub Pages can serve HTML redirect fallbacks in `public/posts/`, but cannot issue HTTP 301 redirects from this static export.

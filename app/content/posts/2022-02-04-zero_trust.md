@@ -1,45 +1,39 @@
 ---
-title: "Zero Trust: Uma Abordagem de Segurança em Evolução"
+title: "Zero Trust Begins Where Authentication Ends"
 date: "2022-02-04"
-excerpt: "A implementação de uma estratégia de segurança baseada em Zero Trust é uma abordagem eficaz para proteger os ativos digitais contra ataques cibernéticos, reduzindo o risco de ataques e melhorando a visibilidade e a segurança."
+updated: "2026-11-29"
+excerpt: "An authenticated connection can still carry an overprivileged request. A key-recovery service shows how Zero Trust depends on the boundary between identity, policy, and enforcement."
 category: "security"
 author: "Tech Chain Editorial"
 image: "https://cdn.pixabay.com/photo/2019/07/07/06/32/trust-4321822_1280.jpg"
 ---
 
-O que significa aplicar Zero Trust a uma organização? O texto apresenta princípios de acesso e os desafios de colocá-los em prática.
+An internal service may require a client certificate, check a password, and encrypt every byte in transit while still allowing any admitted application to use every stored key. The connection is authenticated; the authority it grants may be far broader than the task requires. That distinction is the engineering problem at the center of Zero Trust: **what evidence justifies this subject performing this action on this resource, and where is the decision enforced?**
 
-A segurança cibernética é um desafio constante para as organizações, pois os ataques e as ameaças estão em constante evolução. Uma das abordagens mais eficazes para proteger os ativos digitais é a implementação de uma estratégia de segurança baseada em Zero Trust. Neste artigo, vamos explorar o conceito de Zero Trust, seus benefícios e como implementá-lo em uma organização.
+The question is concrete in [CANIS, a Java key-recovery project whose citation metadata names Tiago Souza as its author](https://github.com/metiago/canis-kms/blob/master/CITATION.cff). CANIS's [documented threat model](https://github.com/metiago/canis-kms/blob/master/docs/threat-model.md) says that its clients authenticate over mutual TLS, but every admitted client can request decryption under any stored service key. That is an explicit design boundary for an organization-managed, shared-trust environment. It is also a useful way to see what stronger, resource-specific authorization would require. This case study reflects the project's documentation at the article's November 2026 update, rather than the state of the project on the original 2022 publication date.
 
-**O que é Zero Trust?**
+## From a trusted network to a protected resource
 
-Zero Trust é uma abordagem de segurança que assume que todos os usuários e dispositivos, independentemente de estarem dentro ou fora da rede da organização, são potencialmente mal-intencionados. Isso significa que não há confiança implícita em nenhum usuário ou dispositivo, e que todos devem ser autenticados e autorizados antes de acessar recursos ou dados.
+The traditional perimeter question was often whether a connection came from inside the corporate network. Once inside, an account or machine might reach many services. [John Kindervag's 2010 Zero Trust model at Forrester](https://www.forrester.com/webinar/No%2BMore%2BChewy%2BCenters%2BThe%2BZeroTrust%2BModel%2BOf%2BInformation%2BSecurity/WEB6741) challenged that assumption. The perimeter model also has trouble with remote work, cloud-hosted resources, and compromised internal machines. More fundamentally, a network address does not tell a service whether a particular operation is permitted.
 
-Essa abordagem foi popularizada pelo analista de segurança John Kindervag, que argumentou que a confiança é um conceito perigoso em segurança cibernética. Em vez de confiar em usuários e dispositivos, as organizações devem implementar controles de segurança rigorosos para garantir que apenas os usuários autorizados tenham acesso aos recursos e dados necessários.
+[NIST Special Publication 800-207](https://csrc.nist.gov/pubs/sp/800/207/final) defines Zero Trust without treating location or asset ownership as grounds for implicit trust. It focuses on protecting individual resources. Authentication establishes who or what is requesting access; authorization determines whether that subject can use a specific resource under the applicable policy. Access is granted on a per-session basis with the least privilege needed, and authorization to one resource does not automatically extend to another. This is more precise than the slogan "never trust, always verify": it does not demand a new login for every packet, but it does demand an explicit basis for access and a means to change or revoke it.
 
-**Benefícios do Zero Trust**
+Nor does Zero Trust require treating every employee or device as malicious. The operational assumption is that a valid identity and an internal address are insufficient evidence *by themselves*. A stolen credential, a compromised service, or an overly broad role can still satisfy a login check. The aim is to limit the authority that follows.
 
-A implementação de uma estratégia de segurança baseada em Zero Trust oferece vários benefícios, incluindo:
+## Where the decision must take effect
 
-* **Redução do risco de ataques**: Ao não confiar em usuários e dispositivos, as organizações podem reduzir o risco de ataques cibernéticos, pois os atacantes não terão acesso fácil aos recursos e dados.
-* **Melhoria da visibilidade**: O Zero Trust fornece uma visibilidade mais clara dos usuários e dispositivos que estão acessando os recursos e dados, permitindo que as organizações identifiquem e respondam a ameaças mais rapidamente.
-* **Aumento da segurança**: A implementação de controles de segurança rigorosos garante que apenas os usuários autorizados tenham acesso aos recursos e dados necessários, reduzindo o risco de vazamento de dados.
-* **Flexibilidade**: O Zero Trust pode ser implementado em uma variedade de ambientes, incluindo redes, aplicativos e dispositivos móveis.
+NIST's architecture separates three logical jobs. A **policy engine** decides whether to grant, deny, or revoke access using policy and available signals. A **policy administrator** turns that decision into an allowed or terminated communication path. A **policy enforcement point** (PEP), such as a gateway or a control at the resource, applies the decision to traffic. These are roles in an architecture, not a prescribed set of products. Device state, identity records, resource sensitivity, and activity logs may inform the policy, but only signals an organization can collect reliably can support a reliable decision.
 
-**Como implementar o Zero Trust**
+Consider one access path. In the [CANIS protocol](https://github.com/metiago/canis-kms/blob/master/docs/canisp-protocol.md), a Java client establishes TLS 1.3 with certificate validation, logs in, and can submit `|decrypt <serviceName> <payload>`. CANIS keeps the private key on the server and returns the decrypted payload, such as a file key, to the admitted client. Its threat model says service names identify keys but do not define authorization scopes: a valid client may invoke decryption or deletion for keys belonging to other services. TLS protects the channel and authenticates its participants; it does not answer whether this client should be able to unwrap *this* service's file key.
 
-Implementar uma estratégia de segurança baseada em Zero Trust requer uma abordagem holística, que inclui os seguintes passos:
+For applications that must not share that authority, a resource-specific policy would have to bind the requesting workload identity, the requested key, and the operation—`decrypt`, for example—to an allow or deny decision. Enforcement must occur before the key operation, including when the client is on the private network. The decision needs a trustworthy mapping from certificate or account to workload, rules for which workloads may use each key, and audit records that show what was requested and decided without recording key material. A gateway that merely admits the client to the whole service would leave the same authorization gap behind it. CANIS's documented design has no per-key policy; these proposed checks illustrate what a different authorization boundary would require.
 
-1. **Identificar os recursos e dados críticos**: As organizações devem identificar os recursos e dados mais críticos e valiosos, e priorizar a proteção desses ativos.
-2. **Implementar autenticação e autorização**: As organizações devem implementar controles de autenticação e autorização rigorosos, incluindo autenticação multifator, para garantir que apenas os usuários autorizados tenham acesso aos recursos e dados.
-3. **Monitorar e analisar o tráfego**: As organizações devem monitorar e analisar o tráfego de rede para identificar e responder a ameaças em tempo real.
-4. **Implementar controles de segurança**: As organizações devem implementar controles de segurança, incluindo firewalls, sistemas de detecção de intrusão e criptografia, para proteger os recursos e dados.
-5. **Treinar e educar os usuários**: As organizações devem treinar e educar os usuários sobre as melhores práticas de segurança e os riscos associados ao uso de recursos e dados.
+For its intended shared-trust environment, that boundary may be a deliberate simplification. If different teams or tenants require independent permissions, the [project recommends separate CANIS deployments](https://github.com/metiago/canis-kms/blob/master/docs/threat-model.md). That option creates isolation at a coarser boundary, with additional operational work for provisioning, backup, monitoring, and recovery. A finer-grained policy inside one service would create different costs: more policy data, identity lifecycle work, and more ways for an incorrect rule to deny a legitimate recovery request.
 
-**Conclusão**
+## What an implementation can and cannot promise
 
-O Zero Trust é uma abordagem de segurança eficaz que pode ajudar as organizações a proteger seus ativos digitais contra ataques cibernéticos. Ao implementar uma estratégia de segurança baseada em Zero Trust, as organizações podem reduzir o risco de ataques, melhorar a visibilidade, aumentar a segurança e aumentar a flexibilidade. No entanto, é importante lembrar que a implementação do Zero Trust requer uma abordagem holística e uma compreensão profunda dos recursos e dados críticos da organização.
+An organization can start by tracing a high-value access path: identify the resource and permitted operations, list the human and service identities that need them, locate the actual enforcement point, and test both an allowed request and a request that must be denied. This can expose broad service accounts and network shortcuts that a list of purchased security products may miss. Multifactor authentication helps protect human logins; service identities, short-lived credentials where practical, and explicit workload permissions address a different part of the problem. Network controls, encryption, and monitoring still matter, but none substitutes for authorization at the relevant resource boundary.
 
-Exemplo prático: ao acessar um serviço interno, valide identidade e autorização para aquela requisição, mesmo quando ela parte da rede corporativa.
+Zero Trust also introduces dependencies. If a policy service or enforcement point is unavailable, access may fail or an unsafe fallback may be tempting; its failure behavior must be designed and tested. If identity inventories or device-state signals are stale, a formally dynamic policy can make decisions on poor evidence. NIST's [analysis of Zero Trust threats](https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-207.pdf) also identifies stolen valid credentials, policy-component compromise, and denial of service. Narrow permissions reduce the reach of a compromised identity, but they cannot make an authorized action harmless or eliminate the need to secure the policy system itself.
 
-Revise uma rota de acesso crítica e verifique como identidade e autorização são validadas.
+The decisive test is therefore smaller than a claim to have "implemented Zero Trust." For a given resource, can the system distinguish an admitted client from a client authorized for *this operation*, enforce that distinction on the actual path, and show what happened when the answer was no? CANIS makes the question visible by documenting where its trust boundary ends. A mature Zero Trust design begins by making such boundaries explicit, then tightening them where the risk and the work justify it.
