@@ -4,7 +4,7 @@ date: "2020-12-04"
 excerpt: "A service can be cheap to run and expensive to observe. The bill depends on how much evidence each request creates, where it is metered, and whether that evidence changes an engineering decision."
 category: "engineering"
 author: "Tech Chain Editorial"
-draft: true
+draft: false
 ---
 
 *The cost of a service includes the evidence it generates; useful evidence must earn its place at every stage of the pipeline.*

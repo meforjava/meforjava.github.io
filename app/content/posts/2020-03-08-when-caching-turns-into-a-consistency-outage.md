@@ -4,7 +4,7 @@ date: "2020-03-08"
 excerpt: "A cache can return fast, successful responses while hiding a completed write. The resulting outage is a failure of visibility, and its remedy depends on what each read must know."
 category: "engineering"
 author: "Tech Chain Editorial"
-draft: true
+draft: false
 ---
 
 *The dangerous cache failure is sometimes a quick answer to a question whose answer has already changed.*
