@@ -6,7 +6,7 @@ excerpt: "Metrics can reveal a slow checkout, traces can locate a long operation
 category: "engineering"
 author: "Tech Chain Editorial"
 image: "https://cdn.pixabay.com/photo/2022/05/19/18/44/linux-7207969_1280.jpg"
-draft: true
+draft: false
 ---
 
 The checkout dashboard turns red. The API gateway is returning successful responses, but customers are waiting longer to place orders. Authentication, order processing, a database, and a payment provider all sit on the request path. The team's own services emit metrics, logs, and traces; the provider may expose little of its internal behavior. The on-call engineer can see the delay without yet knowing which component introduced it, or whether the slow component is itself waiting on something else.

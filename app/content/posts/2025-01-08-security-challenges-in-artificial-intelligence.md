@@ -5,7 +5,7 @@ excerpt: "A latency alarm, a trace, and a log can all be accurate while the deci
 category: "engineering"
 author: "Tech Chain Editorial"
 image: "https://cdn.pixabay.com/photo/2022/08/15/12/13/robot-7387740_1280.jpg"
-draft: true
+draft: false
 ---
 
 An order API begins missing its latency target, but its success rate is unchanged. The gateway's chart shows the slowdown. The authentication service and database report ordinary response times. A worker trace shows a fast call to an external fraud provider. None of these observations explains the extra second the customer waited. This is a **hypothetical incident**, not a report from a production system. Its difficulty lies in a common engineering mistake: treating a collection of accurate measurements as a complete account of a request.
