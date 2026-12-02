@@ -1,31 +1,30 @@
 
-import { getPostBySlug, getAllPosts } from '../../services/posts';
+import { getPublishedPostBySlug, getPublishedPosts } from '../../services/posts';
+import { notFound } from 'next/navigation';
 import markdownToHtml from '../../services/markdownToHtml';
 import Post from '@/app/components/Post';
 import { publicationMetadata } from '../../services/publicationMetadata';
 
 export async function generateStaticParams() {
-  const posts = await getAllPosts();
-  return posts.filter(post => !post.draft).map((post) => ({ slug: post.slug }));
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const post = await getPublishedPostBySlug(slug);
+  if (!post) notFound();
   return publicationMetadata(post);
 }
 
 const BlogPost = async ({ params }) => {
 
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
-
-  if (!post) {
-    return <p>Post not found!</p>;
-  }
+  const post = await getPublishedPostBySlug(slug);
+  if (!post) notFound();
 
   const { content, headings } = await markdownToHtml(post.content);
-  const posts = (await getAllPosts()).filter(item => !item.draft);
+  const posts = await getPublishedPosts();
   const index = posts.findIndex(item => item.slug === slug);
   const adjacent = { newer: posts[index - 1], older: posts[index + 1] };
   const jsonLd = {

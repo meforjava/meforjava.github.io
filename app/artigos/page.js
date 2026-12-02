@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getAllPosts } from '../services/posts';
+import { getPublishedPosts } from '../services/posts';
 import PostList from '../components/PostList';
 
 export const metadata = {
@@ -10,6 +10,6 @@ export const metadata = {
 };
 
 export default async function ArchivePage() {
-  const posts = (await getAllPosts()).filter(post => !post.draft);
+  const posts = await getPublishedPosts();
   return <div className="container archive-page"><div className="page-kicker"><Link href="/" className="backlink">← Home</Link></div><header className="page-intro"><span className="eyebrow">Publications / Archive</span><h1>Articles and analysis.</h1><p>Browse Tech Chain publications by topic or search the archive.</p></header><PostList posts={posts} searchable /></div>;
 }

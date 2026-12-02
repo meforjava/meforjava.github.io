@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
+const { isValidPublicationDate } = require('../services/publicationVisibility.cjs');
 
 const directory = path.join(process.cwd(), 'app', 'content', 'posts');
 const domains = new Set([
@@ -24,7 +25,7 @@ for (const name of files) {
   const { data, content } = matter(fs.readFileSync(path.join(directory, name), 'utf8'));
   const issue = message => errors.push(`${name}: ${message}`);
   if (typeof data.title !== 'string' || !data.title.trim()) issue('missing title');
-  if (typeof data.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(data.date)) issue('date must be YYYY-MM-DD');
+  if (!isValidPublicationDate(data.date)) issue('date must be a valid YYYY-MM-DD calendar date');
   if (!domains.has(data.category)) issue(`unknown category: ${data.category}`);
   if (data.type && !types.has(data.type)) issue(`unknown type: ${data.type}`);
   if (data.type === 'profile') {

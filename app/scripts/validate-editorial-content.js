@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
+const { isPublished } = require('../services/publicationVisibility.cjs');
 
 const root = process.cwd();
 const postDir = path.join(root, 'app/content/posts');
@@ -11,7 +12,7 @@ const posts = new Map(files.map(name => {
   return [slug, { data, content, name }];
 }));
 const errors = [];
-const publicSlugs = new Set([...posts].filter(([, p]) => !p.data.draft).map(([slug]) => slug));
+const publicSlugs = new Set([...posts].filter(([, p]) => isPublished(p.data)).map(([slug]) => slug));
 
 for (const [slug, post] of posts) {
   if (!post.content.trim()) errors.push(`${post.name}: empty Markdown body`);

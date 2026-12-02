@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import publicationVisibility from './publicationVisibility.cjs';
 
 const postsDirectory = path.join(process.cwd(), '/app/content/posts');
 const publicationTypes = new Set(['whitepaper', 'research-note', 'article', 'profile']);
@@ -69,10 +70,25 @@ export async function getAllPosts() {
   return sortedPosts;
 }
 
+export async function getPublishedPosts() {
+  const posts = await getAllPosts();
+  return posts.filter(post => publicationVisibility.isPublished(post));
+}
+
 export async function getPostBySlug(slug) {
   const filePath = path.join(postsDirectory, `${slug}.md`);
   const fileContents = await fs.promises.readFile(filePath, 'utf8');
 
   const { data, content } = matter(fileContents);
   return { ...normalizePost(slug, data), content };
+}
+
+export async function getPublishedPostBySlug(slug) {
+  try {
+    const post = await getPostBySlug(slug);
+    return publicationVisibility.isPublished(post) ? post : null;
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
 }

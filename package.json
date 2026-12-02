@@ -5,7 +5,7 @@
   "scripts": {
     "clean": "rimraf .next",
     "dev": "next dev",
-    "build": "npm run validate:publications && npm run clean && next build && node app/scripts/generate-sitemap.js",
+    "build": "npm run validate:publications && npm run clean && node app/scripts/generate-sitemap.js && next build",
     "validate:publications": "node app/scripts/validate-publications.js",
     "validate:editorial": "node app/scripts/validate-editorial-content.js",
     "start": "next start",

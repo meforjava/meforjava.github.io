@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { getAllPosts } from './services/posts';
+import { getPublishedPosts } from './services/posts';
 import { categoryLabel } from './services/publicationLabels';
 import { byline, displayDate, plainExcerpt } from './services/editorial';
 
@@ -10,7 +10,7 @@ export const metadata = {
 };
 
 export default async function Home() {
-  const posts = (await getAllPosts()).filter(post => !post.draft);
+  const posts = await getPublishedPosts();
   const featured = posts.find(post => post.featured) || posts[0];
   const latest = posts.filter(post => post.slug !== featured?.slug).slice(0, 4);
 

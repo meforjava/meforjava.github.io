@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
+const { isPublished } = require('../services/publicationVisibility.cjs');
 
 const directory = path.join(process.cwd(), 'app', 'content', 'posts');
 const sitemapPath = path.join(process.cwd(), 'public', 'sitemap.xml');
@@ -22,7 +23,7 @@ const publishedPosts = fs.readdirSync(directory)
     const { data } = matter(fs.readFileSync(path.join(directory, name), 'utf8'));
     return { slug: name.slice(0, -3), ...data };
   })
-  .filter(post => !post.draft);
+  .filter(post => isPublished(post));
 const entries = publishedPosts.map(post => {
     const location = `${baseUrl}/posts/${encodeURIComponent(post.slug)}`;
     const modified = post.updated || post.date;

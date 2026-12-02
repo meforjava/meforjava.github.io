@@ -1,11 +1,11 @@
 
-import { getAllPosts } from '@/app/services/posts';
+import { getPublishedPosts } from '@/app/services/posts';
 import PostList from '@/app/components/PostList';
 import { categoryLabel } from '@/app/services/publicationLabels';
 
 export async function generateStaticParams() {
-  const posts = await getAllPosts();
-  return [...new Set(posts.filter(post => !post.draft).map(post => post.category).filter(Boolean))].map(category => ({ category }));
+  const posts = await getPublishedPosts();
+  return [...new Set(posts.map(post => post.category).filter(Boolean))].map(category => ({ category }));
 }
 
 export async function generateMetadata({ params }) {
@@ -18,9 +18,9 @@ export default async function CategoryPage({ params }) {
 
   const { category } = await params;
 
-  const allPosts = await getAllPosts();
+  const allPosts = await getPublishedPosts();
   
-  const filteredPosts = allPosts.filter(post => !post.draft && post.category === category);
+  const filteredPosts = allPosts.filter(post => post.category === category);
 
   return (
     <div className="post-list-page">
