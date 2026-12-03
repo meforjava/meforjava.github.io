@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
-const measurementId = 'G-ZX7XSEP3NY';
+const measurementId = 'G-SQGHEYT2GW';
 const preferenceKey = 'analytics-preference';
 
 export default function AnalyticsPreferences() {
