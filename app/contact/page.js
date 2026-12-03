@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { getSupabaseClient } from '../lib/supabase';
 import { saveContactSubmission } from '../services/contact';
 
@@ -123,6 +124,7 @@ export default function Contact() {
                   </div>
                 )}
 
+                <p className="contact-privacy-note">We use the information in this form to handle your message. See our <Link href="/privacy-policy">Privacy Policy</Link>.</p>
                 <div className="text-center">
                   <button
                     type="submit"

@@ -1,7 +1,7 @@
 import TopBar from "./components/TopBar";
 import "./styles/globals.scss";
 import Footer from './components/Footer';
-import GoogleAnalytics from './components/GoogleAnalytics';
+import AnalyticsPreferences from './components/AnalyticsPreferences';
 
 export const metadata = {
   title: "Tech Chain",
@@ -12,7 +12,6 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <GoogleAnalytics />
       <body>
         <a className="sr-only skip-link" href="#main-content">Skip to main content</a>
         <TopBar />
@@ -20,6 +19,7 @@ export default function RootLayout({ children }) {
           {children}
         </main>
         <Footer />
+        <AnalyticsPreferences />
       </body>
     </html>
   );

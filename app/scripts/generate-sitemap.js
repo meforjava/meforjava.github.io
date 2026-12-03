@@ -31,7 +31,7 @@ const entries = publishedPosts.map(post => {
   });
 
 entries.unshift(`<url><loc>${baseUrl}/</loc></url>`);
-for (const route of ['/artigos', '/editorial', '/about', '/contact']) entries.push(`<url><loc>${baseUrl}${route}</loc></url>`);
+for (const route of ['/artigos', '/editorial', '/contact', '/privacy-policy', '/terms-of-use']) entries.push(`<url><loc>${baseUrl}${route}</loc></url>`);
 for (const category of new Set(publishedPosts.map(post => post.category).filter(Boolean))) {
   entries.push(`<url><loc>${baseUrl}/categories/${encodeURIComponent(category)}</loc></url>`);
 }
