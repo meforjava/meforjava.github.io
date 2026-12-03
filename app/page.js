@@ -4,9 +4,15 @@ import { getPublishedPosts } from './services/posts';
 import { categoryLabel } from './services/publicationLabels';
 import { byline, displayDate, plainExcerpt } from './services/editorial';
 
+const homeTitle = 'Tech Chain — Independent Technical Publication';
+const homeDescription = 'Independent technical analysis of computing and software engineering, grounded in evidence, primary sources, and engineering practice.';
+
 export const metadata = {
+  title: homeTitle,
+  description: homeDescription,
   alternates: { canonical: '/' },
-  openGraph: { type: 'website', title: 'Tech Chain', description: 'Independent, evidence-based analysis of computing and software engineering.', url: '/' },
+  openGraph: { type: 'website', title: homeTitle, description: homeDescription, url: '/', images: [{ url: '/editorial/og-fallback.png', alt: 'Tech Chain — independent technical publication' }] },
+  twitter: { card: 'summary_large_image', title: homeTitle, description: homeDescription, images: ['/editorial/og-fallback.png'] },
 };
 
 export default async function Home() {
@@ -33,6 +39,6 @@ export default async function Home() {
         <aside className="side-statement"><span className="eyebrow">About the publication</span><h2>Engineering questions deserve evidence.</h2><p>Tech Chain is an independent technical publication focused on computing and software engineering. We examine mechanisms, trade-offs, and limits through sources and reproducible work.</p><Link href="/editorial" className="button-text">Explore our editorial approach <span className="arrow" aria-hidden="true">↗</span></Link></aside>
       </div>
     </div>
-    <section className="pillars"><div className="container"><span className="eyebrow">A clear editorial focus</span><h2>Depth over volume.</h2><div className="pillar-grid"><div className="pillar"><span>01</span><h3>Ideas</h3><p>Technical articles and analysis of real engineering questions.</p></div><div className="pillar"><span>02</span><h3>People</h3><p>Room for future profiles and interviews of editorial interest.</p></div><div className="pillar"><span>03</span><h3>Context</h3><p>Clear authorship, dates, sources, and formats for every publication.</p></div></div></div></section>
+    <section className="pillars"><div className="container"><span className="eyebrow">A clear editorial focus</span><h2>Depth over volume.</h2><div className="pillar-grid"><div className="pillar"><span>01</span><h3>Ideas</h3><p>Technical articles and analysis of real engineering questions.</p></div><div className="pillar"><span>02</span><h3>People</h3><p>The people, decisions, and engineering ideas behind influential technologies.</p></div><div className="pillar"><span>03</span><h3>Context</h3><p>Clear authorship, dates, sources, and formats for every publication.</p></div></div></div></section>
   </>;
 }
