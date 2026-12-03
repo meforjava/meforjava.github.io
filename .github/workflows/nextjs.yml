@@ -31,6 +31,9 @@ concurrency:
 jobs:
   # Build job
   build:
+    environment:
+      name: github-pages
+      deployment: false
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -79,11 +82,11 @@ jobs:
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
       - name: Build with Next.js
         env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL || secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY || secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
         run: |
           if [ -z "$NEXT_PUBLIC_SUPABASE_URL" ] || [ -z "$NEXT_PUBLIC_SUPABASE_ANON_KEY" ]; then
-            echo "::error::Contact form build configuration is missing. Set the two NEXT_PUBLIC_SUPABASE repository Actions secrets."
+            echo "::error::Contact form build configuration is missing. Set the two NEXT_PUBLIC_SUPABASE variables or secrets in the github-pages environment."
             exit 1
           fi
           npm run build
