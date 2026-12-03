@@ -8,6 +8,8 @@
     "build": "npm run validate:publications && npm run clean && node app/scripts/generate-sitemap.js && next build",
     "validate:publications": "node app/scripts/validate-publications.js",
     "validate:editorial": "node app/scripts/validate-editorial-content.js",
+    "test:analytics-browser": "node app/scripts/validate-analytics-browser.cjs",
+    "validate:institutional-export": "node app/scripts/validate-institutional-export.cjs",
     "start": "next start",
     "lint": "next lint"
   },

@@ -40,8 +40,7 @@ export default function Contact() {
       await saveContactSubmission(getSupabaseClient(), formData);
       setStatus({ type: 'success', message: 'Message sent successfully!' });
       setFormData(emptyForm);
-    } catch (error) {
-      console.error('Error saving contact submission:', error);
+    } catch {
       setStatus({ type: 'error', message: 'Unable to send your message. Please try again later.' });
     } finally {
       setIsSubmitting(false);

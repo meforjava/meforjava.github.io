@@ -17,7 +17,8 @@ export default function TopBar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const theme = localStorage.getItem('theme') || 'light';
+    let theme = 'light';
+    try { theme = localStorage.getItem('theme') || 'light'; } catch { /* Browser storage may be unavailable. */ }
     setIsDarkMode(theme === 'dark');
     document.body.setAttribute('data-bs-theme', theme);
   }, []);
@@ -27,7 +28,7 @@ export default function TopBar() {
     const theme = isDarkMode ? 'light' : 'dark';
     setIsDarkMode(!isDarkMode);
     document.body.setAttribute('data-bs-theme', theme);
-    localStorage.setItem('theme', theme);
+    try { localStorage.setItem('theme', theme); } catch { /* Keep the selected theme for this page. */ }
   }
 
   return <header className="site-header">
