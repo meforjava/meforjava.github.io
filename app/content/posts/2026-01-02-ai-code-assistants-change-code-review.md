@@ -1,6 +1,6 @@
 ---
 title: "AI Code Assistants Are Changing What Senior Developers Must Review"
-date: "2026-12-02"
+date: "2026-01-02"
 excerpt: "AI can produce a plausible pull request faster than a team can establish whether it preserves the right behavior. Senior reviewers need evidence of intent, system effects, and independent tests, with effort matched to the cost of a mistake."
 category: "engineering"
 author: "Tech Chain Editorial"
