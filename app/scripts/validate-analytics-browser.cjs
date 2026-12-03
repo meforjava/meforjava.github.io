@@ -230,6 +230,13 @@ async function main() {
     await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
     assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
     console.log('PASS editorial attribution layout at mobile and desktop widths');
+
+    await send('Page.navigate', { url: `${origin}/posts/2020-07-04-microservices-pros-cons` });
+    await until(() => evaluate('location.pathname === "/posts/2026-02-08-microservices_when_the_complexity_isnt_worth_it"'));
+    await send('Page.navigate', { url: `${origin}/posts/2021-07-04-devops-culture-misunderstandings` });
+    await until(() => evaluate('location.pathname === "/posts/2021-07-04-devops-culture-misunderstandings" && Boolean(document.querySelector("[data-techchain-legacy=unavailable]"))'));
+    assert.equal(await evaluate('document.querySelector("[data-techchain-legacy=unavailable] a").getAttribute("href")'), '/artigos');
+    console.log('PASS corrected legacy redirect and unavailable page with JavaScript disabled');
   } finally {
     if (ws) ws.close();
     browser.kill();

@@ -52,6 +52,4 @@ Before extracting a service, ask whether it can actually be deployed and scaled 
 
 Distributed systems remain difficult to diagnose even with metrics, logs, and traces because those signals record different parts of an execution under imperfect coverage, sampling, and retention. The decisive step is not collecting more events indiscriminately: it is knowing what each measurement can establish, instrumenting the boundary that separates competing explanations, and checking whether the telemetry pipeline preserved the evidence. In choosing microservices, a team also chooses how many of those boundaries it will have to explain during the next incident.
 
-Related reading: [Microservices: When the Complexity Isn't Worth It](/posts/2026-02-08).
-
-Next: [Why Distributed Systems Remain Hard to Diagnose](/posts/2020-01-04-the-rise-of-quantum-computing).
+Next: [Why Distributed Systems Remain Hard to Diagnose](/posts/2024-05-04-why-distributed-systems-remain-hard-to-diagnose).
