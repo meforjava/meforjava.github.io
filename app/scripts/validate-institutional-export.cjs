@@ -43,11 +43,11 @@ for (const [oldRoute, destination, canonical] of [
 }
 
 const editorial = read('editorial.html');
-assert(/<section[^>]*id="attribution"[^>]*>.*?<h2>Authorship and attribution<\/h2>.*?<h3>Visual assets and licensing<\/h3>/s.test(editorial), 'Visual licensing is outside attribution');
-assert(editorial.includes('id="visual-assets"'), 'Missing visual assets anchor');
+assert(/<section[^>]*id="attribution"[^>]*>.*?<h2>Authorship and attribution<\/h2>/s.test(editorial), 'Missing authorship and attribution section');
+assert(!editorial.includes('Visual assets and licensing'), 'Visual assets section remains on editorial page');
 assert(read('robots.txt').includes(`Sitemap: ${base}/sitemap.xml`), 'Missing robots sitemap declaration');
 
-console.log(`Validated ${urls.length} sitemap URLs, institutional canonicals, editorial hierarchy, deprecated routes, and robots.txt.`);
+console.log(`Validated ${urls.length} sitemap URLs, institutional canonicals, editorial content, deprecated routes, and robots.txt.`);
 
 if (process.argv.includes('--production')) {
   (async () => {
