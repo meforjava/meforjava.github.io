@@ -43,4 +43,4 @@ For a proposed move, establish a baseline for cost per useful unit of work, peak
 
 Repatriation is most persuasive when an operator can turn predictable demand and existing operational capability into a durable advantage. The 37signals case shows how existing data center capacity can change the economics; other organizations must establish their own baseline. A cheaper server is useful evidence only when the workload still meets its performance, security, and recovery obligations after the move.
 
-For a broader cost comparison, see [Public cloud versus internal infrastructure: the cost factors](/posts/2023-08-04-public-cloud-vs-internal-infrastructure-cost-comparison).
+For a broader cost comparison, see [Public cloud versus internal infrastructure: the cost factors](/posts/2023-07-04-public-cloud-vs-internal-infrastructure-cost-comparison).

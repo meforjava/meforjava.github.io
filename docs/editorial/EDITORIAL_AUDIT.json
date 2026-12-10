@@ -1,0 +1,72 @@
+{
+  "snapshotDate": "2026-11-29",
+  "description": "The eleven Markdown article sources present when TechChain reset its collection. This is a historical inventory, not a publication gate or a record of completed editorial review.",
+  "articles": [
+    {
+      "path": "app/content/posts/2020-01-04-quantum-computings-promise-depends-on-the-problem.md",
+      "title": "Quantum Computing's Promise Depends on the Problem",
+      "date": "2020-01-04",
+      "status": "published"
+    },
+    {
+      "path": "app/content/posts/2021-08-04-deprecation-services-challenges-and-strategies.md",
+      "title": "When an AWS Service Shuts Down, What Actually Has to Move?",
+      "date": "2021-08-04",
+      "status": "published"
+    },
+    {
+      "path": "app/content/posts/2022-02-04-zero_trust.md",
+      "title": "Zero Trust Begins Where Authentication Ends",
+      "date": "2022-02-04",
+      "status": "published"
+    },
+    {
+      "path": "app/content/posts/2022-06-08-java-and-jca-in-the-development-of-canis-key-management-system-kms-a-technical-perspective.md.md",
+      "title": "Java Cryptography and the Limits of Key Recovery",
+      "date": "2022-06-08",
+      "status": "draft"
+    },
+    {
+      "path": "app/content/posts/2023-08-04-public-cloud-vs-internal-infrastructure-cost-comparison.md",
+      "title": "Public Cloud vs. Internal Infrastructure: What Does the Workload Cost?",
+      "date": "2023-08-04",
+      "status": "published"
+    },
+    {
+      "path": "app/content/posts/2024-05-04-how-linux-kernel-changed-technology.md",
+      "title": "Why Distributed Systems Remain Hard to Diagnose",
+      "date": "2024-05-04",
+      "status": "published"
+    },
+    {
+      "path": "app/content/posts/2024-11-04-open-source-struggles.md",
+      "title": "Open Source Maintenance Is an Engineering Responsibility",
+      "date": "2024-11-04",
+      "status": "published"
+    },
+    {
+      "path": "app/content/posts/2025-01-08-security-challenges-in-artificial-intelligence.md",
+      "title": "The Missing Evidence in Distributed-System Incidents",
+      "date": "2025-01-08",
+      "status": "published"
+    },
+    {
+      "path": "app/content/posts/2025-09-04-cloud_repatriation_when_moving_a_workload_back_makes_sense.md",
+      "title": "Cloud repatriation: when moving a workload back makes sense",
+      "date": "2025-09-04",
+      "status": "published"
+    },
+    {
+      "path": "app/content/posts/2026-02-08-microservices_when_the_complexity_isnt_worth_it.md",
+      "title": "Microservices: When the Complexity Isn't Worth It",
+      "date": "2026-02-08",
+      "status": "published"
+    },
+    {
+      "path": "app/content/posts/2026-11-24-when-retries-make-an-outage-worse.md",
+      "title": "When Retries Make an Outage Worse",
+      "date": "2026-11-24",
+      "status": "published"
+    }
+  ]
+}
