@@ -41,13 +41,6 @@ Souza began with a question about whether a recipient could open an encrypted fi
 
 
 
-## Professional and Academic Profiles
-
-- [GitHub — Tiago Souza](https://github.com/metiago)
-- [Google Scholar — Tiago Souza](https://scholar.google.com/citations?user=_utDKSIAAAAJ)
-- [Canis — Open-Source Project](https://github.com/metiago/canis)
-- [Scientific Publication — DOI](https://doi.org/10.33448/rsd-v15i11.52240)
-
 ## References
 
 1. Tiago Ribeiro de Souza. “Asynchronous encrypted file exchange and key recovery under shared trust: An empirical evaluation.” *Research, Society and Development*, 15(11), e210151152240, November 30, 2026. [Journal article](https://rsdjournal.org/rsd/article/view/52240) · [DOI](https://doi.org/10.33448/rsd-v15i11.52240).
