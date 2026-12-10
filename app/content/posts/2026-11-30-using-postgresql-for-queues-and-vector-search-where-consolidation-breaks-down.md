@@ -5,7 +5,7 @@ abstract: "Keeping jobs, embeddings, and application records in one database can
 excerpt: "PostgreSQL can carry job queues and vector search alongside transactional data, but queue churn and vector index work share the same capacity. The exit point is measurable interference, not a fashionable scale threshold."
 category: "databases"
 author: "Byline pending editorial approval"
-draft: true
+draft: false
 ---
 
 Consider a **hypothetical** document service. When a user uploads a file, it records the document and schedules text extraction. After extraction, it stores an embedding for semantic search. Putting the document row, the job row, and the eventual vector in PostgreSQL looks economical: one database to back up, one access-control model to join against, and no separate broker or search cluster to reconcile. The same choice also asks a transactional database to absorb polling workers, frequent job-state changes, and similarity queries whose performance depends on large indexes.

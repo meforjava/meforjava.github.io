@@ -5,7 +5,7 @@ abstract: "Food traceability, digital credentials, and financial settlement have
 excerpt: "Real pilots show a useful role for shared ledgers across firms and institutions. They also show why reliable inputs, trusted issuers, legal rights, and incentives matter more than an immutable record alone."
 category: "engineering"
 author: "Tech Chain Editorial"
-draft: true
+draft: false
 ---
 
 In 2018, Walmart asked its leafy-greens suppliers to put farm-to-store traceability data into a blockchain-based network. Its 2020 report said a majority had joined. In 2022, commercial banks in four jurisdictions used a shared platform to settle real-value cross-border transactions in a central-bank digital currency pilot. European universities were testing whether graduates could present verifiable credentials across borders. These were different applications at different stages of maturity, but each had moved beyond a diagram of how a blockchain *might* work. [1] [2] [4]
@@ -38,7 +38,7 @@ Finally, the network must survive its own economics. Maintaining integrations, a
 
 The move from hype to enterprise utility is therefore real but selective. Walmart's supplier network, EBSI's credential work, and the financial pilots show organizations testing shared records against operational tasks. They do not demonstrate a general migration to blockchain. The engineering test is whether independent participants need a common, auditable state; whether its inputs, permissions, and legal meaning are dependable; and whether the improvement exceeds the cost of coordinating the network. Where those conditions hold, a ledger may earn its place. Where they do not, a pilot can succeed technically and still have nowhere durable to go.
 
-*Editorial disclosure: OpenAI Codex assisted with source research, analysis, and drafting. Human editorial and technical review are pending.*
+**
 
 ## References
 

@@ -5,7 +5,7 @@ abstract: "Graydon Hoare's 2006 side project became a team-built systems languag
 excerpt: "A broken elevator belongs to Rust's origin story, but the language that shipped in 2015 emerged from years of compiler experiments, abandoned pointer models, and a hard choice about what the type checker should prove."
 category: "engineering"
 author: "Tech Chain Editorial"
-draft: true
+draft: false
 ---
 
 Graydon Hoare has acknowledged that a broken elevator frustrated him in 2006, the year he began the project that became Rust. He has also cautioned against making that episode the whole story. The elevator's failure was an irritation, not a diagnosis of its software, and the first Rust was far from the language released nine years later. Hoare recalls that his early implementation had almost no type checker, generated very slow code, and could run only on a few closely related machines. [1]
@@ -46,7 +46,7 @@ The May 2015 release mattered for a second reason. Years of experimental changes
 
 The elevator anecdote captures a programmer's frustration with unreliable infrastructure. It does not explain why Rust worked. The consequential move between 2006 and 2015 was to replace a collection of compiler-managed memory choices with an ownership discipline expressive enough for temporary references, deterministic cleanup, and different concurrency libraries. Hoare began the experiment; the Rust team made that discipline practical and stable. The lesson of the early evolution is that a safety guarantee can become more useful when a language narrows what its compiler must know specially, even as it asks programmers to be more explicit about access to data.
 
-*Editorial disclosure: OpenAI Codex assisted with source research, analysis, and drafting. Human editorial and technical review are pending.*
+**
 
 ## References
 

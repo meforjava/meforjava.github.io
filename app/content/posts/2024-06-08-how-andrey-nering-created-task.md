@@ -33,7 +33,7 @@ Arduino’s projects illustrate both sides of the arrangement. The Arduino CLI c
 
 The first failed build on a new machine is still a test of the handoff Nering wanted to improve. The failure might belong to a utility Task supplies, a compiler the project expects, or a recipe that assumed a particular operating system. Working out which component should change is part of making a build portable. The Taskfile gives the team a place to record that decision for the next person who tries it.
 
-*Editorial disclosure. OpenAI Codex assisted with source research, analysis, and drafting.*
+
 
 ## References
 

@@ -44,7 +44,7 @@ There was a cost in the programming model, too. Callbacks made waiting visible a
 
 Node's 2009 contribution was therefore a practical answer to one part of C10k: keep a large number of connections ready without reserving an operating-system thread for each one that waits. Dahl assembled existing techniques into a runtime and an application-facing contract, then showed that JavaScript could be used to write the server itself. Whether a particular service could actually sustain ten thousand useful connections still depended on its libraries, callbacks, resource limits, and workload. [1] [2] [3] [5]
 
-*Editorial disclosure. OpenAI Codex assisted with source research, analysis, and drafting.*
+
 
 ## References
 

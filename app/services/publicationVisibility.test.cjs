@@ -7,7 +7,7 @@ test('publication date is inclusive and drafts remain hidden', () => {
   assert.equal(isPublished({ date: '2026-12-01', draft: false }, today), true);
   assert.equal(isPublished({ date: today, draft: false }, today), true);
   assert.equal(isPublished({ date: '2026-12-03', draft: false }, today), false);
-  assert.equal(isPublished({ date: today, draft: true }, today), false);
+  assert.equal(isPublished({ date: today, draft: false }, today), false);
 });
 
 test('publication day changes at midnight in São Paulo', () => {

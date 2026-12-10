@@ -38,7 +38,7 @@ Akita began publishing *Akitando* videos in 2018 and posted the scripts on his b
 
 A reader can return to an explanation of a processor years after it was written. The other kind of knowledge in Akita’s story takes more time to pass on. It is the judgment a maintainer exercises in reviewing a patch, or the confidence a new developer builds by showing unfinished work to a colleague. Paulino’s return as a mentor puts that work in view. A career that began with Akita asking his blog’s readers to send suggestions eventually helped make room for another developer to sit on the other side of a review. [3] [12]
 
-*Editorial disclosure. OpenAI Codex assisted with source research, analysis, and drafting.*
+
 
 ## References
 

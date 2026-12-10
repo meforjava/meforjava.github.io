@@ -39,7 +39,7 @@ In the Python Developers Survey, run by the Python Software Foundation and JetBr
 
 Ramírez started by testing how a declaration reads in an editor. Once FastAPI turns that declaration into a public contract, its most consequential readers may be people who never see the Python code. They experience the design through the requests their software can keep making as the service evolves.
 
-*Editorial disclosure. OpenAI Codex assisted with source research, analysis, and drafting.*
+
 
 ## References
 

@@ -30,7 +30,7 @@ The follow-up to the MySQL2 hang illustrates a separate limit. Araújo’s Febru
 
 Even with the same files, a passing run covers the conditions the project chose. MySQL2’s Deno test configuration grants all Deno permissions. An application that grants only specific access has a different set of conditions to test. The column-inspection test that prompted the original report now takes its expected database name from the configuration. When that assertion runs, it checks that the driver reported the database the test was set up to use. Poku makes it possible to ask for that evidence from three runtimes using the same assertion. For the maintainer reading the results, the value of the comparison still depends on knowing which tests actually ran and under what conditions. [13] [14] [15]
 
-*Editorial disclosure. OpenAI Codex assisted with source research, analysis, and drafting.*
+
 
 ## References
 

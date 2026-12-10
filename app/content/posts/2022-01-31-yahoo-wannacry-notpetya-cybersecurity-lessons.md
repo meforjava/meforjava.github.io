@@ -4,7 +4,7 @@ date: "2022-01-31"
 excerpt: "A breach measured in billions of accounts, a worm that interrupted medical care, and a destructive campaign that crossed borders exposed three different security failures: uncertain scope, untested resilience, and trust that spread an attack."
 category: "security"
 author: "Tech Chain Editorial"
-draft: true
+draft: false
 ---
 
 *The defining incidents of the 2010s did more than enlarge the threat list. They changed the questions that executives, engineers, and governments had to answer about evidence, continuity, and responsibility.*

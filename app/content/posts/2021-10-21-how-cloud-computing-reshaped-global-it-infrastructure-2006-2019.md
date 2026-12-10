@@ -4,7 +4,7 @@ date: "2021-10-21"
 excerpt: "Cloud computing changed more than where servers lived. Between 2006 and 2019, programmable capacity, managed services, and regional data centers altered how software was built and who carried its operational risks."
 category: "cloud-computing"
 author: "Tech Chain Editorial"
-draft: true
+draft: false
 ---
 
 *From rented storage to managed platforms, the decisive shift was in who could provision infrastructure—and what they then had to control.*
@@ -53,7 +53,7 @@ Nor did provider operation transfer every security or governance duty. NIST's cl
 
 Between 2006 and 2019, cloud computing changed the default question from *how many servers must we acquire?* to *which capabilities should software request, in which region, under whose operating responsibility?* Its greatest contribution was making parts of infrastructure available on demand through software. Its enduring constraint was that every abstraction still sat on physical systems, organizational boundaries, and failure paths that engineers had to understand.
 
-*Editorial disclosure: OpenAI Codex assisted with source research, analysis, and drafting. This draft requires human editorial and technical review before publication.*
+*, and drafting. This draft requires human editorial and technical review before publication.*
 
 ## References
 

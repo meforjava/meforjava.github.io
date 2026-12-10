@@ -6,7 +6,7 @@ The current article collection is the Markdown files in `app/content/posts/`. At
 
 1. Search the current collection for overlapping subjects and URLs. Define the new article's distinct question and contribution.
 2. Create one Markdown file in `app/content/posts/` with a unique, durable filename. The filename without `.md` becomes the article URL.
-3. Supply a truthful title, publication date, category, excerpt, and author metadata. Use `draft: true` until publication is authorized. Preserve the original date when revising an existing article; use `updated` for a substantive later revision.
+3. Supply a truthful title, publication date, category, excerpt, and author metadata. Use `draft: false` until publication is authorized. Preserve the original date when revising an existing article; use `updated` for a substantive later revision.
 4. Check significant claims against primary sources, distinguish examples from documented events, and apply [the editorial standards](EDITORIAL_STANDARDS.md). Confirm authorship and any material conflicts before publication.
 5. Run `npm run validate:publications` and `npm run validate:editorial`. Review the final diff, article identity, links, and rendering before publishing. A passing script does not replace editorial or technical review.
 

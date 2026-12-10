@@ -37,7 +37,7 @@ In a later livestream hosted by 3 Pontos, Ferreira demonstrated how to build a p
 
 A group chat can help someone get unstuck quickly. A public example or support thread gives the next person something they can inspect and build on. How many participants went on to contribute upstream remains an open question. What the toggle thread leaves behind is a record someone who never met Ferreira can follow, from the symptom a user described to the line that changed and the version that shipped. [1] [2] [3] [13]
 
-*Editorial disclosure. OpenAI Codex assisted with source research, analysis, and drafting.*
+
 
 ## References
 

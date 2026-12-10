@@ -4,7 +4,7 @@ date: "2022-11-13"
 excerpt: "TensorFlow, PyTorch, JAX, and model libraries have widened the choices for building AI. The harder engineering question is how to make their outputs reproducible, testable, and reversible in production."
 category: "engineering"
 author: "Tech Chain Editorial"
-draft: true
+draft: false
 ---
 
 *More model-building tools make experimentation easier. They also make the contracts around data, evaluation, deployment, and ownership harder to ignore.*
@@ -66,4 +66,4 @@ AI frameworks have made the model-building step more accessible and more varied.
 9. Nithya Sambasivan and colleagues, [*“Everyone Wants to Do the Model Work, Not the Data Work”: Data Cascades in High-Stakes AI*](https://research.google/pubs/everyone-wants-to-do-the-model-work-not-the-data-work-data-cascades-in-high-stakes-ai/), CHI, 2021.
 10. Shreya Shankar and colleagues, [*Operationalizing Machine Learning: An Interview Study*](https://arxiv.org/abs/2209.09125), preprint, September 2022.
 
-*Editorial disclosure: AI assistance was used to research and draft this article.*
+*: AI assistance was used to research and draft this article.*

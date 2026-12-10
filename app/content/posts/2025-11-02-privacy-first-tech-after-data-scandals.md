@@ -4,7 +4,7 @@ date: "2025-11-02"
 excerpt: "Scandals exposed how far personal data could travel. As GDPR enforcement matured, the consequential response moved from privacy notices to choices about collection, tracking, retention, and the systems needed to prove those choices work."
 category: "engineering"
 author: "Tech Chain Editorial"
-draft: true
+draft: false
 ---
 
 *Regulators made consent screens and advertising models visible targets. The harder shift is beneath the interface: can a company explain, limit, and undo what its software does with personal data?*

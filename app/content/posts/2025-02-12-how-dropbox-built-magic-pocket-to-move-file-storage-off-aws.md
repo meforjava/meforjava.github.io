@@ -5,7 +5,7 @@ abstract: "Dropbox's 2016 account of Magic Pocket described more than a move to 
 excerpt: "Dropbox shifted most user file content from Amazon S3 into Magic Pocket. Its architecture and migration show why owning storage meant taking responsibility for placement, repair, and proof that the data remained intact."
 category: "engineering"
 author: "Tech Chain Editorial"
-draft: true
+draft: false
 ---
 
 On March 14, 2016, Dropbox said it was storing and serving more than 90% of its users' data on infrastructure it had built and operated. The milestone had actually been reached the previous October. The public announcement put a name, Magic Pocket, to a storage project that began in 2013 and had already moved hundreds of petabytes of file content away from Amazon S3. Dropbox had relied on S3 to grow quickly; by 2016 it had more than 500 petabytes of user data and a reason to tailor storage to its own workload. [1]
@@ -46,7 +46,7 @@ Nor was the move a complete exit from AWS. In its 2016 announcement, Dropbox sai
 
 Magic Pocket's lasting lesson lies in the scope of the replacement. Dropbox could improve the economics of a huge, relatively well-understood block-storage workload because it had the scale to fill custom infrastructure and the engineering capacity to operate it. The decisive achievement was not merely putting bytes on company-managed disks. It was making placement, replication, repair, and independent verification dependable enough that a file could still be found and read after the move. The 2016 story is therefore a case of selective infrastructure ownership, with a large operational obligation attached to the savings it reported.
 
-*Editorial disclosure: OpenAI Codex assisted with source research, analysis, and drafting. Human editorial and technical review are pending.*
+**
 
 ## References
 

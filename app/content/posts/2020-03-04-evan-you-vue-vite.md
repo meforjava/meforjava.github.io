@@ -38,8 +38,6 @@ Building and supporting a bundler is a larger undertaking than integrating two e
 
 The engineer editing a single form and the engineer loading a dashboard with hundreds of modules have different reasons to care about a fast development loop. The first needs to see a change while the form is still in the state that exposed the problem. The second needs to get to that state in the first place. Vite’s return to bundling makes sense on the same terms as Vue’s one-widget starting point. Both are ways to reach the next useful observation sooner. Whether the shortcut saves time depends on what happens when the developer has to look underneath it.
 
-*Editorial disclosure. OpenAI Codex assisted with source research, analysis, and drafting.*
-
 ## References
 
 1. Vite contributors. June 23, 2026. [Vite 8.1 release announcement](https://vite.dev/blog/announcing-vite8-1#experimental-bundled-dev-mode).

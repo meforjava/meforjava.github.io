@@ -39,7 +39,7 @@ Giving each update its own sender could have changed the order in which a client
 
 Valim’s choice also made it possible for ideas to travel back into Erlang. In 2018 he co-authored a proposal for a common way to store API documentation across BEAM languages. Erlang/OTP adopted it in release 24, giving tools a common way to retrieve documentation for code written in different languages. It was another instance of the design judgment behind the rewrite. Putting a capability at the shared layer can give a new language room to develop its own tools and make those tools useful beyond the language that prompted them. [12]
 
-*Editorial disclosure. OpenAI Codex assisted with source research, analysis, and drafting.*
+
 
 ## References
 

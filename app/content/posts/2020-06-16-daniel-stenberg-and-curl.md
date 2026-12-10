@@ -38,7 +38,7 @@ In 2024, Stenberg and wolfSSL began offering paying customers a similar choice w
 
 The chat bot Stenberg wrote in 1996 could change downloaders on his schedule. Once other people built their software around libcurl, changing it meant accounting for applications on schedules set by other people. A routine `git fetch` over HTTPS can be the visible result of that work. Upstream, someone kept an old interface usable. In a distribution, someone may have backported a fix to the version Git uses.
 
-*Editorial disclosure. OpenAI Codex assisted with source research, analysis, and drafting.*
+
 
 ## References
 

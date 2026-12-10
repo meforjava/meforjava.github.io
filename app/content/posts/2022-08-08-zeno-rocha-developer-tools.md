@@ -39,7 +39,7 @@ Sometimes the first handoff fails entirely. On February 21, 2024, a migration ru
 
 In the hospital, Rocha could decide whether Dracula worked the moment he opened a terminal. The developer integrating a password-reset email is farther from the outcome. An API can make the request easy to express, and the events it emits can show how far the message got. The person waiting for the link supplies the harder test. As Rocha went from making tools developers could carry with them to running a service they depended on, the quality of that experience came to rest on work they might never see, including whether a backup would restore when called on.
 
-*Editorial disclosure. OpenAI Codex assisted with source research, analysis, and drafting.*
+
 
 ## References
 

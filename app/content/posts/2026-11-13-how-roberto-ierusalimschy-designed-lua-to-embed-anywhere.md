@@ -40,7 +40,7 @@ Nor does “embed anywhere” mean “upgrade without work.” Lua's version his
 
 The Petrobras tools needed one language that could serve several applications without taking over any of them. Ierusalimschy and his collaborators answered by designing both a language and a boundary: tables and functions that C could manipulate, a stack through which values could travel, and a runtime the host could call on its own terms. Lua could spread to very different systems because the core asked relatively little of them. What each system then allowed Lua to do remained an engineering decision for the people embedding it.
 
-*Editorial disclosure. OpenAI Codex assisted with source research, analysis, and drafting.*
+
 
 ## References
 

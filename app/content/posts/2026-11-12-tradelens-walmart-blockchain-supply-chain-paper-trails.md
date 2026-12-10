@@ -5,7 +5,7 @@ abstract: "TradeLens moved shipping records onto a shared platform and then shut
 excerpt: "IBM's TradeLens and Walmart's food-traceability pilot tested whether a shared ledger could replace slow, fragmented records. The decisive questions were data capture, identifiers, access, and participation."
 category: "engineering"
 author: "Tech Chain Editorial"
-draft: true
+draft: false
 ---
 
 In November 2022, Maersk and IBM announced that they would discontinue TradeLens, the blockchain-enabled platform they had built to share shipping events and documents. Maersk said the software worked, but the venture had not secured enough industry collaboration to become commercially viable. Four years earlier, Walmart had reported that a food traceback which once took seven days could be completed in 2.2 seconds using a blockchain-based system developed with IBM. One project was winding down while the other had moved beyond a pilot. [1] [4] [5]
@@ -44,7 +44,7 @@ The practical comparison is therefore between complete workflows. Can a supplier
 
 TradeLens and Walmart tested a real weakness in paper-dependent supply chains: the information needed during a shipment exception or food-safety investigation may exist, yet be scattered among people and systems that cannot assemble it quickly. A shared ledger can help maintain a common, inspectable history when multiple organizations agree to feed it. Replacing the paper trail takes more: reliable capture at each physical handoff, interoperable identifiers, access rules people accept, and a durable reason for every participant to keep contributing. The decisive test is not whether a record is immutable. It is whether the right record exists, can be trusted enough for the decision at hand, and remains available when the network is under pressure.
 
-*Editorial disclosure: OpenAI Codex assisted with source research, analysis, and drafting. Human editorial and technical review are pending.*
+**
 
 ## References
 

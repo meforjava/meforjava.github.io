@@ -39,7 +39,7 @@ Souza's recovery runbook turns that finding into an operational check. Before re
 
 Souza began with a question about whether a recipient could open an encrypted file after its producer had gone. Canis gives a tested answer under shared trust, while his research specifies the keys, access, and recovery conditions that answer depends on. It also leaves visible what the experiments did not establish. Following those limits from code into a published study is how this practical engineering problem became a scientific investigation. [1] [5]
 
-*Editorial disclosure. OpenAI Codex assisted with source research, analysis, and drafting.*
+
 
 ## Professional and Academic Profiles
 

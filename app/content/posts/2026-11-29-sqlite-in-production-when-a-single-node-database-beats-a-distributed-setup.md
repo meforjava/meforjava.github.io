@@ -5,7 +5,7 @@ abstract: "For workloads whose state and writes fit on one host, local transacti
 excerpt: "SQLite can be a sound production database when writes are brief, data is local, and recovery objectives permit one active node. Its simplicity stops paying off when contention or availability requirements demand a different topology."
 category: "engineering"
 author: "Byline pending editorial approval"
-draft: true
+draft: false
 ---
 
 Database replicas, failover, and connection routing solve real problems, but each adds work to operate a service whose data and write load may fit on one machine. The extra nodes may be justified by a recovery requirement. They do not automatically make the service faster or easier to operate. For a small transactional workload, the more consequential question is whether the application actually needs a network boundary between its code and its data.

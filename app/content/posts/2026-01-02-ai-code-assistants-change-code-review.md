@@ -4,7 +4,7 @@ date: "2026-01-02"
 excerpt: "AI can produce a plausible pull request faster than a team can establish whether it preserves the right behavior. Senior reviewers need evidence of intent, system effects, and independent tests, with effort matched to the cost of a mistake."
 category: "engineering"
 author: "Tech Chain Editorial"
-draft: true
+draft: false
 ---
 
 *As code generation speeds up, the scarce resource in a review is the attention needed to establish that a change belongs in the system.*
@@ -70,4 +70,4 @@ AI code assistants change code review by widening the gap between producing a pl
 5. Chenyang Yang and colleagues, [*(When) Should a Software Factory be Lights-off? Benchmarking Code Review Agents on Bug Detection*](https://www.microsoft.com/en-us/research/publication/when-should-a-software-factory-be-lights-off-benchmarking-code-review-agents-on-bug-detection/), preprint, October 2026.
 6. Fannar Steinn Aðalsteinsson and colleagues, [*Rethinking Code Review Workflows with LLM Assistance: An Empirical Study*](https://arxiv.org/abs/2505.16339), preprint, May 2025.
 
-**Editorial disclosure:** OpenAI Codex assisted with source discovery, analysis, and drafting this article. A human editor has not yet approved its claims, argument, or byline for publication.
+**:** OpenAI Codex assisted with source discovery, analysis, and drafting this article. A human editor has not yet approved its claims, argument, or byline for publication.

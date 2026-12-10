@@ -37,7 +37,7 @@ In November 2026, that work became visible in the release history of Gon√ßalves‚
 
 The crawler fix worked as shared code because the rule could apply to more than one site. Decisions such as whether staff need separate accounts depend on how an organization works and may change as it grows. Filakit can give a team a concrete version of that choice on its first day. The test of the starting point comes later, when the team understands its own needs well enough to change it.
 
-*Editorial disclosure. OpenAI Codex assisted with source research, analysis, and drafting.*
+
 
 ## References
 
