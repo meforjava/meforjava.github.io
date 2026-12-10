@@ -44,7 +44,6 @@ The practical comparison is therefore between complete workflows. Can a supplier
 
 TradeLens and Walmart tested a real weakness in paper-dependent supply chains: the information needed during a shipment exception or food-safety investigation may exist, yet be scattered among people and systems that cannot assemble it quickly. A shared ledger can help maintain a common, inspectable history when multiple organizations agree to feed it. Replacing the paper trail takes more: reliable capture at each physical handoff, interoperable identifiers, access rules people accept, and a durable reason for every participant to keep contributing. The decisive test is not whether a record is immutable. It is whether the right record exists, can be trusted enough for the decision at hand, and remains available when the network is under pressure.
 
-**
 
 ## References
 

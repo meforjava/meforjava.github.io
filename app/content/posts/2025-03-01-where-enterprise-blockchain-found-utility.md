@@ -38,7 +38,6 @@ Finally, the network must survive its own economics. Maintaining integrations, a
 
 The move from hype to enterprise utility is therefore real but selective. Walmart's supplier network, EBSI's credential work, and the financial pilots show organizations testing shared records against operational tasks. They do not demonstrate a general migration to blockchain. The engineering test is whether independent participants need a common, auditable state; whether its inputs, permissions, and legal meaning are dependable; and whether the improvement exceeds the cost of coordinating the network. Where those conditions hold, a ledger may earn its place. Where they do not, a pilot can succeed technically and still have nowhere durable to go.
 
-**
 
 ## References
 

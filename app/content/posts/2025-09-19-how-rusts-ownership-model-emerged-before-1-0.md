@@ -46,7 +46,6 @@ The May 2015 release mattered for a second reason. Years of experimental changes
 
 The elevator anecdote captures a programmer's frustration with unreliable infrastructure. It does not explain why Rust worked. The consequential move between 2006 and 2015 was to replace a collection of compiler-managed memory choices with an ownership discipline expressive enough for temporary references, deterministic cleanup, and different concurrency libraries. Hoare began the experiment; the Rust team made that discipline practical and stable. The lesson of the early evolution is that a safety guarantee can become more useful when a language narrows what its compiler must know specially, even as it asks programmers to be more explicit about access to data.
 
-**
 
 ## References
 

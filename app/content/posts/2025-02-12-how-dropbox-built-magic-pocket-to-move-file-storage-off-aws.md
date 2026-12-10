@@ -46,7 +46,6 @@ Nor was the move a complete exit from AWS. In its 2016 announcement, Dropbox sai
 
 Magic Pocket's lasting lesson lies in the scope of the replacement. Dropbox could improve the economics of a huge, relatively well-understood block-storage workload because it had the scale to fill custom infrastructure and the engineering capacity to operate it. The decisive achievement was not merely putting bytes on company-managed disks. It was making placement, replication, repair, and independent verification dependable enough that a file could still be found and read after the move. The 2016 story is therefore a case of selective infrastructure ownership, with a large operational obligation attached to the savings it reported.
 
-**
 
 ## References
 

@@ -47,7 +47,6 @@ The team should set limits before launch: which requests the model may answer, w
 
 Using AI without increasing customer-service costs is possible only when the added software and review work is outweighed by *verified* reductions in the work required to resolve demand at an acceptable quality level. The route most likely to reveal that balance begins with agents and reliable information, then expands customer-facing automation only for cases whose outcomes can be checked. The unit of success is a resolved customer problem, not a conversation that ended in the bot.
 
-**
 
 ## References
 
