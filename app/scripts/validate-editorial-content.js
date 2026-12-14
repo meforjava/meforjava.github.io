@@ -45,7 +45,7 @@ for (const name of redirects) {
   if (unavailableSlugs.has(slug)) {
     if (!html.includes('data-techchain-legacy="unavailable"') || !html.includes('<meta name="viewport" content="width=device-width, initial-scale=1">') ||
         !html.includes('<meta name="robots" content="noindex">') ||
-        !html.includes('href="/artigos"') || !html.includes('<h1>') ||
+        !html.includes('href="/articles"') || !html.includes('<h1>') ||
         /<link rel="canonical"|http-equiv="refresh"|<script\b/i.test(html)) {
       errors.push(`${name}: unavailable page must identify its subject, remain unindexed, link to the archive, and not redirect`);
     }
@@ -133,7 +133,7 @@ if (process.argv.includes('--export')) {
         errors.push(`${name}: exported legacy page differs from source`);
       }
     }
-    if (unavailableSlugs.size && !fs.existsSync(path.join(exportDir, 'artigos.html'))) errors.push('unavailable legacy pages have no exported archive destination');
+    if (unavailableSlugs.size && !fs.existsSync(path.join(exportDir, 'articles.html'))) errors.push('unavailable legacy pages have no exported archive destination');
     for (const file of htmlFiles) {
       const html = fs.readFileSync(file, 'utf8');
       for (const match of html.matchAll(/href="\/(posts|categories)\/([^"?#]+)[^"]*"/g)) {

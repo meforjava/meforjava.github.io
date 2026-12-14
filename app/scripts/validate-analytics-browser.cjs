@@ -222,6 +222,8 @@ async function main() {
     assert.equal(await evaluate('Boolean(document.getElementById("attribution"))'), true);
     await send('Page.navigate', { url: `${origin}/terms-of-service` });
     await until(() => evaluate('location.pathname === "/terms-of-use"'));
+    await send('Page.navigate', { url: `${origin}/artigos` });
+    await until(() => evaluate('location.pathname === "/articles"'));
     console.log('PASS deprecated routes reach their destinations with JavaScript disabled');
 
     await send('Page.navigate', { url: `${origin}/editorial#attribution` });
@@ -235,7 +237,7 @@ async function main() {
     await until(() => evaluate('location.pathname === "/posts/2026-02-08-microservices_when_the_complexity_isnt_worth_it"'));
     await send('Page.navigate', { url: `${origin}/posts/2021-07-04-devops-culture-misunderstandings` });
     await until(() => evaluate('location.pathname === "/posts/2021-07-04-devops-culture-misunderstandings" && Boolean(document.querySelector("[data-techchain-legacy=unavailable]"))'));
-    assert.equal(await evaluate('document.querySelector("[data-techchain-legacy=unavailable] a").getAttribute("href")'), '/artigos');
+    assert.equal(await evaluate('document.querySelector("[data-techchain-legacy=unavailable] a").getAttribute("href")'), '/articles');
     console.log('PASS corrected legacy redirect and unavailable page with JavaScript disabled');
   } finally {
     if (ws) ws.close();

@@ -4,7 +4,7 @@ date: "2026-07-04"
 abstract: "For workloads whose state and writes fit on one host, local transactions avoid a network dependency. The deciding evidence is write contention, recovery time, and the cost of losing a node."
 excerpt: "SQLite can be a sound production database when writes are brief, data is local, and recovery objectives permit one active node. Its simplicity stops paying off when contention or availability requirements demand a different topology."
 category: "engineering"
-author: "Byline pending editorial approval"
+author: "Tech Chain Editorial"
 draft: false
 ---
 

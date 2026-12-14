@@ -23,7 +23,7 @@ export default function Post({ post, content, headings, adjacent = {} }) {
   const formatLabel = isProfile ? (post.profile_format === 'interview' ? 'Interview' : 'Professional profile') : post.type === 'whitepaper' ? 'White paper' : post.type === 'research-note' ? 'Research note' : 'Technical article';
   return <div className="container article-container"><article className={`editorial-article ${isProfile ? 'professional-profile' : ''}`}>
     <header className="article-heading">
-      <div className="breadcrumbs"><Link href="/">Home</Link> / <Link href="/artigos">Articles</Link> / <Link href={`/categories/${post.category}`}>{categoryLabel(post.category)}</Link></div>
+      <div className="breadcrumbs"><Link href="/">Home</Link> / <Link href="/articles">Articles</Link> / <Link href={`/categories/${post.category}`}>{categoryLabel(post.category)}</Link></div>
       <span className="eyebrow">{categoryLabel(post.category)} / {formatLabel}</span>
       <h1>{post.title}</h1>
       {isProfile && post.professional_name && <p className="profile-name">{post.professional_name}</p>}
@@ -42,7 +42,7 @@ export default function Post({ post, content, headings, adjacent = {} }) {
       <div className="article-body" dangerouslySetInnerHTML={{ __html: content }} />
       <ArticleEnhancements />
       {isProfile && (post.sources?.length > 0 || post.relevant_links?.length > 0) && <section className="profile-resources"><h2>Sources and links</h2>{post.sources?.length > 0 && <ul>{post.sources.map((source, index) => <li key={index}>{typeof source === 'string' ? source : <a href={source.url}>{source.label}</a>}</li>)}</ul>}{post.relevant_links?.length > 0 && <ul>{post.relevant_links.map((link, index) => <li key={index}><a href={link.url}>{link.label}</a></li>)}</ul>}</section>}
-      <div className="reading-end"><Link href="/artigos" className="button-text">← Back to articles</Link><div className="article-neighbors">{adjacent.newer && <Link href={`/posts/${adjacent.newer.slug}`}>← Newer</Link>}{adjacent.older && <Link href={`/posts/${adjacent.older.slug}`}>Older →</Link>}</div></div>
+      <div className="reading-end"><Link href="/articles" className="button-text">← Back to articles</Link><div className="article-neighbors">{adjacent.newer && <Link href={`/posts/${adjacent.newer.slug}`}>← Newer</Link>}{adjacent.older && <Link href={`/posts/${adjacent.older.slug}`}>Older →</Link>}</div></div>
     </div>{headings.length > 0 && <aside className="article-rail"><p className="rail-label">On this page</p><TableOfContents headings={headings} /><div className="rail-divider" /><p className="rail-label">About this article</p><div className="rail-fact">Published<strong>{displayDate(post.date)}</strong></div><div className="rail-fact">Category<strong>{categoryLabel(post.category)}</strong></div></aside>}</div>
   </article></div>;
 }

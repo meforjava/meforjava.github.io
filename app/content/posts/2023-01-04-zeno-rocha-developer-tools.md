@@ -3,7 +3,7 @@ title: "Engineering Excellence in Practice: The Technology Journey of Zeno Rocha
 date: "2023-01-04"
 excerpt: "Brazilian developer Zeno Rocha turned a mismatched set of editor themes and the frustrations of sending application email into tools with international reach. Dracula, React Email, and Resend show how much work an interface can take off a developer’s hands and where that responsibility goes."
 category: "engineering"
-author: "Byline pending editorial approval"
+author: "Tech Chain Editorial"
 draft: false
 ---
 

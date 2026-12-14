@@ -5,8 +5,8 @@ import PostList from '../components/PostList';
 export const metadata = {
   title: 'Articles | Tech Chain',
   description: 'Explore the Tech Chain archive of articles and analysis.',
-  alternates: { canonical: '/artigos' },
-  openGraph: { type: 'website', title: 'Articles | Tech Chain', description: 'Explore the Tech Chain archive of articles and analysis.', url: '/artigos' },
+  alternates: { canonical: '/articles' },
+  openGraph: { type: 'website', title: 'Articles | Tech Chain', description: 'Explore the Tech Chain archive of articles and analysis.', url: '/articles' },
 };
 
 export default async function ArchivePage() {

@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 
 const links = [
   { href: '/', label: 'Home' },
-  { href: '/artigos', label: 'Articles' },
+  { href: '/articles', label: 'Articles' },
   { href: '/editorial', label: 'About / Editorial' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -43,7 +43,7 @@ export default function TopBar() {
         {links.map(({ href, label }) => <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</Link>)}
         <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={isDarkMode ? 'Switch to light theme' : 'Switch to dark theme'}>{isDarkMode ? 'Light theme' : 'Dark theme'}</button>
       </nav>
-      <div className="nav-right"><Link href="/artigos">Explore articles <span className="small-arrow" aria-hidden="true">↗</span></Link></div>
+      <div className="nav-right"><Link href="/articles">Explore articles <span className="small-arrow" aria-hidden="true">↗</span></Link></div>
     </div></div>
   </header>;
 }

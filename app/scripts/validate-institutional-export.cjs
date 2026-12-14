@@ -10,10 +10,10 @@ const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]
 
 assert(urls.length > 0, 'Empty sitemap');
 assert.equal(new Set(urls).size, urls.length, 'Duplicate sitemap URLs');
-for (const route of ['/', '/editorial', '/contact', '/privacy-policy', '/terms-of-use']) {
+for (const route of ['/', '/articles', '/editorial', '/contact', '/privacy-policy', '/terms-of-use']) {
   assert(urls.includes(`${base}${route}`), `Missing sitemap route ${route}`);
 }
-for (const oldRoute of ['/credits', '/terms-of-service']) {
+for (const oldRoute of ['/artigos', '/credits', '/terms-of-service']) {
   assert(!urls.includes(`${base}${oldRoute}`), `Deprecated route in sitemap: ${oldRoute}`);
 }
 for (const url of urls) {
@@ -23,7 +23,7 @@ for (const url of urls) {
   assert(fs.existsSync(path.join(output, file)), `Missing export for ${url}`);
 }
 
-for (const route of ['/', '/editorial', '/contact', '/privacy-policy', '/terms-of-use']) {
+for (const route of ['/', '/articles', '/editorial', '/contact', '/privacy-policy', '/terms-of-use']) {
   const file = route === '/' ? 'index.html' : `${route.slice(1)}.html`;
   const canonical = route === '/' ? base : `${base}${route}`;
   assert(read(file).includes(`<link rel="canonical" href="${canonical}"`), `Wrong canonical for ${route}`);
@@ -32,6 +32,7 @@ const article = urls.find(url => url.includes('/posts/'));
 assert(read(`${new URL(article).pathname.slice(1)}.html`).includes(`<link rel="canonical" href="${article}"`), 'Wrong article canonical');
 
 for (const [oldRoute, destination, canonical] of [
+  ['artigos', '/articles', `${base}/articles`],
   ['credits', '/editorial#attribution', `${base}/editorial`],
   ['terms-of-service', '/terms-of-use', `${base}/terms-of-use`],
 ]) {

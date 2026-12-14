@@ -6,7 +6,7 @@ export default function Footer() {
     <div className="footer-main">
       <div><Link href="/" className="footer-wordmark">TECHCHAIN<span>.</span></Link><p>Independent technical analysis for engineering practice.</p></div>
       <nav className="footer-links" aria-label="Footer links">
-        <Link href="/artigos">Articles</Link><Link href="/editorial">About / Editorial</Link><Link href="/contact">Contact</Link>
+        <Link href="/articles">Articles</Link><Link href="/editorial">About / Editorial</Link><Link href="/contact">Contact</Link>
         <Link href="/privacy-policy">Privacy</Link><Link href="/terms-of-use">Terms of Use</Link>
       </nav>
     </div>
