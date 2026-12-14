@@ -1,6 +1,6 @@
 ---
 title: "Where Enterprise Blockchain Found Utility—and Where Pilots Stalled"
-date: "2024-11-04"
+date: "2024-11-20"
 abstract: "Food traceability, digital credentials, and financial settlement have moved blockchain beyond demonstrations. The harder question is whether a shared ledger solves a coordination problem well enough to justify its governance and integration costs."
 excerpt: "Real pilots show a useful role for shared ledgers across firms and institutions. They also show why reliable inputs, trusted issuers, legal rights, and incentives matter more than an immutable record alone."
 category: "engineering"

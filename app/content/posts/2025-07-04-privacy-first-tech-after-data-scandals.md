@@ -1,6 +1,6 @@
 ---
 title: "Privacy First After the Data Scandals: What Actually Changed in Software"
-date: "2025-07-04"
+date: "2025-07-20"
 excerpt: "Scandals exposed how far personal data could travel. As GDPR enforcement matured, the consequential response moved from privacy notices to choices about collection, tracking, retention, and the systems needed to prove those choices work."
 category: "engineering"
 author: "Tech Chain Editorial"

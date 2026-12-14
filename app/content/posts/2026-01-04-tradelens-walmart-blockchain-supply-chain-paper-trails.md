@@ -1,6 +1,6 @@
 ---
 title: "TradeLens and Walmart Tested Blockchain Against the Supply Chain Paper Trail"
-date: "2026-01-04"
+date: "2026-01-15"
 abstract: "TradeLens moved shipping records onto a shared platform and then shut down. Walmart made a food traceback faster. Their different outcomes show where a distributed ledger helps, and what it cannot supply."
 excerpt: "IBM's TradeLens and Walmart's food-traceability pilot tested whether a shared ledger could replace slow, fragmented records. The decisive questions were data capture, identifiers, access, and participation."
 category: "engineering"

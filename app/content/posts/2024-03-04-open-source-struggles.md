@@ -1,6 +1,6 @@
 ---
 title: "Open Source Maintenance Is an Engineering Responsibility"
-date: "2024-03-04"
+date: "2024-03-16"
 updated: "2026-11-24"
 excerpt: "Source availability does not guarantee a maintained or trustworthy dependency. The xz backdoor shows why teams must examine release artifacts, ownership, update paths, and the cost of responding when a project fails."
 category: "engineering"

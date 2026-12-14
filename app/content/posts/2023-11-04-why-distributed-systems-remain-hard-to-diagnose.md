@@ -1,6 +1,6 @@
 ---
 title: "Why Distributed Systems Remain Hard to Diagnose"
-date: "2023-11-04"
+date: "2023-11-06"
 updated: "2026-12-02"
 excerpt: "A slow request can implicate several healthy-looking services. The hard part is reconstructing the causal path from measurements that cover different boundaries, clocks, and populations."
 category: "engineering"

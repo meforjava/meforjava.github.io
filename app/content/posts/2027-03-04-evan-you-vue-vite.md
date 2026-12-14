@@ -1,6 +1,6 @@
 ---
 title: "Turning Complexity into Simplicity: The Engineering Vision of Evan You"
-date: "2027-03-04"
+date: "2027-03-05"
 excerpt: "Evan You built Vue.js so teams could add interactivity without rebuilding a site, and Vite so they could see an edit without first bundling the whole app. Their evolution shows when the work these tools defer becomes worth doing."
 category: "engineering"
 type: "profile"

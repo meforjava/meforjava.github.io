@@ -1,6 +1,6 @@
 ---
 title: "The Hidden Costs of Observability: When Telemetry Costs More Than the Workload"
-date: "2027-07-04"
+date: "2027-07-13"
 excerpt: "A service can be cheap to run and expensive to observe. The bill depends on how much evidence each request creates, where it is metered, and whether that evidence changes an engineering decision."
 category: "engineering"
 author: "Tech Chain Editorial"

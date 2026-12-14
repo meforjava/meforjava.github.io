@@ -1,6 +1,6 @@
 ---
 title: "How Cloud Computing Reshaped Global IT Infrastructure, 2006–2019"
-date: "2022-05-04"
+date: "2022-05-26"
 excerpt: "Cloud computing changed more than where servers lived. Between 2006 and 2019, programmable capacity, managed services, and regional data centers altered how software was built and who carried its operational risks."
 category: "cloud-computing"
 author: "Tech Chain Editorial"

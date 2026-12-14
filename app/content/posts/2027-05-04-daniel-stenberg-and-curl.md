@@ -1,6 +1,6 @@
 ---
 title: "The Architect Behind the Solution: Daniel Stenberg and cURL"
-date: "2027-05-04"
+date: "2027-05-07"
 excerpt: "Daniel Stenberg turned a utility for fetching exchange rates into software that other programs could build on. An abandoned Rust experiment and seven Debian backports show how much work goes into keeping those programs running as the network changes."
 category: "engineering"
 type: "profile"

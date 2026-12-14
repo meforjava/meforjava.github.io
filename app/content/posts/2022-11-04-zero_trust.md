@@ -1,6 +1,6 @@
 ---
 title: "Zero Trust Begins Where Authentication Ends"
-date: "2022-11-04"
+date: "2022-11-14"
 updated: "2026-11-29"
 excerpt: "An authenticated connection can still carry an overprivileged request. A key-recovery service shows how Zero Trust depends on the boundary between identity, policy, and enforcement."
 category: "security"

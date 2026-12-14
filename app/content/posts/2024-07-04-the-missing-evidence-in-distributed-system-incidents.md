@@ -1,6 +1,6 @@
 ---
 title: "The Missing Evidence in Distributed-System Incidents"
-date: "2024-07-04"
+date: "2024-07-25"
 updated: "2026-12-02"
 excerpt: "When work moves through a queue, a fast producer and a fast worker can coexist with a slow customer request. Finding the delay requires measurements of the handoff, not just its endpoints."
 category: "engineering"

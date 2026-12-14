@@ -1,6 +1,6 @@
 ---
 title: "When an AWS Service Shuts Down, What Actually Has to Move?"
-date: "2027-11-04"
+date: "2027-11-08"
 updated: "2026-11-26"
 excerpt: "Amazon Elastic Transcoder's shutdown shows why replacing a cloud service means migrating its data paths, job contracts, notifications, permissions, and recovery procedures—not just its API calls."
 category: "cloud-computing"

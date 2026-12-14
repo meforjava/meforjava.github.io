@@ -1,6 +1,6 @@
 ---
 title: "Rethinking Build Automation: How Andrey Nering Created Task"
-date: "2028-03-04"
+date: "2028-03-20"
 excerpt: "Getting Make to run on Windows sent Brazilian engineer Andrey Nering toward a task runner written in Go. Task’s history shows what it takes to share a build command across operating systems and where teams still need to account for files, tools, and platform differences."
 category: "engineering"
 author: "Tech Chain Editorial"

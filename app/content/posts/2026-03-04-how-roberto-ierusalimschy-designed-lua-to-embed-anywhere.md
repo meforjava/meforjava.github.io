@@ -1,6 +1,6 @@
 ---
 title: "How Roberto Ierusalimschy Designed Lua to Embed Anywhere"
-date: "2026-03-04"
+date: "2026-03-25"
 excerpt: "Lua grew out of two Petrobras engineering tools that needed more than configuration files. Ierusalimschy and his collaborators made a language whose core concepts work through a C API, giving applications room to define what scripts can do—and leaving embedders with consequential choices."
 category: "engineering"
 type: "profile"

@@ -1,6 +1,6 @@
 ---
 title: "How Rust's Ownership Model Emerged Before 1.0"
-date: "2025-05-04"
+date: "2025-05-06"
 abstract: "Graydon Hoare's 2006 side project became a team-built systems language by changing its compiler and discarding built-in memory mechanisms. Ownership and borrowing became the common rule that made Rust 1.0 possible."
 excerpt: "A broken elevator belongs to Rust's origin story, but the language that shipped in 2015 emerged from years of compiler experiments, abandoned pointer models, and a hard choice about what the type checker should prove."
 category: "engineering"

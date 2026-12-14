@@ -1,6 +1,6 @@
 ---
 title: "From Concept to Creation: Sebastián Ramírez and the Rise of FastAPI"
-date: "2025-03-04"
+date: "2025-03-17"
 excerpt: "Sebastián Ramírez built FastAPI so the Python declarations developers write for their editors could also drive request validation and API documentation. The design cut repetitive work and made the behavior of those declarations a concern for every client of the service."
 category: "engineering"
 author: "Tech Chain Editorial"

@@ -1,6 +1,6 @@
 ---
 title: "The Engineers Who Make a Data-Protection Law Real"
-date: "2024-05-04"
+date: "2024-05-13"
 abstract: "A corrected record can remain wrong in an export, a backup, or a contractor's system. Brazil's LGPD puts duties around personal data; engineers have to trace its copies, enforce access decisions, and prove that protected systems can recover."
 excerpt: "A privacy rule fails in practice when a forgotten export, broad service account, or unusable backup defeats it. The engineering work behind Brazil's LGPD is concrete, testable, and dependent on decisions that code cannot make alone."
 category: "security"

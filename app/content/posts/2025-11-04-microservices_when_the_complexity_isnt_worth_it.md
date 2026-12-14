@@ -1,6 +1,6 @@
 ---
 title: "Microservices: When the Complexity Isn't Worth It"
-date: "2025-11-04"
+date: "2025-11-05"
 excerpt: "Even with metrics, logs, and traces, diagnosing a distributed failure means reconstructing incomplete causal relationships. That investigative cost belongs in the decision to adopt microservices."
 category: "engineering"
 author: "Tech Chain Editorial"

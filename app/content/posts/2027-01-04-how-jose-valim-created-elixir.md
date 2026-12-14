@@ -1,6 +1,6 @@
 ---
 title: "How José Valim Built Elixir on Erlang’s Foundations"
-date: "2027-01-04"
+date: "2027-01-26"
 excerpt: "Maintaining Ruby on Rails led José Valim to study how Erlang handled concurrency and failures. An early rewrite of Elixir shows how he made that model accessible through a new language while keeping the runtime and its libraries within reach."
 category: "engineering"
 author: "Tech Chain Editorial"

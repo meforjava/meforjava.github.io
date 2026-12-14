@@ -1,6 +1,6 @@
 ---
 title: "How Brazilian Companies Can Use AI in Customer Service Without Raising Costs"
-date: "2026-11-04"
+date: "2026-11-25"
 excerpt: "AI can help support teams resolve more requests within an existing budget, but only if companies measure completed outcomes, limit unreliable automation, and account for the cost of escalation and oversight."
 category: "engineering"
 author: "Tech Chain Editorial"

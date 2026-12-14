@@ -1,6 +1,6 @@
 ---
 title: "Using PostgreSQL for Queues and Vector Search: Where Consolidation Breaks Down"
-date: "2026-09-04"
+date: "2026-09-26"
 abstract: "Keeping jobs, embeddings, and application records in one database can make state changes atomic and search joins straightforward. The harder question is when their competing demands begin to damage the primary workload."
 excerpt: "PostgreSQL can carry job queues and vector search alongside transactional data, but queue churn and vector index work share the same capacity. The exit point is measurable interference, not a fashionable scale threshold."
 category: "databases"

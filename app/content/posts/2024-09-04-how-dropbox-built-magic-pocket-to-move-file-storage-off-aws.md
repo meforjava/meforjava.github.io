@@ -1,6 +1,6 @@
 ---
 title: "How Dropbox Built Magic Pocket to Move File Storage Off AWS"
-date: "2024-09-04"
+date: "2024-09-09"
 abstract: "Dropbox's 2016 account of Magic Pocket described more than a move to its own disks. The company built a storage system around immutable file blocks, then made a massive migration depend on continuous verification."
 excerpt: "Dropbox shifted most user file content from Amazon S3 into Magic Pocket. Its architecture and migration show why owning storage meant taking responsibility for placement, repair, and proof that the data remained intact."
 category: "engineering"

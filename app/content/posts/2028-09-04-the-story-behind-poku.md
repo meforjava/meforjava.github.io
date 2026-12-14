@@ -1,6 +1,6 @@
 ---
 title: "Innovation Beyond Conventional Engineering: The Story Behind Poku"
-date: "2028-09-04"
+date: "2028-09-16"
 excerpt: "Weslley Araújo built Poku so a library could ask the same questions of Node.js, Bun, and Deno. A hung test in the MySQL2 driver shows where that simplicity ends and where the work of testing begins."
 category: "engineering"
 type: "profile"

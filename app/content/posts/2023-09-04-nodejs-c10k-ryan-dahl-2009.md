@@ -1,6 +1,6 @@
 ---
 title: "Node.js and C10k: Ryan Dahl's 2009 Bet on Nonblocking I/O"
-date: "2023-09-04"
+date: "2023-09-25"
 excerpt: "Ryan Dahl built Node.js so a server could keep many connections open without giving each one a waiting thread. Its 2009 design joined an event loop, V8, and a thread pool; the harder question was what application code would do once I/O stopped blocking."
 category: "engineering"
 type: "profile"

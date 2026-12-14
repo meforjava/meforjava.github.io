@@ -1,6 +1,6 @@
 ---
 title: "Tiago Souza and the Engineering of Verifiable Data Protection"
-date: "2026-12-04"
+date: "2026-12-22"
 excerpt: "A key service can restart while yesterday's encrypted files remain unreadable. Tiago Souza's Canis study tests delayed recovery, shared key access, and what a restore must prove."
 category: "engineering"
 type: "profile"

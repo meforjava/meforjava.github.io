@@ -1,6 +1,6 @@
 ---
 title: "Building Technology That Makes a Difference: Jefferson Gonçalves and the Filakit Ecosystem"
-date: "2028-01-04"
+date: "2028-01-25"
 excerpt: "A Brazilian postal-code field and a Laravel starter kit show how PHP developer Jefferson Gonçalves turns recurring work into open-source tools, and where the work of maintaining them lands."
 category: "engineering"
 type: "profile"

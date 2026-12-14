@@ -1,6 +1,6 @@
 ---
 title: "The Engineering Vision of Leandro Ferreira: Building and Strengthening Open Source Ecosystems"
-date: "2027-09-04"
+date: "2027-09-10"
 excerpt: "A one-line Filament fix, a dashboard that showed stale data, and a Portuguese-language coding challenge trace how Leandro Ferreira helps users take part in maintaining the PHP tools they rely on."
 category: "engineering"
 type: "profile"

@@ -1,6 +1,6 @@
 ---
 title: "What Yahoo, WannaCry, and NotPetya Changed About Cybersecurity"
-date: "2022-09-04"
+date: "2022-09-21"
 excerpt: "A breach measured in billions of accounts, a worm that interrupted medical care, and a destructive campaign that crossed borders exposed three different security failures: uncertain scope, untested resilience, and trust that spread an attack."
 category: "security"
 author: "Tech Chain Editorial"

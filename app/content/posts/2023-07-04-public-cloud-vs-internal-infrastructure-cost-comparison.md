@@ -1,6 +1,6 @@
 ---
 title: "Public Cloud vs. Internal Infrastructure: What Does the Workload Cost?"
-date: "2023-07-04"
+date: "2023-07-20"
 excerpt: "A cloud invoice and a server quote measure different things. A defensible comparison prices equivalent capacity, resilience, operations, and demand over the same horizon."
 category: "cloud-computing"
 author: "Tech Chain Editorial"

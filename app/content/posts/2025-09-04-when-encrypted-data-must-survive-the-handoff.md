@@ -1,6 +1,6 @@
 ---
 title: "Tiago Souza and the Encrypted File Handoff"
-date: "2025-09-04"
+date: "2025-09-26"
 excerpt: "Tiago Souza turned a practical file-exchange problem into a way for companies to keep sensitive data encrypted, recoverable, and under deliberate key custody."
 category: "security"
 type: "article"

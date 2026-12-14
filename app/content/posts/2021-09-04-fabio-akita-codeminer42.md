@@ -1,6 +1,6 @@
 ---
 title: "The Human Side of Technological Innovation: The Journey of Fabio Akita"
-date: "2021-09-04"
+date: "2021-09-15"
 excerpt: "Fábio Akita started writing about Ruby on Rails in Portuguese when Brazilian developers had few local resources. His path from blogging to co-founding Codeminer42 shows what it takes to turn an interest in software into opportunities to practice it for a living."
 category: "engineering"
 type: "profile"

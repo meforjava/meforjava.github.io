@@ -1,6 +1,6 @@
 ---
 title: "The AI Framework Boom Exposes the Foundations of MLOps"
-date: "2023-03-04"
+date: "2023-03-19"
 excerpt: "TensorFlow, PyTorch, JAX, and model libraries have widened the choices for building AI. The harder engineering question is how to make their outputs reproducible, testable, and reversible in production."
 category: "engineering"
 author: "Tech Chain Editorial"

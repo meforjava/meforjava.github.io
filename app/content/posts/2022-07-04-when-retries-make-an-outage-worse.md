@@ -1,6 +1,6 @@
 ---
 title: "When Retries Make an Outage Worse"
-date: "2022-07-04"
+date: "2022-07-13"
 excerpt: "Retries can rescue a request from a transient fault, but layered attempts can multiply load, exhaust deadlines, and repeat side effects. The engineering question is when another attempt is still useful."
 category: "engineering"
 author: "Tech Chain Editorial"
