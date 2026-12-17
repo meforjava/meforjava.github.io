@@ -1,5 +1,5 @@
 ---
-title: "Cloud repatriation: when moving a workload back makes sense"
+title: "Cloud Repatriation: When Moving a Workload Back Makes Sense"
 date: "2025-08-19"
 excerpt: "Moving software out of a public cloud can lower costs or improve control, but only when a specific workload's demand, dependencies, and operating requirements justify the move."
 category: "engineering"

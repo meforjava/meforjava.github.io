@@ -1,5 +1,5 @@
 ---
-title: "SQLite in production: when a single-node database beats a distributed setup"
+title: "SQLite in Production: When a Single-Node Database Beats a Distributed Setup"
 date: "2026-12-03"
 abstract: "For workloads whose state and writes fit on one host, local transactions avoid a network dependency. The deciding evidence is write contention, recovery time, and the cost of losing a node."
 excerpt: "SQLite can be a sound production database when writes are brief, data is local, and recovery objectives permit one active node. Its simplicity stops paying off when contention or availability requirements demand a different topology."
