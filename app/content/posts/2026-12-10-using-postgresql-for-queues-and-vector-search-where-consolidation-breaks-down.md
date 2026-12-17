@@ -1,6 +1,6 @@
 ---
 title: "Using PostgreSQL for Queues and Vector Search: Where Consolidation Breaks Down"
-date: "2026-09-26"
+date: "2026-12-10"
 abstract: "Keeping jobs, embeddings, and application records in one database can make state changes atomic and search joins straightforward. The harder question is when their competing demands begin to damage the primary workload."
 excerpt: "PostgreSQL can carry job queues and vector search alongside transactional data, but queue churn and vector index work share the same capacity. The exit point is measurable interference, not a fashionable scale threshold."
 category: "databases"
@@ -56,14 +56,14 @@ Consolidation succeeds when one transaction boundary and one operational system 
 
 ## References
 
-1. [PostgreSQL Global Development Group, “Transactions,” PostgreSQL 19 documentation][1], consulted December 2026.
-2. [PostgreSQL Global Development Group, “SELECT,” PostgreSQL 19 documentation][2], consulted December 2026.
-3. [PostgreSQL Global Development Group, “LISTEN,” PostgreSQL 19 documentation][3], consulted December 2026.
-4. [PostgreSQL Global Development Group, “Routine Vacuuming,” PostgreSQL 19 documentation][4], consulted December 2026.
-5. [PostgreSQL Global Development Group, “Heap-Only Tuples (HOT),” PostgreSQL 19 documentation][5], consulted December 2026.
-6. [PostgreSQL Global Development Group, “The Cumulative Statistics System,” PostgreSQL 19 documentation][6], consulted December 2026.
-7. [pgvector contributors, `pgvector` README, version 0.8.7][7], consulted December 2026.
-8. [PostgreSQL Global Development Group, “CREATE INDEX,” PostgreSQL 19 documentation][8], consulted December 2026.
+1. [PostgreSQL Global Development Group, “Transactions,” PostgreSQL 19 documentation][1].
+2. [PostgreSQL Global Development Group, “SELECT,” PostgreSQL 19 documentation][2].
+3. [PostgreSQL Global Development Group, “LISTEN,” PostgreSQL 19 documentation][3].
+4. [PostgreSQL Global Development Group, “Routine Vacuuming,” PostgreSQL 19 documentation][4].
+5. [PostgreSQL Global Development Group, “Heap-Only Tuples (HOT),” PostgreSQL 19 documentation][5].
+6. [PostgreSQL Global Development Group, “The Cumulative Statistics System,” PostgreSQL 19 documentation][6].
+7. [pgvector contributors, `pgvector` README, version 0.8.7][7].
+8. [PostgreSQL Global Development Group, “CREATE INDEX,” PostgreSQL 19 documentation][8].
 
 [1]: https://www.postgresql.org/docs/19/tutorial-transactions.html
 [2]: https://www.postgresql.org/docs/19/sql-select.html

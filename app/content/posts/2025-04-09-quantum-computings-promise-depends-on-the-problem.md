@@ -1,6 +1,6 @@
 ---
 title: "Quantum Computing's Promise Depends on the Problem"
-date: "2021-01-19"
+date: "2025-04-09"
 excerpt: "Quantum processors can tackle certain calculations in new ways, but useful advantage depends on algorithms, error correction, and honest comparisons with classical computing."
 category: "engineering"
 author: "Tech Chain Editorial"

@@ -1,5 +1,5 @@
 ---
-title: "From Concept to Creation: Sebastián Ramírez and the Rise of FastAPI"
+title: "Sebastián Ramírez and FastAPI: How Python Declarations Drive Validation and Documentation"
 date: "2025-03-17"
 excerpt: "Sebastián Ramírez built FastAPI so the Python declarations developers write for their editors could also drive request validation and API documentation. The design cut repetitive work and made the behavior of those declarations a concern for every client of the service."
 category: "engineering"
@@ -8,6 +8,8 @@ draft: false
 ---
 
 *The framework grew out of an effort to keep what a Python service accepts in step with what it tells its clients.*
+
+*Editor's note: This version cites the 2024 Python Developers Survey results, [released on August 18, 2025](https://discuss.python.org/t/the-2024-python-developers-survey-results-are-here/102771), after the article's March 17, 2025 publication date. The publication date is unchanged.*
 
 Before writing FastAPI’s internals, Sebastián Ramírez tried out different ways to declare an API in PyCharm, Visual Studio Code, and editors that used the Jedi completion engine. He was deciding what developers should have to write for each endpoint. If a Python function expected an integer, its editor could already use a type annotation to catch some mistakes. Ramírez wanted the framework to use that same information to check incoming requests and explain the endpoint to the people calling it. PyPI records the release of FastAPI 0.1.0 on December 8, 2018. [1] [2] [3]
 

@@ -1,6 +1,6 @@
 ---
-title: "SQLite in production: when a single-node database beats a distributed setup."
-date: "2026-07-05"
+title: "SQLite in production: when a single-node database beats a distributed setup"
+date: "2026-12-03"
 abstract: "For workloads whose state and writes fit on one host, local transactions avoid a network dependency. The deciding evidence is write contention, recovery time, and the cost of losing a node."
 excerpt: "SQLite can be a sound production database when writes are brief, data is local, and recovery objectives permit one active node. Its simplicity stops paying off when contention or availability requirements demand a different topology."
 category: "engineering"
@@ -58,12 +58,12 @@ The case for SQLite is strongest when locality is a property of the workload. On
 
 ## References
 
-1. [SQLite, “Appropriate Uses For SQLite”][1], consulted December 2026.
-2. [SQLite, “Write-Ahead Logging”][2], consulted December 2026.
-3. [SQLite, “Transaction”][3], consulted December 2026.
-4. [SQLite, “Pragma statements supported by SQLite”][4], consulted December 2026.
-5. [SQLite, “SQLite Backup API”][5], consulted December 2026.
-6. [PostgreSQL Global Development Group, “High Availability, Load Balancing, and Replication,” PostgreSQL 19 documentation][6], consulted December 2026.
+1. [SQLite, “Appropriate Uses For SQLite”][1].
+2. [SQLite, “Write-Ahead Logging”][2].
+3. [SQLite, “Transaction”][3].
+4. [SQLite, “Pragma statements supported by SQLite”][4].
+5. [SQLite, “SQLite Backup API”][5].
+6. [PostgreSQL Global Development Group, “High Availability, Load Balancing, and Replication,” PostgreSQL 19 documentation][6].
 7. [Cloudflare, “What are Durable Objects?”][7], updated November 21, 2026.
 8. [Cloudflare, “Zero-latency SQLite storage in every Durable Object”][8], September 2024.
 

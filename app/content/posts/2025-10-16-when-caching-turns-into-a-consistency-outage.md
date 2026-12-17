@@ -1,6 +1,6 @@
 ---
 title: "When Caching Turns Into a Consistency Outage"
-date: "2021-05-23"
+date: "2025-10-16"
 excerpt: "A cache can return fast, successful responses while hiding a completed write. The resulting outage is a failure of visibility, and its remedy depends on what each read must know."
 category: "engineering"
 author: "Tech Chain Editorial"

@@ -1,7 +1,6 @@
 ---
 title: "When an AWS Service Shuts Down, What Actually Has to Move?"
-date: "2027-11-08"
-updated: "2027-11-08"
+date: "2026-11-30"
 excerpt: "Amazon Elastic Transcoder's shutdown shows why replacing a cloud service means migrating its data paths, job contracts, notifications, permissions, and recovery procedures—not just its API calls."
 category: "cloud-computing"
 author: "Tech Chain Editorial"
@@ -10,8 +9,6 @@ draft: true
 ---
 
 When AWS ended Amazon Elastic Transcoder on November 13, 2025, any workflow still submitting video jobs through it lost access to the service and its resources. AWS had announced the deadline a year earlier and pointed customers toward AWS Elemental MediaConvert. The difficult engineering question was what, exactly, counted as a completed migration. A replacement job-submission call would do little good if finished videos stopped reaching viewers or failures stopped reaching operators. [AWS's shutdown notice](https://aws.amazon.com/blogs/media/support-for-amazon-elastic-transcoder-ending-soon/) and [full-shutdown register](https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html) both give November 13, 2025, as Elastic Transcoder's end-of-support date.
-
-*Editor's note: This article retains its original August 2021 publication date. It was substantially revised in November 2026 using AWS announcements and documentation published after 2021. The Elastic Transcoder shutdown and the present status of other named services are later developments, not claims about what was known at original publication.*
 
 The distinction between a shutdown and a restriction matters. AWS [closed Cloud9 to new customers in July 2024](https://docs.aws.amazon.com/cloud9/latest/user-guide/history.html), while saying existing customers could continue using it. [CloudSearch documentation](https://docs.aws.amazon.com/cloudsearch/latest/developerguide/what-is-cloudsearch.html) also says existing customers can continue using that service. CodeCommit illustrates a different risk: AWS limited new-customer access in July 2024, then [restored general availability in November 2025](https://aws.amazon.com/blogs/devops/aws-codecommit-returns-to-general-availability/). Those statuses demand different responses. A team should record the provider's exact status, affected accounts, dates, and obligations before setting a migration deadline.
 

@@ -1,6 +1,6 @@
 ---
 title: "Tiago Souza and the Encrypted File Handoff"
-date: "2025-09-26"
+date: "2026-12-16"
 excerpt: "Tiago Souza turned a practical file-exchange problem into a way for companies to keep sensitive data encrypted, recoverable, and under deliberate key custody."
 category: "security"
 type: "article"
@@ -32,7 +32,7 @@ This boundary matters because keeping a private key on the server does not, by i
 
 The merit of Souza's work lies in how directly it addresses a company's real constraint. He took a familiar file-exchange problem and treated confidentiality, delayed access, and key custody as one design question. The resulting division of labor lets a company ask concrete questions: who can publish a file, who may enter the recovery domain, and can the matching keys still be recovered when the producer is gone? Answering those questions is how encrypted data remains useful to the people authorized to depend on it. [5][7]
 
-*Editorial source check, December 2026: This account describes the shared-access CANIS revision examined in [5]. The project's [current threat model](https://github.com/metiago/canis/blob/master/docs/threat-model.md) documents certificate-bound key permissions, so its present access rules differ from those described here.*
+*Source note: This account describes the shared-access CANIS revision examined in [5]. The project's [current threat model](https://github.com/metiago/canis/blob/master/docs/threat-model.md) documents certificate-bound key permissions, so its present access rules differ from those described here.*
 
 ## References
 
