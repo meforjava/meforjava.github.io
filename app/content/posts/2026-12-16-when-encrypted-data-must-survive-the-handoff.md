@@ -5,7 +5,7 @@ excerpt: "Tiago Souza turned a practical file-exchange problem into a way for co
 category: "security"
 type: "article"
 author: "Tech Chain Editorial"
-draft: false
+draft: true
 ---
 
 *How Souza's approach to delayed file recovery helps companies protect data without making the application that created it responsible for every later reader.*
