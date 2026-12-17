@@ -8,6 +8,8 @@ author: "Tech Chain Editorial"
 draft: false
 ---
 
+*Editor's note (December 2026): This version cites two accounts by Graydon Hoare published after the article's May 6, 2025 publication date: a May 15 essay and a June 16 account of Rust's bootstrap compilers (references 1 and 5). The publication date remains unchanged.*
+
 Graydon Hoare has acknowledged that a broken elevator frustrated him in 2006, the year he began the project that became Rust. He has also cautioned against making that episode the whole story. The elevator's failure was an irritation, not a diagnosis of its software, and the first Rust was far from the language released nine years later. Hoare recalls that his early implementation had almost no type checker, generated very slow code, and could run only on a few closely related machines. [1]
 
 **How did that personal experiment become a systems language whose compiler could enforce memory safety without requiring a garbage collector?** The answer lies less in a single invention than in a sequence of discarded designs. Hoare built a compiler to test whether the language could exist; Mozilla funded a team and a browser-engine testbed; contributors then made ownership and borrowing strong enough to replace several special-purpose memory and concurrency mechanisms. By Rust 1.0 in May 2015, the compiler checked a common rule about who may use data, when, and with what kind of access. The bargain was stronger guarantees for safe code in exchange for more constraints at compile time. [1] [2] [3]

@@ -59,11 +59,11 @@ AI frameworks have made the model-building step more accessible and more varied.
 2. Adam Paszke and colleagues, [*PyTorch: An Imperative Style, High-Performance Deep Learning Library*](https://proceedings.neurips.cc/paper_files/paper/2019/hash/bdbca288fee7f92f2bfa9f7012727740-Abstract.html), NeurIPS, 2019.
 3. Roy Frostig, Matthew James Johnson, and Chris Leary, [*Compiling Machine Learning Programs via High-Level Tracing*](https://cs.stanford.edu/~rfrostig/pubs/jax-mlsys2018.pdf), SysML, 2018.
 4. Thomas Wolf and colleagues, [*Transformers: State-of-the-Art Natural Language Processing*](https://aclanthology.org/2020.emnlp-demos.6/), EMNLP System Demonstrations, 2020.
-5. D. Sculley and colleagues, [*Hidden Technical Debt in Machine Learning Systems*](https://papers.nips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html), NeurIPS, 2015.
-6. Akshay Naresh Modi and colleagues, [*TFX: A TensorFlow-Based Production-Scale Machine Learning Platform*](https://research.google/pubs/tfx-a-tensorflow-based-production-scale-machine-learning-platform/), KDD, 2017.
-7. Corey Zumar and colleagues, [*Demonstration of MLflow: A System to Accelerate the Machine Learning Lifecycle*](https://mlsys.org/Conferences/2019/doc/2019/demo_33.pdf), MLSys, 2019.
+5. D. Sculley and colleagues, [*Hidden Technical Debt in Machine Learning Systems*](https://papers.nips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html), NIPS, 2015.
+6. Denis Baylor and colleagues, [*TFX: A TensorFlow-Based Production-Scale Machine Learning Platform*](https://research.google/pubs/tfx-a-tensorflow-based-production-scale-machine-learning-platform/), KDD, 2017.
+7. Corey Zumar and colleagues, [*Demonstration of MLflow: A System to Accelerate the Machine Learning Lifecycle*](https://mlsys.org/Conferences/2019/doc/2019/demo_33.pdf), SysML demonstration, 2019.
 8. Eric Breck and colleagues, [*The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction*](https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/), IEEE Big Data, 2017.
 9. Nithya Sambasivan and colleagues, [*“Everyone Wants to Do the Model Work, Not the Data Work”: Data Cascades in High-Stakes AI*](https://research.google/pubs/everyone-wants-to-do-the-model-work-not-the-data-work-data-cascades-in-high-stakes-ai/), CHI, 2021.
 10. Shreya Shankar and colleagues, [*Operationalizing Machine Learning: An Interview Study*](https://arxiv.org/abs/2209.09125), preprint, September 2022.
 
-*: AI assistance was used to research and draft this article.*
+*Editorial disclosure: AI assistance was used to research and draft this article.*
