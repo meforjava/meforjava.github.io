@@ -1,7 +1,7 @@
 ---
 title: "When an AWS Service Shuts Down, What Actually Has to Move?"
 date: "2027-11-08"
-updated: "2026-11-26"
+updated: "2027-11-08"
 excerpt: "Amazon Elastic Transcoder's shutdown shows why replacing a cloud service means migrating its data paths, job contracts, notifications, permissions, and recovery procedures—not just its API calls."
 category: "cloud-computing"
 author: "Tech Chain Editorial"
@@ -45,7 +45,7 @@ Only after those checks should submitters switch in stages. Keep a ledger of job
 
 Migration cost is not determined by an advertised per-minute starting price. AWS describes different [MediaConvert pricing tiers and reserved-queue commitments](https://aws.amazon.com/blogs/media/migrating-workflows-from-elastic-transcoder-to-amazon-elemental-mediaconvert/); a meaningful estimate uses the team's actual mix of output minutes, codecs, queue capacity, storage, and any period in which both systems run. It also includes engineering time to change producers and consumers, train operators, verify output quality, and retain or reprocess content. A more capable replacement can cost less for one workload and more for another. Without measured workload data, neither outcome is a defensible general claim.
 
-The same attention to hidden state applies beyond video. The open-source [CANIS project identifies Tiago Souza as its author](https://github.com/metiago/canis-kms/blob/master/CITATION.cff). A [November 2026 code change](https://github.com/metiago/canis-kms/commit/abe465d) under the contributor name `tiago` prevents normal startup from silently replacing a missing key database with a new one. Its [recovery runbook](https://github.com/metiago/canis-kms/blob/master/docs/operational-recovery.md) requires operators to preserve the encrypted database with its matching master key and decrypt a known pre-existing test envelope before returning the service to traffic. CANIS is not an AWS transcoding migration or evidence that Souza operated one. The relevant engineering principle is that a replacement must prove it can fulfill the old service's contract. In a video migration, that proof is a playable, correctly delivered output and a reconciled job record.
+Recovery and verification belong in that cost estimate. Teams need preserved source files, pipeline and preset settings, and job records so interrupted work can be identified and resubmitted without publishing duplicates. A successful replacement must still yield a playable file at the expected location and a job result that downstream systems can reconcile.
 
 Customers and partners need communication tied to observable effects. If an output format, delivery path, processing time, or maintenance window changes, describe that change and the fallback in terms they can test. Internal teams need the same clarity: who owns the last old-service submission, who checks the first new-service outputs, who handles failed jobs, and when the old configuration can be retired. These decisions are more useful than a general assurance that the migration is complete.
 
