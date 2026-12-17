@@ -70,4 +70,4 @@ AI code assistants change code review by widening the gap between producing a pl
 5. Chenyang Yang and colleagues, [*(When) Should a Software Factory be Lights-off? Benchmarking Code Review Agents on Bug Detection*](https://www.microsoft.com/en-us/research/publication/when-should-a-software-factory-be-lights-off-benchmarking-code-review-agents-on-bug-detection/), preprint, October 2026.
 6. Fannar Steinn Aðalsteinsson and colleagues, [*Rethinking Code Review Workflows with LLM Assistance: An Empirical Study*](https://arxiv.org/abs/2505.16339), preprint, May 2025.
 
-**:** OpenAI Codex assisted with source discovery, analysis, and drafting this article. A human editor has not yet approved its claims, argument, or byline for publication.
+**Editorial disclosure:** OpenAI Codex assisted with source discovery, analysis, and drafting this article. A human editor has not yet approved its claims, argument, or byline for publication.

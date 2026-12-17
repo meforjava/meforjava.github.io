@@ -39,7 +39,7 @@ Recovery also exposes a trade-off. Keeping more backups can improve the chance o
 
 ## Turn one sound design into a repeatable check
 
-For a security-minded engineer such as Tiago Souza, the useful work is specific: map data recipients, test unauthorized access and correction propagation, define an emergency path, and demonstrate a restore. Those checks can reach beyond one project when organizations require them from the systems they build or buy. Procurement and data-sharing agreements have to name who handles downstream corrections and who pays for recurring tests.
+To make these protections repeatable, engineers can map data recipients, test unauthorized access and correction propagation, define an emergency path, and demonstrate a restore. Organizations can extend those checks across projects by requiring them from the systems they build or buy. Procurement and data-sharing agreements have to name who handles downstream corrections and who pays for recurring tests.
 
 That upkeep is substantial. Exports change, contractors rotate, service accounts accumulate permissions, and recovery plans become stale. A release that adds a data recipient should trigger a new flow review; a change to backup or key policy should trigger another restore test. Teams need time to run those checks and fix what they reveal.
 

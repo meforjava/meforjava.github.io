@@ -122,7 +122,8 @@ This is a temporary plan for selective improvements to existing articles, based 
 - **Problem:** The closing section abruptly says “For a security-minded engineer such as Tiago Souza” without previously introducing him or connecting his work to the LGPD example.
 - **Required Action:** Ground the named example in verified, relevant reporting if it is necessary, or recast the paragraph around engineers generally. Keep the data-flow and recovery analysis.
 - **Acceptance Criteria:** The transition follows from the article's privacy-engineering subject; no unsupported biographical claim is added; legal and technical meaning, citations, and metadata remain intact.
-- **Status:** TODO
+- **Status:** DONE
+- **Resolution:** Recast the closing paragraph around engineers' repeatable data-flow, access, correction, emergency-access, and recovery checks; removed the unsupported named example. The article's argument, four references, citations, and frontmatter remain unchanged. Checked the linked LGPD text and ANPD FAQ, both NIST publications, and GDPR Article 32 in the official EUR-Lex PDF; the linked EUR-Lex HTML page presented a browser challenge. Targeted frontmatter, Markdown, date, and citation checks passed; publication validation passed for 40 articles; `git diff --check` passed. For human review: the ANPD FAQ page lists July 25, 2024 as its publication date, after this article's May 13, 2024 date. The earliest available article commit (December 2026) already cites the FAQ but does not establish when the public article acquired that reference. No update date was inferred or metadata changed.
 - **Dependencies:** Verification of a relevant Souza connection only if the named example is retained.
 
 ### 2028-07-19-ai-code-assistants-change-code-review.md
@@ -132,7 +133,8 @@ This is a temporary plan for selective improvements to existing articles, based 
 - **Problem:** The draft disclosure starts with the empty bold label “**:**”.
 - **Required Action:** Repair the label and disclosure formatting while retaining its human-review warning.
 - **Acceptance Criteria:** The disclosure renders clearly and continues to state the actual draft-review status; article argument, references, metadata, and draft state are unchanged.
-- **Status:** TODO
+- **Status:** DONE
+- **Resolution:** Restored the original bold label, “Editorial disclosure,” confirmed in the same article at commits `2d9535b` and `3ebd793`; commit `24cc23f` had removed it. Preserved the wording that a human editor has not approved the article and kept `draft: true`. Checked all six linked references against their source pages or papers; each predates the 2028-07-19 draft date and supports its cited discussion. Targeted frontmatter, Markdown, disclosure, and citation checks passed; publication validation passed for 40 articles; `git diff --check` passed. The argument, references, metadata, filename, and URL remain unchanged. Human editorial approval is still pending.
 - **Dependencies:** Confirm the intended disclosure style.
 
 ## Phase 4: Optional Headline Refinements
