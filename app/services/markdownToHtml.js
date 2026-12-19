@@ -3,6 +3,11 @@ import html from 'remark-html';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import katex from 'katex';
+import filenameMapping from '../../translation-filename-mapping.json';
+
+const translatedSlugs = new Map(filenameMapping.entries.map(({ original_filename, new_filename }) => [
+  original_filename.replace(/\.md$/, ''), new_filename.replace(/\.md$/, ''),
+]));
 
 function plainText(node) {
   if (typeof node.value === 'string') return node.value;
@@ -45,5 +50,7 @@ export default async function markdownToHtml(markdown) {
     // Paper content is maintained in this repository; raw HTML supports figures and captions.
     .use(html, { sanitize: false })
     .process(markdown);
-  return { content: result.toString(), headings };
+  const content = result.toString().replace(/href="\/posts\/([^"#?]+)(?=[#?"])/g, (match, slug) =>
+    translatedSlugs.has(slug) ? match.replace(slug, translatedSlugs.get(slug)) : match);
+  return { content, headings };
 }

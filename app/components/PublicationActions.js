@@ -14,19 +14,19 @@ export default function PublicationActions({ post, paper = false }) {
   async function copyCitation() {
     try {
       await navigator.clipboard.writeText(post.bibtex);
-      setCopyState('Copied!');
+      setCopyState('Copiado!');
     } catch {
-      setCopyState('Select the citation below to copy it.');
+      setCopyState('Selecione a citação abaixo para copiá-la.');
       setShowCitation(true);
     }
   }
 
   return <>
-    <div className="publication-actions" role="group" aria-label="Article links">
-      {!paper && <Link href={`/posts/${post.slug}`}>[{post.type === 'whitepaper' ? 'Read Paper' : post.type === 'research-note' ? 'Read Note' : 'Read Article'}]</Link>}
-      {showCitationAction && <button type="button" onClick={copyCitation}>[Cite BibTeX]</button>}
-      {post.pdf_url && <a href={post.pdf_url}>[{paper ? 'Download PDF' : 'PDF'}]</a>}
-      {post.code_url && <a href={post.code_url}>[Code]</a>}
+    <div className="publication-actions" role="group" aria-label="Links do artigo">
+      {!paper && <Link href={`/posts/${post.slug}`}>[{post.type === 'whitepaper' ? 'Ler documento' : post.type === 'research-note' ? 'Ler nota' : 'Ler artigo'}]</Link>}
+      {showCitationAction && <button type="button" onClick={copyCitation}>[Citar em BibTeX]</button>}
+      {post.pdf_url && <a href={post.pdf_url}>[{paper ? 'Baixar PDF' : 'PDF'}]</a>}
+      {post.code_url && <a href={post.code_url}>[Código]</a>}
       {doi && <a href={`https://doi.org/${doi}`}>[DOI]</a>}
       {showCitationAction && <span className="copy-status" role="status" aria-live="polite">{copyState}</span>}
     </div>

@@ -115,7 +115,7 @@ async function main() {
 
     if (productionOrigin) return;
 
-    const article = '/posts/2026-11-24-when-retries-make-an-outage-worse';
+    const article = '/posts/2025-12-09-novas-tentativas-agravam-indisponibilidade';
     await send('Page.navigate', { url: `${origin}${article}` });
     await until(() => evaluate(`location.pathname === "${article}" && document.readyState === "complete"`));
     await until(() => evaluate('Boolean(document.querySelector(".footer-preferences"))'));
@@ -129,7 +129,7 @@ async function main() {
 
     await evaluate('document.querySelector(".footer-preferences").click()');
     await until(() => evaluate('Boolean(document.querySelector(".analytics-notice"))'));
-    assert.equal(await evaluate('document.activeElement.textContent'), 'Decline');
+    assert.equal(await evaluate('document.activeElement.textContent'), 'Recusar');
     await evaluate('document.querySelector(".analytics-actions button:last-child").click()');
     await until(() => evaluate('document.querySelectorAll("script[data-techchain-analytics]").length === 1'));
     assert.equal(await evaluate('localStorage.getItem("analytics-preference")'), 'allow');
@@ -204,7 +204,7 @@ async function main() {
     await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', text: '\r', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
     await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
     await until(() => evaluate('Boolean(document.querySelector(".analytics-notice"))'));
-    assert.equal(await evaluate('document.activeElement.textContent'), 'Decline');
+    assert.equal(await evaluate('document.activeElement.textContent'), 'Recusar');
     await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 1, mobile: true });
     assert.equal(await evaluate('(() => { const r = document.querySelector(".analytics-notice").getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight })()'), true);
     console.log('PASS keyboard access, focus, and mobile preference layout');
@@ -234,11 +234,42 @@ async function main() {
     console.log('PASS editorial attribution layout at mobile and desktop widths');
 
     await send('Page.navigate', { url: `${origin}/posts/2020-07-04-microservices-pros-cons` });
-    await until(() => evaluate('location.pathname === "/posts/2026-02-08-microservices_when_the_complexity_isnt_worth_it"'));
+    await until(() => evaluate('location.pathname === "/posts/2025-11-05-microsservicos-quando-complexidade-nao-compensa"'));
     await send('Page.navigate', { url: `${origin}/posts/2021-07-04-devops-culture-misunderstandings` });
     await until(() => evaluate('location.pathname === "/posts/2021-07-04-devops-culture-misunderstandings" && Boolean(document.querySelector("[data-techchain-legacy=unavailable]"))'));
     assert.equal(await evaluate('document.querySelector("[data-techchain-legacy=unavailable] a").getAttribute("href")'), '/articles');
     console.log('PASS corrected legacy redirect and unavailable page with JavaScript disabled');
+
+    await send('Emulation.setScriptExecutionDisabled', { value: false });
+    for (const [width, mobile] of [[375, true], [1440, false]]) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile });
+      for (const route of ['/', '/articles', '/posts/2025-11-05-microsservicos-quando-complexidade-nao-compensa', '/privacy-policy', '/contact']) {
+        await send('Page.navigate', { url: `${origin}${route}` });
+        await until(() => evaluate(`location.pathname === "${route}" && document.readyState === "complete"`));
+        assert.equal(await evaluate('document.documentElement.lang'), 'pt-BR', `Wrong HTML language on ${route}`);
+        assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `Horizontal overflow on ${route} at ${width}px`);
+        if (process.argv.includes('--screenshots') && ((width === 375 && route === '/') || (width === 1440 && route.startsWith('/posts/')))) {
+          const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+          const file = path.join(os.tmpdir(), `techchain-ptbr-${width}.png`);
+          fs.writeFileSync(file, Buffer.from(shot.data, 'base64'));
+          console.log(`SCREENSHOT ${file}`);
+        }
+      }
+    }
+    console.log('PASS home, archive, article, privacy and contact layouts at mobile and desktop widths');
+
+    await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 1, mobile: true });
+    await send('Page.navigate', { url: `${origin}/articles` });
+    await until(() => evaluate('location.pathname === "/articles" && Boolean(document.querySelector("#publication-search"))'));
+    await until(() => evaluate('(() => { const button = document.querySelector(".menu-toggle"); if (button.getAttribute("aria-expanded") === "true") return true; button.click(); return false; })()'));
+    assert.equal(await evaluate('document.querySelector("#main-nav").textContent.includes("Sobre / Editorial")'), true);
+    await evaluate('document.querySelector(".filter-button:nth-child(2)").click()');
+    assert.equal(await evaluate('document.querySelector(".filter-button:nth-child(2)").getAttribute("aria-pressed")'), 'true');
+    await evaluate('document.querySelector("#publication-search").focus()');
+    await send('Input.insertText', { text: 'termo-sem-resultados-12345' });
+    await until(() => evaluate('Boolean(document.querySelector(".archive-empty"))'));
+    assert.equal(await evaluate('document.querySelector(".archive-empty").textContent'), 'Nenhum artigo encontrado. Tente outra busca ou categoria.');
+    console.log('PASS mobile navigation, category filter and Portuguese search empty state');
   } finally {
     if (ws) ws.close();
     browser.kill();

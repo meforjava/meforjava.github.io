@@ -1,38 +1,39 @@
 import Link from 'next/link';
 import InstitutionalPage from '../components/InstitutionalPage';
 
+const description = 'Como a Tech Chain trata mensagens de contato, dados de acesso, preferências e análise de audiência.';
 export const metadata = {
-  title: 'Privacy Policy | Tech Chain',
-  description: 'How Tech Chain handles contact messages, analytics, site preferences, and related personal data.',
+  title: 'Política de Privacidade | Tech Chain',
+  description,
   alternates: { canonical: '/privacy-policy' },
-  openGraph: { type: 'website', title: 'Privacy Policy | Tech Chain', description: 'How Tech Chain handles contact messages, analytics, site preferences, and related personal data.', url: '/privacy-policy' },
+  openGraph: { type: 'website', locale: 'pt_BR', title: 'Política de Privacidade | Tech Chain', description, url: '/privacy-policy' },
 };
 
 export default function PrivacyPolicy() {
-  return <InstitutionalPage label="Publication / Privacy" title="Privacy Policy" intro="This notice explains the personal data involved when you read Tech Chain or contact the publication." date="2026-12-03">
-    <section><h2>Who is responsible and what this covers</h2>
-      <p>Tech Chain operates this website. The legal identity of the person or organization acting as data controller has not yet been published. This notice covers the website, its contact form, and optional audience measurement. Questions and privacy requests can be sent through the <Link href="/contact">contact page</Link>.</p>
+  return <InstitutionalPage label="Publicação / Privacidade" title="Política de Privacidade" intro="Este aviso explica quais dados pessoais estão envolvidos quando você lê a Tech Chain ou entra em contato com a publicação." date="2026-12-03">
+    <section><h2>Responsável e abrangência</h2>
+      <p>A Tech Chain opera este site. A identidade legal da pessoa ou organização que atua como controladora dos dados ainda não foi publicada. Este aviso abrange o site, seu formulário de contato e a medição opcional de audiência. Dúvidas e solicitações sobre privacidade podem ser enviadas pela <Link href="/contact">página de contato</Link>.</p>
     </section>
-    <section><h2>Contact messages</h2>
-      <p>The contact form asks for your name, email address, subject, and message. These fields are required so the publication can receive, assess, and reply to your inquiry. Your message may contain other personal information that you choose to provide. The form sends these details from your browser to a Supabase database; it does not publish them on the site. Supabase also receives technical request information when the form is submitted. The database schema records a submission identifier and creation time.</p>
-      <p>Handling a message and any follow-up is based on the publication’s legitimate interest in responding to correspondence, subject to your rights under applicable law. Please avoid including sensitive information unless it is necessary for your inquiry.</p>
+    <section><h2>Mensagens de contato</h2>
+      <p>O formulário de contato solicita seu nome, endereço de e-mail, assunto e mensagem. Esses campos são obrigatórios para que a publicação possa receber, avaliar e responder à sua solicitação. Sua mensagem pode conter outras informações pessoais que você decida fornecer. O formulário envia esses dados do seu navegador para um banco de dados Supabase; eles não são publicados no site. O Supabase também recebe informações técnicas da requisição quando o formulário é enviado. O esquema do banco registra um identificador da submissão e o momento em que ela foi criada.</p>
+      <p>O tratamento da mensagem e seus eventuais desdobramentos se baseia no legítimo interesse da publicação em responder à correspondência, respeitados seus direitos previstos na legislação aplicável. Evite incluir informações sensíveis, a menos que sejam necessárias para sua solicitação.</p>
     </section>
-    <section><h2>Site access, preferences, and analytics</h2>
-      <p>Loading the site necessarily sends technical request information, such as an IP address and browser headers, to the web host. The site’s theme control saves your light or dark preference in your browser’s local storage. An analytics preference is also saved there.</p>
-      <p>Google Analytics is optional. It loads only if you select “Allow analytics.” When enabled, Google Analytics may use first-party cookies, including <code>_ga</code>, and collect usage, device, browser, and approximate location information to measure readership. Your choice can be changed using “Analytics preferences” in the footer. Declining does not affect access to articles or the contact form.</p>
+    <section><h2>Acesso ao site, preferências e análise de audiência</h2>
+      <p>O carregamento do site necessariamente envia ao provedor de hospedagem informações técnicas da requisição, como endereço IP e cabeçalhos do navegador. O controle de tema salva sua preferência por modo claro ou escuro no armazenamento local do navegador. Uma preferência de análise de audiência também é salva nesse local.</p>
+      <p>O Google Analytics é opcional. Ele só é carregado se você selecionar “Permitir análise”. Quando ativado, pode usar cookies primários, incluindo <code>_ga</code>, e coletar informações de uso, dispositivo, navegador e localização aproximada para medir a audiência. Você pode mudar sua escolha em “Preferências de análise”, no rodapé. Recusar essa opção não afeta o acesso aos artigos nem ao formulário de contato.</p>
     </section>
-    <section><h2>Service providers and transfers</h2>
-      <p>GitHub Pages hosts the site, Supabase receives contact submissions, and Google provides analytics when enabled. These providers may process data outside Brazil, including through service operations and support. The locations and legal safeguards applicable to this site’s transfers have not yet been confirmed. Links to external sites are governed by those sites’ own notices.</p>
+    <section><h2>Prestadores de serviço e transferências</h2>
+      <p>O GitHub Pages hospeda o site, o Supabase recebe as mensagens de contato e o Google fornece a análise de audiência quando ativada. Esses prestadores podem tratar dados fora do Brasil, inclusive em operações de serviço e suporte. Os locais e as salvaguardas legais aplicáveis às transferências deste site ainda não foram confirmados. Os links para sites externos estão sujeitos aos avisos desses próprios sites.</p>
     </section>
-    <section><h2>Retention and security</h2>
-      <p>Contact messages are retained for handling and follow-up. A fixed retention period and deletion schedule have not yet been published. Deleting a database record may not immediately remove copies held in provider backups. Hosting logs and analytics data follow provider practices and settings that have not yet been confirmed for this site. Your browser keeps theme and analytics preferences until you change them or clear its storage. The contact database is configured to accept public submissions without granting public read, update, or delete access. This is a limited technical safeguard, not a guarantee of security.</p>
+    <section><h2>Retenção e segurança</h2>
+      <p>As mensagens de contato são conservadas para atendimento e acompanhamento. Um prazo fixo de retenção e um cronograma de exclusão ainda não foram publicados. A exclusão de um registro do banco de dados pode não remover imediatamente cópias mantidas nos backups dos prestadores. Os registros da hospedagem e os dados de análise seguem práticas e configurações dos prestadores que ainda não foram confirmadas para este site. Seu navegador conserva as preferências de tema e análise até que você as altere ou limpe seu armazenamento. O banco de dados de contato está configurado para aceitar envios públicos sem conceder acesso público de leitura, atualização ou exclusão. Essa é uma proteção técnica limitada, não uma garantia de segurança.</p>
     </section>
-    <section><h2>Your rights</h2>
-      <p>Under Brazil’s General Data Protection Law (LGPD), you may request confirmation of processing, access, correction, and, where applicable, anonymization, blocking, deletion, portability, information about sharing, or objection. You may also ask about the consequences of withholding consent, withdraw consent for optional analytics, and petition the Brazilian data protection authority. Some requests are subject to legal conditions or retention obligations.</p>
-      <p>Use the <Link href="/contact">contact form</Link> with “Privacy request” as the subject. Include enough information to identify the relevant message or request, but do not send identity documents unless requested through an appropriate channel. We may need to verify that a request relates to your data.</p>
+    <section><h2>Seus direitos</h2>
+      <p>Nos termos da Lei Geral de Proteção de Dados (LGPD) brasileira, você pode solicitar confirmação do tratamento, acesso, correção e, quando aplicável, anonimização, bloqueio, eliminação, portabilidade, informações sobre compartilhamento ou oposição. Também pode perguntar sobre as consequências de não fornecer consentimento, retirar o consentimento para a análise opcional e apresentar petição à autoridade brasileira de proteção de dados. Algumas solicitações estão sujeitas a condições legais ou obrigações de retenção.</p>
+      <p>Use o <Link href="/contact">formulário de contato</Link> com “Solicitação de privacidade” como assunto. Inclua informações suficientes para identificar a mensagem ou solicitação pertinente, mas não envie documentos de identidade, a menos que sejam solicitados por um canal adequado. Podemos precisar verificar se a solicitação diz respeito aos seus dados.</p>
     </section>
-    <section><h2>Updates</h2>
-      <p>Changes to this notice will be published here with a new effective date. Material changes in services or data practices should be reflected before they take effect.</p>
+    <section><h2>Atualizações</h2>
+      <p>Alterações deste aviso serão publicadas aqui com uma nova data de vigência. Mudanças relevantes nos serviços ou nas práticas de tratamento de dados devem ser refletidas antes de entrarem em vigor.</p>
     </section>
   </InstitutionalPage>;
 }

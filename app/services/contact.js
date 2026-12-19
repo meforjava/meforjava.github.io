@@ -1,5 +1,5 @@
 export async function saveContactSubmission(supabase, { name, email, subject, message }) {
-  if (!supabase) throw new Error('Supabase is not configured.');
+  if (!supabase) throw new Error('O Supabase não está configurado.');
 
   const { error } = await supabase.from('contact_submissions').insert({
     name: name.trim(),

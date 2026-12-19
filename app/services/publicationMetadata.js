@@ -19,7 +19,7 @@ export function publicationMetadata(post) {
   const url = `${siteUrl}/posts/${encodeURIComponent(post.slug)}`;
   const authors = post.authors.map(person => person.name);
   const socialImage = post.featuredImage ? new URL(post.featuredImage, siteUrl).toString() : fallbackImage;
-  const socialImageAlt = post.featuredImage ? post.imageAlt || post.title : 'Tech Chain — a technology publication';
+  const socialImageAlt = post.featuredImage ? post.imageAlt || post.title : 'Tech Chain — publicação de tecnologia';
 
   return {
     title,
@@ -28,6 +28,7 @@ export function publicationMetadata(post) {
     alternates: { canonical: url },
     openGraph: {
       type: 'article',
+      locale: 'pt_BR',
       title,
       description,
       url,

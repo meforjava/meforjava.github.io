@@ -3,7 +3,7 @@ import path from 'path';
 import matter from 'gray-matter';
 import publicationVisibility from './publicationVisibility.cjs';
 
-const postsDirectory = path.join(process.cwd(), '/app/content/posts');
+const postsDirectory = path.join(process.cwd(), 'app', 'content', 'posts');
 const publicationTypes = new Set(['whitepaper', 'research-note', 'article', 'profile']);
 
 function generatedBibtex(post) {
@@ -18,7 +18,7 @@ function generatedBibtex(post) {
     `url = {https://www.techchain.com.br/posts/${encodeURIComponent(post.slug)}}`,
   ];
   if (post.type === 'whitepaper' || post.type === 'research-note' || post.hasExplicitVersion) {
-    fields.push(`note = {Version ${value(post.version)}}`);
+    fields.push(`note = {Versão ${value(post.version)}}`);
   }
   return `@${entryType}{${key},\n  ${fields.join(',\n  ')}\n}`;
 }
@@ -54,7 +54,7 @@ export async function getAllPosts() {
   
   const fileNames = await fs.promises.readdir(postsDirectory);
 
-  const posts = await Promise.all(fileNames.map(async (fileName) => {
+  const posts = await Promise.all(fileNames.filter(name => name.endsWith('.md')).map(async (fileName) => {
       const filePath = path.join(postsDirectory, fileName);
       const fileContents = await fs.promises.readFile(filePath, 'utf8');
 

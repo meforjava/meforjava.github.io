@@ -44,7 +44,7 @@ for (const [oldRoute, destination, canonical] of [
 }
 
 const editorial = read('editorial.html');
-assert(/<section[^>]*id="attribution"[^>]*>.*?<h2>Authorship and attribution<\/h2>/s.test(editorial), 'Missing authorship and attribution section');
+assert(/<section[^>]*id="attribution"[^>]*>.*?<h2>Autoria e atribuição<\/h2>/s.test(editorial), 'Missing authorship and attribution section');
 assert(!editorial.includes('Visual assets and licensing'), 'Visual assets section remains on editorial page');
 assert(read('robots.txt').includes(`Sitemap: ${base}/sitemap.xml`), 'Missing robots sitemap declaration');
 

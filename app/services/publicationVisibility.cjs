@@ -1,5 +1,5 @@
 const publicationTimeZone = 'America/Sao_Paulo';
-const dateFormatter = new Intl.DateTimeFormat('en-US', {
+const dateFormatter = new Intl.DateTimeFormat('pt-BR', {
   timeZone: publicationTimeZone,
   year: 'numeric',
   month: '2-digit',

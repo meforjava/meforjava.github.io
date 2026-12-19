@@ -24,12 +24,12 @@ export default function Contact() {
     if (isSubmitting) return;
 
     if (Object.values(formData).some((value) => !value.trim())) {
-      setStatus({ type: 'error', message: 'Please fill in all fields.' });
+      setStatus({ type: 'error', message: 'Preencha todos os campos.' });
       return;
     }
 
     if (!emailPattern.test(formData.email.trim())) {
-      setStatus({ type: 'error', message: 'Please enter a valid email address.' });
+      setStatus({ type: 'error', message: 'Digite um endereço de e-mail válido.' });
       return;
     }
 
@@ -38,10 +38,10 @@ export default function Contact() {
 
     try {
       await saveContactSubmission(getSupabaseClient(), formData);
-      setStatus({ type: 'success', message: 'Message sent successfully!' });
+      setStatus({ type: 'success', message: 'Mensagem enviada com sucesso!' });
       setFormData(emptyForm);
     } catch {
-      setStatus({ type: 'error', message: 'Unable to send your message. Please try again later.' });
+      setStatus({ type: 'error', message: 'Não foi possível enviar sua mensagem. Tente novamente mais tarde.' });
     } finally {
       setIsSubmitting(false);
     }
@@ -53,12 +53,12 @@ export default function Contact() {
         <div className="row justify-content-center">
           <article className="col-lg-8 col-md-10">
             <header className="text-center mb-4">
-              <h1>Contact</h1>
+              <h1>Contato</h1>
             </header>
             <div className="text-justify">
               <form onSubmit={handleSubmit} className="mb-4">
                 <div className="mb-3">
-                  <label htmlFor="name" className="form-label">Name</label>
+                  <label htmlFor="name" className="form-label">Nome</label>
                   <input
                     type="text"
                     id="name"
@@ -66,7 +66,7 @@ export default function Contact() {
                     value={formData.name}
                     onChange={handleChange}
                     className="form-control"
-                    placeholder="Your name"
+                    placeholder="Seu nome"
                     maxLength={200}
                     required
                   />
@@ -81,14 +81,14 @@ export default function Contact() {
                     value={formData.email}
                     onChange={handleChange}
                     className="form-control"
-                    placeholder="Your email"
+                    placeholder="Seu e-mail"
                     maxLength={320}
                     required
                   />
                 </div>
 
                 <div className="mb-3">
-                  <label htmlFor="subject" className="form-label">Subject</label>
+                  <label htmlFor="subject" className="form-label">Assunto</label>
                   <input
                     type="text"
                     id="subject"
@@ -96,21 +96,21 @@ export default function Contact() {
                     value={formData.subject}
                     onChange={handleChange}
                     className="form-control"
-                    placeholder="Your subject"
+                    placeholder="Assunto da mensagem"
                     maxLength={200}
                     required
                   />
                 </div>
 
                 <div className="mb-3">
-                  <label htmlFor="message" className="form-label">Message</label>
+                  <label htmlFor="message" className="form-label">Mensagem</label>
                   <textarea
                     id="message"
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
                     className="form-control"
-                    placeholder="Your message"
+                    placeholder="Sua mensagem"
                     rows="5"
                     maxLength={10000}
                     required
@@ -123,14 +123,14 @@ export default function Contact() {
                   </div>
                 )}
 
-                <p className="contact-privacy-note">We use the information in this form to handle your message. See our <Link href="/privacy-policy">Privacy Policy</Link>.</p>
+                <p className="contact-privacy-note">Usamos os dados deste formulário para responder à sua mensagem. Leia nossa <Link href="/privacy-policy">Política de Privacidade</Link>.</p>
                 <div className="text-center">
                   <button
                     type="submit"
                     className="btn btn-primary px-4 py-2"
                     disabled={isSubmitting}
                   >
-                    {isSubmitting ? 'Sending...' : 'Send'}
+                    {isSubmitting ? 'Enviando...' : 'Enviar'}
                   </button>
                 </div>
               </form>

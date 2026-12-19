@@ -1,5 +1,5 @@
 {
-    "directory":  "app/content/posts-pt-br",
+    "directory":  "app/content/posts",
     "entries":  [
                     {
                         "original_filename":  "2021-03-16-guillermo-rauch-and-the-browser-problem-behind-socket-io.md",

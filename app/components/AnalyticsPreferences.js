@@ -133,9 +133,9 @@ export default function AnalyticsPreferences() {
   }
 
   if (!open) return null;
-  return <aside className="analytics-notice" aria-label="Analytics preferences" ref={noticeRef}>
-    <p>May we use Google Analytics to measure readership? It uses cookies if you allow it. You can change this choice in the footer. <Link href="/privacy-policy">Privacy Policy</Link></p>
-    {preference && <p className="analytics-current-choice">Current choice: {preference === 'allow' ? 'Allow analytics' : 'Decline analytics'}.</p>}
-    <div className="analytics-actions"><button type="button" aria-pressed={preference === 'decline'} onClick={() => choose('decline')}>Decline</button><button type="button" aria-pressed={preference === 'allow'} onClick={() => choose('allow')}>Allow analytics</button></div>
+  return <aside className="analytics-notice" aria-label="Preferências de análise" ref={noticeRef}>
+    <p>Podemos usar o Google Analytics para medir a audiência? Ele utiliza cookies se você permitir. Você pode mudar sua escolha no rodapé. <Link href="/privacy-policy">Política de Privacidade</Link></p>
+    {preference && <p className="analytics-current-choice">Escolha atual: {preference === 'allow' ? 'Permitir análise' : 'Recusar análise'}.</p>}
+    <div className="analytics-actions"><button type="button" aria-pressed={preference === 'decline'} onClick={() => choose('decline')}>Recusar</button><button type="button" aria-pressed={preference === 'allow'} onClick={() => choose('allow')}>Permitir análise</button></div>
   </aside>;
 }

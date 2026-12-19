@@ -5,15 +5,16 @@ import AnalyticsPreferences from './components/AnalyticsPreferences';
 
 export const metadata = {
   title: "Tech Chain",
-  description: "Independent, evidence-based analysis of computing and software engineering.",
+  description: "Análises independentes de computação e engenharia de software, fundamentadas em evidências.",
   metadataBase: new URL('https://www.techchain.com.br'),
+  openGraph: { locale: 'pt_BR', siteName: 'Tech Chain' },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <body>
-        <a className="sr-only skip-link" href="#main-content">Skip to main content</a>
+        <a className="sr-only skip-link" href="#main-content">Pular para o conteúdo principal</a>
         <TopBar />
         <main className="site-main" id="main-content">
           {children}

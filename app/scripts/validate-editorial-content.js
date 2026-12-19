@@ -2,6 +2,10 @@ const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
 const { isPublished } = require('../services/publicationVisibility.cjs');
+const filenameMapping = require('../../translation-filename-mapping.json');
+const translatedSlugs = new Map(filenameMapping.entries.map(({ original_filename, new_filename }) => [
+  original_filename.replace(/\.md$/, ''), new_filename.replace(/\.md$/, ''),
+]));
 
 const root = process.cwd();
 const postDir = path.join(root, 'app/content/posts');
@@ -19,7 +23,7 @@ for (const [slug, post] of posts) {
   const fences = [...post.content.matchAll(/^\s*```/gm)].length;
   if (fences % 2) errors.push(`${post.name}: unbalanced code fences`);
   for (const match of post.content.matchAll(/\[[^\]]+\]\(\/posts\/([^)#?]+)(?:[?#][^)]*)?\)/g)) {
-    if (!publicSlugs.has(match[1])) errors.push(`${post.name}: broken or unpublished post link /posts/${match[1]}`);
+    if (!publicSlugs.has(translatedSlugs.get(match[1]) || match[1])) errors.push(`${post.name}: broken or unpublished post link /posts/${match[1]}`);
   }
   for (const match of post.content.matchAll(/\[[^\]]+\]\((\/[^)#?]+)(?:[?#][^)]*)?\)/g)) {
     const url = match[1];
@@ -37,6 +41,9 @@ const unavailableSlugs = new Set([
   '2022-10-04-smart-agriculture-using-iot',
   '2024-08-04-kaizen-process-in-software-development',
   '2024-12-24-devops-plataform-engineering',
+  '2025-09-26-when-encrypted-data-must-survive-the-handoff',
+  '2025-01-08-security-challenges-in-artificial-intelligence',
+  '2024-05-04-how-linux-kernel-changed-technology',
 ]);
 const destinations = new Map();
 for (const name of redirects) {

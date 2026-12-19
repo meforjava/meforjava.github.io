@@ -14,8 +14,8 @@
 ## Referências e impacto potencial
 
 - Não há links relativos ou imports que apontem para arquivos traduzidos. Quatro links nos textos traduzidos apontam para rotas dos artigos originais em inglês e foram preservados conforme solicitado.
-- A aplicação atual lê apenas `app/content/posts/`. Os novos nomes em `app/content/posts-pt-br/` não alteram as rotas atuais.
-- `app/services/posts.js` deriva o slug do nome do arquivo. Se a coleção pt-BR for integrada no futuro pelo mesmo mecanismo, os novos nomes produzirão slugs portugueses. Será preciso considerar links externos, canonical URLs e eventuais redirecionamentos nessa integração futura.
+- A coleção traduzida está em `app/content/posts/` e é carregada diretamente pela aplicação.
+- `app/services/posts.js` deriva o slug do nome do arquivo. Os slugs portugueses são usados nas rotas atuais, nos canonicals e no sitemap; os endereços antigos com equivalência confirmada têm páginas de encaminhamento.
 
 ## Validação final
 
@@ -24,7 +24,7 @@
 - O SHA-256 de cada artigo corresponde ao registrado antes da renomeação: o conteúdo não foi modificado.
 - Frontmatter e Markdown dos 35 artigos foram interpretados sem erros.
 - Os quatro links internos para rotas inglesas continuam válidos; não há referências a nomes antigos dos arquivos traduzidos.
-- `git diff --name-only -- app/content/posts` não aponta alterações nos artigos originais.
+- Os arquivos Markdown em `app/content/posts/` não foram alterados durante a localização do site.
 
 ## Mapeamento completo
 

@@ -30,6 +30,7 @@ const BlogPost = async ({ params }) => {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': post.type === 'profile' ? 'ProfilePage' : 'Article',
+    inLanguage: 'pt-BR',
     headline: post.title,
     datePublished: post.date,
     ...(post.updated ? { dateModified: post.updated } : {}),
