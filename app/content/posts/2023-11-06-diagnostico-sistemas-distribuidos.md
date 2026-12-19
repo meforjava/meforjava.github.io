@@ -1,0 +1,53 @@
+---
+title: "Por que sistemas distribuídos continuam difíceis de diagnosticar"
+date: "2023-11-06"
+updated: "2026-12-02"
+excerpt: "Uma requisição lenta pode apontar para vários serviços que parecem saudáveis. A dificuldade é reconstruir o caminho causal a partir de medições que cobrem limites, relógios e conjuntos de requisições diferentes."
+category: "engineering"
+author: "Tech Chain Editorial"
+draft: false
+---
+
+Uma requisição de checkout leva mais tempo que o normal. O gateway registra o atraso, o banco de dados mostra tempos de consulta comuns e um trace revela uma longa chamada externa ao serviço de pagamentos. É tentador apontar o provedor de pagamentos como causa. Mas a duração medida da chamada pode incluir espera por uma conexão local, uma nova tentativa após um timeout ou tempo gasto no provedor. O trace encontrou um limite em que o tempo passou; não identificou o que consumiu esse tempo.
+
+Essa distinção explica boa parte da dificuldade de diagnosticar sistemas distribuídos. O cliente percebe um único intervalo decorrido. O sistema registra partes dele por meio de serviços, bibliotecas, redes e fornecedores operados de forma independente. Cada parte responde a uma pergunta definida pelo lugar em que sua instrumentação foi instalada. Investigar significa descobrir quais observações pertencem ao mesmo caminho causal e então encontrar uma medição ou intervenção que separe explicações concorrentes. Mais telemetria só ajuda quando permite fazer essa distinção.
+
+## Uma requisição, várias visões do tempo
+
+A primeira pergunta diz respeito ao impacto: quais requisições ficaram lentas e quando? Distribuições de latência e contagens de requisições por rota podem distinguir uma lentidão generalizada de um pequeno grupo afetado. Um percentil, porém, descreve um conjunto de requisições em determinado intervalo; não é uma requisição que se possa abrir em um visualizador de traces. Inversamente, um trace marcante pode revelar um mecanismo sem mostrar com que frequência ele ocorreu. As [orientações de SRE do Google](https://sre.google/sre-book/monitoring-distributed-systems/) distinguem sintomas percebidos pelo usuário, úteis para alertar a equipe, de causas internas que orientam o diagnóstico. Essa divisão mantém a investigação ligada ao comportamento que os clientes realmente enfrentaram.
+
+Acompanhar uma requisição específica traz outro problema. Um span registra uma operação entre o início e o fim de sua instrumentação. Um span do gateway pode incluir uma chamada downstream, enquanto um span do banco mede apenas uma consulta. Somar as durações conta duas vezes o trabalho aninhado. Spans filhos paralelos se sobrepõem; sua soma pode ultrapassar o tempo decorrido do pai sem que nenhuma medição esteja errada. Entre máquinas, diferenças de relógio podem até fazer um filho parecer começar antes do pai. O [modelo de traces do OpenTelemetry](https://opentelemetry.io/docs/specs/otel/trace/data-model/) trata identificadores de pais e links como evidências das relações, enquanto os timestamps descrevem intervalos observados localmente.
+
+A distribuição de trabalho em várias ramificações torna a diferença entre saúde local e experiência do usuário mais importante. Quando uma resposta espera por vários caminhos, sua conclusão depende do caminho obrigatório mais lento, não da média. Dean e Barroso analisam em [*The Tail at Scale*](https://research.google/pubs/the-tail-at-scale/) como a variação da latência se acumula em grandes serviços. A lição para o diagnóstico é mais restrita do que uma recomendação para otimizar cada componente: uma média normal em cada dependência pode coexistir com uma latência ruim nos percentis mais altos de ponta a ponta. Os investigadores precisam identificar qual ramificação estava no caminho crítico da requisição afetada.
+
+## Correlação é um ponto de partida
+
+Volte ao exemplo do checkout como ilustração, não como incidente documentado. Suponha que um deploy coincida com checkouts mais lentos e que vários traces preservados mostrem spans longos do cliente de pagamentos. Restam três hipóteses: a aplicação espera por uma conexão livre antes de enviar; o provedor demora mais a responder; ou a biblioteca cliente faz várias tentativas dentro do que parece ser uma única chamada. Cada uma sugere uma medida diferente. Aumentar o timeout do provedor poderia piorar a saturação de um pool local. Ampliar o pool poderia aumentar a pressão sobre um provedor já lento. Desativar novas tentativas poderia reduzir a carga, mas expor mais falhas.
+
+A próxima observação deve ser escolhida por sua capacidade de separar essas hipóteses. Meça o tempo para obter uma conexão separadamente do tempo após o envio da requisição. Registre a contagem de tentativas e timeouts com um identificador estável de requisição ou trace. Se o provedor expõe seu tempo de processamento, compare esse intervalo com o tempo entre o envio e o recebimento medido pelo cliente. Um intervalo maior no cliente com processamento estável no provedor aponta para tempo fora do trabalho medido por ele, embora não distinga, sozinho, o trânsito na rede de um atraso do lado do cliente. Compare versões afetadas e não afetadas sob tráfego semelhante; um rollback que reverta o sintoma fortalece a hipótese ligada ao deploy, mas não revela qual mecanismo interno mudou.
+
+Por isso, linhas do tempo de incidentes devem distinguir observação de interpretação. “Os spans do cliente de pagamentos ficaram mais longos” é uma observação. “O provedor ficou mais lento” é uma hipótese que precisa de evidências do lado dele ou de medições em limites específicos. Um pico simultâneo em dois serviços pode refletir uma mudança comum upstream, uma dependência downstream ou um ciclo de realimentação provocado por novas tentativas. Um relato tecnicamente honesto pode apontar várias condições contribuintes e declarar onde a atribuição permanece incerta.
+
+## Um trace que parece completo pode estar incompleto
+
+O rastreamento tem um problema de cobertura que um gráfico de cascata bem apresentado pode esconder. O [relatório Dapper do Google](https://research.google.com/archive/papers/dapper-2010-1.pdf) colocou a ampla adoção e o baixo custo operacional entre os objetivos centrais do rastreamento em escala; uma ampla cobertura ainda não transforma todo trace coletado em um registro completo. Um serviço pode propagar o contexto do trace sem exportar seu próprio span. Um filho pode estar ausente porque faltou instrumentação, a amostragem o rejeitou, a exportação falhou ou o período consultado o excluiu. O [modelo de dados do OpenTelemetry](https://opentelemetry.io/docs/specs/otel/trace/data-model/) observa uma assimetria importante: a ausência de um pai prova que o trace coletado está incompleto, mas a presença do pai não comprova que todos os filhos foram coletados. Um intervalo vazio, portanto, não prova que nada aconteceu.
+
+A amostragem altera o que os traces podem demonstrar. A seleção no início da requisição decide antes de conhecer seu resultado, podendo deixar de fora um caminho lento incomum. A seleção ao final pode escolher traces após observar latência ou erros, mas precisa guardar spans durante a decisão e receber juntos os spans relevantes. Nenhuma das duas recupera trabalho que nunca foi instrumentado nem spans perdidos antes da decisão. As [orientações de amostragem do OpenTelemetry](https://opentelemetry.io/docs/concepts/sampling/) descrevem essas trocas. Métricas de requisições coletadas independentemente continuam necessárias para estimar a frequência; traces selecionados são evidências de mecanismos possíveis.
+
+O pipeline de telemetria é mais um componente do incidente. Uma fila do exportador pode encher ou as novas tentativas podem expirar enquanto a aplicação está sob pressão, removendo justamente os spans que o engenheiro deseja examinar. As [orientações de resiliência do Collector do OpenTelemetry](https://opentelemetry.io/docs/collector/resiliency/) documentam essas formas de perda. Um span ausente deve levar à verificação de instrumentação, propagação, amostragem e saúde do pipeline antes de entrar em uma narrativa causal.
+
+## Invista em medições onde elas mudam decisões
+
+Instrumentar cada linha não é viável nem necessariamente útil. Cada evento registrado consome processamento, rede, armazenamento e atenção na investigação. O Prometheus alerta que cada combinação única de labels cria uma nova série temporal; valores ilimitados como IDs de clientes ou requisições podem tornar as métricas caras e difíceis de consultar. Suas [orientações sobre métricas](https://prometheus.io/docs/practices/naming/) favorecem dimensões limitadas. Quando necessária, a correlação por requisição cabe em logs ou traces controlados, com limites adequados de acesso e retenção.
+
+O melhor investimento é uma medição em um limite disputado. Medir a espera pelo pool pode distinguir contenção local do tempo de resposta downstream. Spans separados para cada tentativa podem revelar que uma chamada aparente foi, na verdade, várias. Medir a idade de uma mensagem na fila pode revelar um atraso entre produtor e worker que não aparece no span do handler de nenhum dos dois serviços. Cada acréscimo deve responder a uma pergunta cuja resposta mudaria uma decisão operacional. Se não mudar, os dados podem aumentar o custo sem melhorar o diagnóstico.
+
+Sistemas distribuídos continuam difíceis de diagnosticar porque as medições são relatos parciais de um caminho que atravessa componentes independentes. A disciplina útil é estabelecer o conjunto afetado de requisições, reconstruir o caminho causal registrado, identificar o próximo intervalo incerto e testar as alternativas capazes de explicá-lo. O resultado pode ser uma causa, um conjunto de condições contribuintes ou uma incerteza claramente delimitada. Todos os três são mais defensáveis do que atribuir culpa ao span mais longo.
+
+## Referências
+
+- Google, [*Monitoring Distributed Systems*](https://sre.google/sre-book/monitoring-distributed-systems/), *Site Reliability Engineering*.
+- Benjamin H. Sigelman e colegas, [*Dapper, a Large-Scale Distributed Systems Tracing Infrastructure*](https://research.google.com/archive/papers/dapper-2010-1.pdf), relatório técnico do Google, 2010.
+- Jeffrey Dean e Luiz André Barroso, [*The Tail at Scale*](https://research.google/pubs/the-tail-at-scale/), *Communications of the ACM*, 2013.
+- OpenTelemetry, [modelo de dados de traces](https://opentelemetry.io/docs/specs/otel/trace/data-model/), [amostragem](https://opentelemetry.io/docs/concepts/sampling/) e [resiliência do Collector](https://opentelemetry.io/docs/collector/resiliency/).
+- Prometheus, [nomes de métricas e labels](https://prometheus.io/docs/practices/naming/).
