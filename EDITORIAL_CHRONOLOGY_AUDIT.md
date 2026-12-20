@@ -1,6 +1,6 @@
 # Auditoria de consistência cronológica do TechChain
 
-Data da auditoria: 20 de dezembro de 2026. Base: os 35 arquivos Markdown em `app/content/posts`, com as datas originais do frontmatter. Os nove textos com `date` em 2027 ou 2028 têm data **futura** em relação a esta auditoria; `draft: false` não comprova que já foram publicados. Nesses casos, a comparação é com a data declarada, e a situação deve ser revista antes da publicação.
+Data da auditoria: 20 de dezembro de 2026. Base: os 35 arquivos Markdown em `app/content/posts`, com as datas originais do frontmatter. Os nove textos com `date` em 2027 ou 2028 estão **programados para publicação futura**. No TechChain, `draft: false` permite esse agendamento: o sistema oculta o artigo até a data programada. Essa configuração é intencional e não representa um erro. A auditoria usa a data programada como referência editorial, sem tratar acontecimentos posteriores a 20/12/2026 como fatos já confirmados.
 
 ## Escopo e resultado
 
@@ -50,13 +50,13 @@ Classes: **A**, informação disponível na data original; **B**, fonte atual do
 | `2028-07-19-ia-revisao-codigo-pull-requests.md` · 19/07/2028* | Estudos e preprint identificados como de 2026; datas diárias de divulgação ainda não confirmadas | E | O [preprint](https://arxiv.org/abs/2611.32676) indica novembro de 2026 pelo identificador; confirmar `Submitted` e versões no registro antes da publicação. Nenhuma alteração. |
 | `2028-09-16-weslley-araujo-poku-testes-javascript.md` · 16/09/2028* | Poku 4, versão 2.7.1, patch mysql2 e Node v24; datas exatas das versões/PRs não confirmadas | E | [Documentação de isolamento do Poku 4](https://poku.io/docs/documentation/poku/options/isolation) e [PR do mysql2](https://github.com/sidorares/node-mysql2/pull/4094/files) exigem checagem de tags e timestamps antes da publicação. Nenhuma alteração. |
 
-\* Data futura em 20/12/2026. As linhas futuras classificam o material que já pôde ser datado; não garantem que nenhuma referência será alterada até 2027–2028.
+\* Publicação programada após 20/12/2026. As linhas classificam apenas informações já disponíveis na data da auditoria. A checagem anterior à publicação deve confirmar novamente fontes, versões e afirmações; acontecimentos ainda futuros permanecem sem confirmação.
 
 ## Pendências e limites
 
 - O inventário conserva **E** para páginas sem histórico de edição verificável, em especial documentação `latest`, páginas de produto, preços, perfis e páginas de GitHub sem timestamp de lançamento no próprio link. Essas fontes não foram chamadas de anacronismo apenas por estarem atualizadas hoje.
 - Em documentos atuais que descrevem comportamentos antigos, a data de lançamento da versão ou um changelog sustenta **B**; ela não estabelece automaticamente quando cada frase da página foi editada.
-- Para os nove artigos com data futura, repetir a auditoria imediatamente antes de cada publicação, incluindo releases, estudos, PRs e afirmações no presente. A data declarada não deve ser tratada como publicação já ocorrida.
+- Para os nove artigos programados, usar sempre a data programada como referência editorial e repetir a verificação imediatamente antes de cada publicação, incluindo releases, estudos, PRs e afirmações no presente. O agendamento com `draft: false` deve ser preservado.
 - Esta auditoria se limita à cronologia. Ela não certifica que todos os links estejam acessíveis em todos os ambientes nem valida independentemente cada afirmação técnica.
 
 ## Validação
