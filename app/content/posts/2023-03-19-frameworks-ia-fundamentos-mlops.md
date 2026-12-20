@@ -9,7 +9,7 @@ draft: false
 
 Uma equipe pode treinar um modelo no PyTorch, testar outro disponível no Transformers e experimentar cálculos no JAX. Escolher uma ferramenta ficou mais fácil. Explicar **quais dados produziram o modelo implantado**, se as entradas serão calculadas da mesma forma em produção e como voltar atrás quando as previsões piorarem continua sendo trabalho da equipe.
 
-A expansão dos frameworks ampliou as possibilidades de experimentação. Também tornou mais visível a distância entre treinar um modelo e operar um sistema de previsões. Essa distância é o problema central de MLOps: manter uma cadeia rastreável entre dados, código, avaliação, artefato e comportamento depois do lançamento.
+Com tantas opções para experimentar, fica fácil esquecer o trabalho entre o notebook e o serviço em produção. MLOps trata justamente dessa continuidade: ligar dados, código, avaliação e artefato ao comportamento observado depois do lançamento.
 
 ## As ferramentas mudam a experiência de desenvolvimento
 
@@ -23,7 +23,7 @@ Considere um serviço **ilustrativo** que pontua transações para detectar frau
 
 A equipe precisa, portanto, identificar o snapshot ou a consulta de dados, o significado temporal das características, o código, os parâmetros e o conjunto de avaliação de cada execução. Isso não promete resultados numéricos idênticos em qualquer hardware ou versão de biblioteca. Permite investigar o que mudou e repetir as etapas relevantes em condições conhecidas.
 
-O [trabalho sobre TensorFlow Extended (TFX)](https://research.google/pubs/tfx-a-tensorflow-based-production-scale-machine-learning-platform/) descreveu em 2017 um pipeline com validação de dados e modelos, treinamento, orquestração e disponibilização. Os autores relataram ciclos mais rápidos nas implantações examinadas, inclusive em um caso do Google Play. A evidência sustenta o valor daquela integração naquele contexto; não estabelece que toda organização precise do TFX ou de uma plataforma equivalente.
+O [trabalho sobre TensorFlow Extended (TFX)](https://research.google/pubs/tfx-a-tensorflow-based-production-scale-machine-learning-platform/) descreveu em 2017 um pipeline com validação de dados e modelos, treinamento, orquestração e disponibilização. Os autores relataram ciclos mais rápidos nas implantações examinadas, inclusive em um caso do Google Play. O resultado vale para aquelas implantações; uma equipe menor pode resolver o mesmo problema com menos infraestrutura.
 
 ## Reproduzir uma execução não aprova o lançamento
 
@@ -33,7 +33,7 @@ No exemplo de fraude, acurácia agregada pode esconder recusas indevidas para um
 
 O [ML Test Score](https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/) descreve testes e monitoramento necessários para ML em produção. Um [estudo com 53 profissionais em contextos de alto risco](https://research.google/pubs/everyone-wants-to-do-the-model-work-not-the-data-work-data-cascades-in-high-stakes-ai/) documentou como problemas de qualidade de dados podem se propagar em “cascatas”. Os métodos e alcances dos trabalhos são diferentes, mas ambos mostram que melhorar somente o treinamento deixa riscos importantes de fora.
 
-## Voltar atrás exige mais do que guardar pesos
+## Reverter um modelo envolve dados e código
 
 Uma versão implantada precisa estar ligada às evidências de treinamento, ao código que calcula características, ao esquema de entrada e à regra que converte uma pontuação em ação. Se apenas o arquivo do modelo foi versionado, restaurá-lo talvez não restaure o comportamento anterior. A reversão depende também das peças que o alimentam e interpretam.
 
@@ -43,6 +43,6 @@ Em um [estudo de entrevistas com 18 engenheiros de ML](https://arxiv.org/abs/220
 
 Plataformas, feature stores e orquestradores podem reduzir trabalho repetido quando há muitos modelos, equipes e lançamentos. Também introduzem integração e manutenção. Um único modelo estável em lote pode precisar apenas de registros e scripts disciplinados; uma operação de alto risco pode justificar controles compartilhados mais fortes. A infraestrutura deve acompanhar o custo de uma falha e o ritmo de mudança.
 
-O ponto de partida é seguir uma previsão desde a coleta de dados até sua consequência. Em cada fronteira — características, avaliação, promoção, execução e retorno do resultado — pergunte o que pode mudar sem revisão e como a equipe descobrirá. A maturidade de MLOps aparece na capacidade de responder com evidências e de corrigir o curso, não na quantidade de frameworks instalados.
+Para testar o processo, siga uma previsão da coleta de dados até a ação que ela provoca. Em quais etapas uma mudança pode passar sem revisão? Como a equipe perceberia? Se consegue responder e voltar a um estado conhecido quando algo dá errado, ela tem uma base mais útil do que uma coleção maior de frameworks.
 
 *Declaração editorial: houve assistência de IA na pesquisa e redação deste artigo.*

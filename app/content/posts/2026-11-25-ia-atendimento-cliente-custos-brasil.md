@@ -9,13 +9,13 @@ draft: false
 
 Uma pergunta sobre o andamento de um pedido pode depender apenas de localizar um registro atualizado e explicá-lo. Uma contestação de cobrança exige outras verificações, julgamento e talvez uma correção. Agrupar as duas como “chamados resolvidos por IA” esconde a diferença entre trabalho que pode ser encurtado e trabalho que ficará mais caro se a resposta automática estiver errada.
 
-Para uma operação brasileira com orçamento limitado, a unidade de comparação é o **custo por solicitação resolvida corretamente**. A porcentagem de conversas encerradas por um bot não mostra quantos clientes voltaram, quantos atendentes tiveram de corrigir respostas nem se uma pessoa conseguiu assumir um caso quando necessário.
+Em uma operação com orçamento limitado, compare o **custo por solicitação resolvida corretamente**. A porcentagem de conversas encerradas pelo bot deixa de fora clientes que voltam, correções feitas por atendentes e casos que precisaram de uma pessoa para avançar.
 
 ## Comece por uma tarefa em que o atendente possa verificar
 
 Um [estudo de Brynjolfsson, Li e Raymond](https://academic.oup.com/qje/article/140/2/889/7990658) acompanhou a introdução de um assistente que sugeria respostas a 5.172 profissionais de atendimento de uma empresa de software empresarial. Os atendentes podiam aceitar ou ignorar as sugestões. Naquele contexto, o acesso à ferramenta elevou em média 15% o número de questões resolvidas por hora. O ganho se concentrou nos menos experientes e de menor desempenho; os mais habilidosos tiveram pouco ganho de velocidade e pequena queda na qualidade das conversas.
 
-O resultado indica que assistência pode ajudar, não que uma operação brasileira reduzirá despesas em 15%. O estudo não mediu o preço de uma implantação local, um bot público ou os deveres brasileiros de atendimento. Um piloto precisa comparar tempo remunerado, preço da ferramenta, integração, supervisão e trabalho causado por erros. Se a ferramenta libera capacidade mas as horas pagas continuam iguais, ela pode acomodar demanda maior sem nova contratação; isso é diferente de reduzir gasto atual.
+Na empresa estudada, a assistência ajudou. O resultado de 15% não estima a economia de uma operação brasileira: o estudo não mediu uma implantação local, um bot público nem os deveres brasileiros de atendimento. Um piloto precisa contar horas remuneradas, ferramenta, integração, supervisão e correção de erros. Se as horas pagas continuam iguais, a capacidade liberada pode atender mais clientes sem novas contratações, mas o gasto atual não cai automaticamente.
 
 Uma primeira implantação delimitada pode ajudar o atendente a localizar uma política aprovada, mostrar sua data e origem, resumir o histórico e rascunhar uma resposta. A pessoa verifica se o trecho corresponde ao caso. Automatizar diretamente para o cliente exige uma tarefa ainda mais bem definida: explicar uma política publicada ou informar o estado retornado por um sistema autorizado. O modelo pode redigir; o serviço de pedidos continua sendo a fonte da verdade.
 
@@ -37,4 +37,4 @@ Comece com poucos tipos frequentes de solicitação e uma base de comparação d
 
 Antes do piloto, defina o que o assistente pode responder, que evidência precisa encontrar e quando deve se abster. Compare o novo gasto com reduções reais, como menos horas extras ou menor terceirização. Uma empresa pequena pode obter mais valor corrigindo busca e respostas preparadas no help desk existente; uma operação com APIs confiáveis e políticas bem mantidas pode justificar mais automação. O preço por token, sozinho, não decide.
 
-IA ajuda a manter o orçamento quando o custo do software e da revisão é compensado por menos esforço **para resolver bem** cada demanda. O caminho mais fácil de testar começa por assistência verificável aos atendentes e amplia a automação conforme os resultados locais. O sucesso é um problema encerrado para o cliente, não uma conversa encerrada pelo bot.
+Comece onde o atendente pode conferir a sugestão e medir seu efeito. Amplie a automação quando os resultados locais mostrarem menos esforço **para resolver bem** cada demanda, já descontados software e revisão. O cliente precisa sair com o problema resolvido, mesmo que a conversa com o bot tenha terminado antes.

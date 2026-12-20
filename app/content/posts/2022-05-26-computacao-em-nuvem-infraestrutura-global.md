@@ -9,7 +9,7 @@ draft: false
 
 Em fevereiro de 2017, um comando de manutenção retirou capacidade excessiva de subsistemas do Amazon S3 no norte da Virgínia. O [relato da AWS sobre a interrupção](https://aws.amazon.com/message/41926/) descreve efeitos em EC2, EBS e Lambda: serviços diferentes dependiam do mesmo armazenamento regional. Até a ferramenta usada para atualizar o painel de saúde da AWS dependia do S3. O episódio revelou um lado menos visível da nuvem: obter infraestrutura por uma API não significa que seus componentes tenham domínios de falha independentes.
 
-Entre 2006 e 2019, a nuvem mudou o trabalho de engenharia ao tornar capacidade, bancos de dados, execução de código e localização geográfica acessíveis por software. As equipes ganharam opções para lançar e ampliar serviços sem comprar servidores antes. Também passaram a decidir quais responsabilidades delegar ao provedor e quais dependências compartilhadas aceitar.
+Entre 2006 e 2019, equipes passaram a solicitar por software capacidade de processamento, bancos de dados e execução de código em diferentes regiões. Podiam lançar serviços sem comprar servidores antes. Em troca, precisavam entender quais tarefas o provedor assumia e quais dependências seus serviços compartilhavam.
 
 ## De servidores adquiridos a capacidade solicitada
 
@@ -17,7 +17,7 @@ O [lançamento do S3 em março de 2006](https://aws.amazon.com/about-aws/whats-n
 
 Isso permitia criar um ambiente de teste para um projeto e removê-lo depois, ou acrescentar máquinas quando a demanda crescesse. Não garantia economia. Uma instância podia continuar cobrando enquanto fazia pouco trabalho; uma aplicação incapaz de distribuir carga não aproveitaria máquinas extras. S3 também não era um sistema de arquivos local, e EC2 não entregava sozinho uma plataforma pronta para a aplicação.
 
-A [definição de computação em nuvem do NIST, de 2011](https://csrc.nist.gov/pubs/sp/800/145/final), ajuda a nomear o que mudou: autosserviço sob demanda, acesso pela rede, recursos compartilhados, elasticidade e serviço medido. O NIST também distinguiu infraestrutura, plataforma e software como serviço. Uma máquina hospedada podia ser útil sem oferecer todo esse modelo de controle.
+A [definição de nuvem do NIST, de 2011](https://csrc.nist.gov/pubs/sp/800/145/final), reúne essas características: autosserviço sob demanda, acesso pela rede, recursos compartilhados, elasticidade e serviço medido. Também distingue infraestrutura, plataforma e software como serviço. Uma máquina hospedada podia ser útil sem oferecer tudo isso.
 
 ## A camada gerenciada muda o trabalho, não elimina decisões
 
@@ -45,6 +45,6 @@ Houve uma consequência física. A [Agência Internacional de Energia avaliou em
 
 O incidente de 2017 lembra que a abstração de serviços também concentra dependências. Escolher produtos com nomes diferentes não garante independência se compartilham região, armazenamento ou plano de controle. O [NIST já apontava desafios de segurança, privacidade e portabilidade](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-146.pdf): o provedor pode operar a instalação, enquanto o cliente continua responsável por acesso aos dados, configuração, cópias e testes de recuperação.
 
-Entre 2006 e 2019, a pergunta deixou de ser apenas quantos servidores comprar. Passou a incluir quais capacidades solicitar, em que região, sob quais contratos e com quais caminhos de recuperação. A nuvem tornou a infraestrutura mais acessível e programável. Sua utilidade depende de conhecer os sistemas físicos e operacionais que sustentam essas APIs.
+Ao fim desse período, planejar infraestrutura envolvia escolher capacidades, regiões, contratos e caminhos de recuperação, além de dimensionar servidores. A nuvem facilitou obter recursos por API. O incidente do S3 mostrou por que continua necessário conhecer as dependências que ficam por trás dela.
 
 *Declaração editorial: o OpenAI Codex auxiliou na pesquisa de fontes, na análise e na redação.*

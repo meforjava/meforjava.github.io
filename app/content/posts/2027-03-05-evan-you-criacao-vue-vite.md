@@ -12,7 +12,7 @@ draft: false
 
 O Vite começou encurtando o caminho entre editar um módulo e vê-lo no navegador: em desenvolvimento, não precisava empacotar toda a aplicação antes de servir a página. Em junho de 2026, a equipe [experimentou empacotar o código da página solicitada](https://vite.dev/blog/announcing-vite8-1#experimental-bundled-dev-mode). Em projetos grandes, buscar módulos separados demais podia atrasar o próprio feedback que o Vite havia simplificado. O [roteiro do modo experimental](https://github.com/vitejs/vite/discussions/22746) explica a tentativa de agrupar apenas o necessário e deixar o restante para depois.
 
-A aparente inversão ajuda a entender o trabalho de Evan You. Tanto no Vue quanto no Vite, ele procurou reduzir o trabalho exigido **antes** de o desenvolvedor fazer a próxima observação útil. À medida que os projetos crescem, o melhor lugar para realizar esse trabalho pode mudar.
+Essa mudança segue uma preocupação presente no Vue e no Vite: quanto trabalho o desenvolvedor precisa esperar **antes** de ver o resultado de uma edição? Em projetos maiores, adiar todo o processamento deixou de ser sempre a resposta mais rápida.
 
 ## Vue podia começar em um único elemento
 
@@ -26,7 +26,7 @@ Essa flexibilidade cria uma fronteira: se um script antigo reescreve o mesmo mar
 
 O navegador executa módulos JavaScript, mas não lê diretamente um componente `.vue`. No primeiro Vite, o servidor de desenvolvimento transformava o arquivo quando o navegador o solicitava. Hot module replacement aplicava mudanças à página aberta sem reinicializar tudo, o que ajudava a preservar o estado necessário para reproduzir um problema.
 
-No [Vite 2, anunciado em 2021](https://vite.dev/blog/announcing-vite2), suporte ao Vue passou a plugin. O núcleo pôde servir outros frameworks, enquanto plugins no estilo Rollup funcionavam no desenvolvimento e no build. O servidor ainda [pré-empacotava dependências quando isso compensava](https://vite.dev/guide/why), por exemplo para converter CommonJS e reduzir muitas requisições de uma biblioteca. O código da aplicação continuava sendo transformado conforme a demanda do navegador. “Sem build antecipado” nunca significou “nenhum trabalho antecipado”.
+No [Vite 2, anunciado em 2021](https://vite.dev/blog/announcing-vite2), o suporte ao Vue passou a plugin. O núcleo pôde servir outros frameworks, e plugins no estilo Rollup passaram a funcionar no desenvolvimento e no build. O servidor ainda [pré-empacotava dependências quando isso compensava](https://vite.dev/guide/why), por exemplo para converter CommonJS e reduzir muitas requisições de uma biblioteca. O código da aplicação continuava a ser transformado conforme o navegador o pedia.
 
 ## O crescimento revelou diferenças entre desenvolvimento e produção
 
@@ -36,4 +36,4 @@ O [Vite 8, de março de 2026](https://vite.dev/blog/announcing-vite8), moveu as 
 
 Construir o empacotador trouxe outra responsabilidade de manutenção. Ao [anunciar a VoidZero em 2024](https://voidzero.dev/posts/announcing-voidzero-inc), You disse que esse trabalho exigia uma equipe dedicada. A [Cloudflare anunciou a aquisição da empresa em 2026](https://blog.cloudflare.com/voidzero-joins-cloudflare/) e afirmou que Vite continuaria aberto e neutro entre fornecedores enquanto buscava integração mais próxima com Workers. O alcance desse compromisso para equipes usuárias depende do suporte futuro a diferentes ambientes e plugins, não apenas do anúncio.
 
-O desenvolvedor que edita um formulário pequeno quer preservar o estado da página enquanto testa uma mudança. Quem abre um dashboard com centenas de módulos precisa que a página carregue antes de começar a testar. Vue e Vite encurtaram esses percursos por escolhas diferentes. A volta experimental do bundle em desenvolvimento mostra que simplificar é deslocar trabalho para onde ele custa menos naquele momento — e revisar essa posição quando a escala muda.
+Ao editar um formulário pequeno, o desenvolvedor quer ver a mudança sem perder o estado da página. Em um dashboard com centenas de módulos, precisa primeiro que a página carregue. O modo experimental com bundle responde a esse segundo caso: agrupa o necessário para a página solicitada, sem voltar a empacotar antecipadamente toda a aplicação.

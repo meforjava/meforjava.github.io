@@ -9,7 +9,7 @@ draft: false
 
 Em maio de 2017, o WannaCry interrompeu o trabalho de organizações do sistema público de saúde inglês. A [auditoria do National Audit Office](https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/) registrou que pelo menos 34% das instituições do NHS na Inglaterra sofreram interrupções: algumas foram infectadas, outras desligaram sistemas por precaução. Consultas e cirurgias foram canceladas, mesmo sem evidência, segundo o NHS Digital, de roubo de dados de pacientes. O dano estava no atendimento que deixou de acontecer.
 
-O WannaCry foi apenas uma das crises que expuseram limites das práticas de segurança na década de 2010. O Yahoo demorou a estabelecer o alcance de um vazamento; o NHS não conseguiu verificar a aplicação de uma correção crítica em sua rede de organizações; o NotPetya usou canais e credenciais confiáveis para se espalhar. Os mecanismos eram diferentes. Em comum, mostraram que proteger dados, manter serviços e explicar um incidente exigem controles que funcionem além de uma política escrita.
+Outros dois incidentes daquela década expuseram problemas diferentes. O Yahoo demorou a estabelecer o alcance de um vazamento; o NotPetya se espalhou por canais e credenciais confiáveis. Junto com o WannaCry, eles mostram o que acontece quando uma organização precisa descobrir quem foi afetado, manter serviços de pé e responder a um ataque em andamento.
 
 ## Yahoo: o alcance do vazamento continuou mudando
 
@@ -19,7 +19,7 @@ Segundo o Yahoo, os dados roubados não incluíam senhas em texto puro, informa�
 
 O custo empresarial também precisa ser descrito com cuidado. Em fevereiro de 2017, Verizon e Yahoo [reduziram em US$ 350 milhões o preço negociado da aquisição](https://www.sec.gov/Archives/edgar/data/732712/000119312517049434/d331353dex991.htm) após a divulgação dos vazamentos de **2013 e 2014**, que eram incidentes separados. A redução não mede o custo exclusivo do roubo de 2013. Em 2018, a [SEC anunciou um acordo de US$ 35 milhões com a Altaba, antiga Yahoo](https://www.sec.gov/newsroom/press-releases/2018-71), por falhas na divulgação do vazamento de **2014** aos investidores. A Altaba não admitiu nem negou as conclusões. A falha de governança apontada pela SEC não deve ser atribuída ao incidente de 2013.
 
-Para a engenharia, a questão é como o conhecimento técnico chega a quem precisa decidir sobre revogação de credenciais, comunicação e obrigações legais. O número divulgado no início da investigação é provisório; um processo de resposta deve suportar correções sem esconder a incerteza inicial.
+Quem decide sobre revogação de credenciais, comunicação e obrigações legais precisa receber o que a investigação técnica já sabe — e saber o que ainda é incerto. A estimativa inicial de vítimas pode mudar. O processo de resposta precisa permitir essa correção sem apagar a incerteza anterior.
 
 ## WannaCry: a correção existia, a garantia de aplicação não
 
@@ -39,4 +39,4 @@ A atribuição política é uma evidência de outra natureza. O [governo do Rein
 
 O [Reino Unido também atribuiu publicamente o WannaCry](https://www.gov.uk/government/news/foreign-office-minister-condemns-north-korean-actor-for-wannacry-attacks) ao grupo Lazarus, ligado à Coreia do Norte, com avaliação de alta probabilidade. Esse contexto pode orientar respostas diplomáticas e jurídicas. Não substitui a correção de máquinas, a continuidade de serviços ou a recuperação de dados.
 
-Três incidentes conhecidos não demonstram que todas as organizações passaram a operar melhor. Eles deixam perguntas práticas que continuam úteis: é possível determinar e comunicar o alcance de um vazamento? Confirmar que uma correção chegou aos sistemas expostos? Conter um atacante que usa uma atualização ou identidade confiável? E restaurar o serviço quando os sistemas usuais de resposta falham? A segurança melhora quando essas respostas podem ser demonstradas, não apenas prometidas.
+Os três casos deixam verificações concretas para uma equipe: ela consegue determinar e comunicar o alcance de um vazamento? Confirmar quais sistemas receberam uma correção? Conter alguém que usa uma atualização ou identidade confiável? Restaurar o serviço quando suas próprias ferramentas de resposta falham? Os incidentes não dizem quantas organizações aprenderam essas lições. Mostram onde uma política de segurança precisa funcionar na prática.

@@ -10,7 +10,7 @@ draft: false
 
 Em março de 2016, o Dropbox anunciou que já armazenava e servia mais de 90% dos dados dos usuários em infraestrutura própria. A marca havia sido alcançada em outubro de 2015. O [relato do projeto Magic Pocket](https://dropbox.tech/infrastructure/magic-pocket-infrastructure) descreve uma migração de centenas de petabytes de conteúdo antes guardado no Amazon S3. O Dropbox havia usado o S3 para crescer; com mais de 500 petabytes de dados de usuários em 2016, passou a ter escala para construir armazenamento ajustado à sua carga.
 
-A mudança não foi apenas trocar a fatura de nuvem pela compra de discos. O Dropbox precisou assumir a distribuição, o reparo e a verificação contínua dos dados. A pergunta que torna o caso interessante é como migrar uma quantidade tão grande de arquivos sem transferir o risco para quem os acessa.
+Ao trazer os dados para infraestrutura própria, o Dropbox assumiu distribuição, reparo e verificação contínua. Precisava fazer tudo isso durante uma migração de centenas de petabytes sem prejudicar quem acessava os arquivos.
 
 ## O que podia sair do S3 sem mover o produto inteiro
 
@@ -40,8 +40,8 @@ A empresa também relatou um teste externo do ponto de vista do usuário: seleci
 
 No documento financeiro, o Dropbox informou que, de 2015 para 2016, a despesa com seu fornecedor terceirizado de data center caiu US$ 92,5 milhões, enquanto depreciação, instalações e suporte da infraestrutura própria aumentaram US$ 53 milhões. A redução líquida informada dos custos de infraestrutura foi de US$ 39,5 milhões. A margem bruta passou de 33% para 54%, com crescimento de 40% da receita. São números da empresa inteira, não um experimento controlado entre o Magic Pocket e uma implementação equivalente no S3.
 
-O mesmo documento agrupa a migração com outras ações de otimização, incluindo a gestão do espaço usado por contas Basic inativas. A fase de armazenamento duplicado também elevou custos temporariamente. Assim, os registros sustentam que a infraestrutura personalizada **junto de outras otimizações** reduziu os custos informados naquela escala. Não isolam uma economia atribuível somente ao Magic Pocket nem revelam um ponto de equilíbrio aplicável a outra empresa.
+O documento também inclui outras otimizações, como a gestão do espaço de contas Basic inativas. Durante a migração, manter duas cópias elevou os custos temporariamente. A redução informada veio da infraestrutura própria **junto de outras mudanças**. Os registros não isolam quanto o Magic Pocket economizou nem oferecem um ponto de equilíbrio para outra empresa.
 
 Também não houve abandono completo da AWS. O anúncio de 2016 mencionava uso futuro da Amazon onde fizesse sentido, inclusive armazenamento planejado na Alemanha para clientes empresariais europeus. Um [relato de engenharia posterior](https://dropbox.tech/infrastructure/abstracting-cloud-storage-backends-with-object-store) confirma que o S3 continuou servindo outras necessidades internas. A decisão se concentrava no grande volume de conteúdo dos arquivos dos usuários.
 
-O caso mostra quando possuir uma camada de infraestrutura pode fazer sentido: há uma carga grande, relativamente conhecida, e capacidade de engenharia para operar hardware, rede, índices, reparos e verificações independentes. O Dropbox não apenas deslocou dados de uma conta para discos próprios. Construiu meios de demonstrar que cada bloco continuaria localizável e legível após a mudança — e passou a responder diretamente quando isso não acontecesse.
+O Dropbox tinha uma carga grande e conhecida, além de equipe para operar hardware, rede, índices e reparos. Isso tornou possível assumir a camada de armazenamento. A migração só se sustentava porque a empresa também criou verificações independentes para saber se os blocos continuavam localizáveis e legíveis — responsabilidade que passou a ser dela.

@@ -8,7 +8,7 @@ author: "Tech Chain Editorial"
 draft: false
 ---
 
-Um serviço pequeno pode usar réplicas, failover e um servidor de banco remoto para resolver problemas que ainda não tem. Essas peças são valiosas quando a disponibilidade ou a distribuição da carga as exige. Também acrescentam rede, coordenação e trabalho operacional. Se código e dados podem permanecer na mesma máquina, SQLite merece uma comparação séria.
+Um serviço pequeno pode acabar com réplicas, failover e um servidor de banco remoto antes de precisar deles. Essas peças ajudam quando a disponibilidade ou a distribuição da carga as exige. Também acrescentam rede, coordenação e operação. Se aplicação e dados podem ficar na mesma máquina, vale considerar SQLite.
 
 SQLite executa dentro do processo e guarda o banco em arquivo local. Retira uma chamada de rede do caminho das consultas, mas deixa três perguntas: as gravações cabem na fila de **um escritor por vez**? Quanto tempo o serviço pode ficar indisponível se a máquina falhar? Que dados confirmados podem ser perdidos na recuperação?
 
@@ -36,7 +36,7 @@ Nenhuma dessas opções mantém disponível uma máquina que desapareceu. Defina
 
 Em WAL, copiar apenas o arquivo principal durante gravações pode omitir transações confirmadas. A [API de backup online](https://www.sqlite.org/backup.html) ou `VACUUM INTO` permite produzir cópias consistentes de um banco ativo. Mova as cópias para fora da máquina, abra-as em ambiente isolado e meça quanto dura restaurar o serviço. Um job de backup concluído não comprova que há recuperação.
 
-Replicação altera a troca, sem torná-la gratuita. A [documentação de alta disponibilidade do PostgreSQL 19](https://www.postgresql.org/docs/19/high-availability.html) explica que uma réplica assíncrona pode perder transações recentes no failover; confirmação síncrona pode aumentar a latência. Também será necessário promover a réplica e redirecionar clientes. Compare garantias e procedimentos de falha testados, não a presença de uma segunda máquina no diagrama.
+Uma réplica muda as opções de recuperação, mas também traz escolhas. A [documentação de alta disponibilidade do PostgreSQL 19](https://www.postgresql.org/docs/19/high-availability.html) explica que a replicação assíncrona pode perder transações recentes no failover; a confirmação síncrona pode elevar a latência. Ainda é preciso promover a réplica e redirecionar os clientes. O que importa é o procedimento de falha testado e a garantia que ele entrega.
 
 ## Execução local pode ter proteção distribuída ao redor
 
@@ -46,4 +46,4 @@ O [relato de engenharia da Cloudflare](https://blog.cloudflare.com/sqlite-in-dur
 
 Um arquivo SQLite em sistema de arquivos de rede não reproduz essas propriedades. O [WAL exige processos na mesma máquina](https://www.sqlite.org/wal.html), e o guia de uso do SQLite alerta para bloqueios em sistemas de arquivos de rede. Se várias instâncias precisam modificar diretamente o mesmo estado, um endpoint cliente/servidor ou uma divisão deliberada dos dados oferece um contrato mais claro.
 
-SQLite é forte quando localidade é característica da carga, escritores são breves e a recuperação medida atende às promessas do serviço. Um banco em rede, réplica ativa ou partição passa a valer o custo quando vários nós precisam do mesmo estado mutável, a espera por gravação rompe o prazo ou a perda de uma máquina excede o objetivo de recuperação. A escolha começa pelas medições de contenção e falha, não por um número universal de requisições por segundo.
+SQLite funciona bem quando os dados são locais, as gravações são breves e o tempo de recuperação medido atende ao serviço. Se vários nós precisam alterar o mesmo estado, a fila de escrita rompe o prazo ou a queda de uma máquina causa perda inaceitável, outra topologia passa a valer seu custo. Meça contenção e recuperação antes de usar um número genérico de requisições por segundo como critério.

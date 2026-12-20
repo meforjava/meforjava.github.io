@@ -12,7 +12,7 @@ draft: false
 
 Em 2024, Daniel Stenberg [anunciou o abandono do mecanismo HTTP experimental baseado em Hyper](https://daniel.haxx.se/blog/2024/12/21/dropping-hyper/) depois de quatro anos de integração ao curl. Segundo ele, os dois mecanismos se comportavam da mesma forma em quase todos os testes. Faltavam demanda e pessoas para concluir e manter a alternativa em Rust. O [curl 8.12.0 a removeu](https://curl.se/ch/8.12.0.html) em fevereiro de 2025.
 
-A decisão pode parecer estranha em um projeto que precisa melhorar continuamente a segurança da rede. Mostra, porém, a restrição de Stenberg: uma implementação nova só melhora o curl se os mantenedores conseguirem sustentá-la sem desestabilizar aplicações que dependem de suas interfaces.
+Uma implementação nova também precisa de mantenedores. Para Stenberg, conservar o Hyper sem gente para investigar divergências poderia tornar o curl mais difícil de sustentar e afetar aplicações que dependem de suas interfaces.
 
 ## Um programa para câmbio virou dependência de outros programas
 
@@ -26,7 +26,7 @@ Essa incorporação tornou compatibilidade uma obrigação. Se uma aplicação f
 
 A Internet Security Research Group [financiou a integração do Hyper em 2020](https://isrg.org/post/memory-safe-curl/) para mover parte do processamento exposto à rede a uma linguagem com segurança de memória. Uma camada em C ligava a libcurl ao mecanismo Rust. A equipe podia compilar o curl com o parser antigo ou com Hyper e compará-los sob os mesmos testes. O exercício também revelou oportunidades de tornar o parser existente mais rigoroso.
 
-Passar nos testes não encerrava o trabalho. Mudanças futuras podiam exigir investigar divergências no curl, na fronteira C e no Hyper. Stenberg disse que faltavam contribuidores capazes de manter esse percurso e demanda para justificá-lo. O projeto paralelo com Rustls continuou; a [iniciativa da ISRG para curl](https://www.memorysafety.org/initiative/curl/) descreve ambos. Stenberg apontou que a interface interna de TLS era mais clara, tornando aquela integração mais fácil de sustentar. A linguagem de implementação importa; o ponto de conexão e o compromisso de manutenção também.
+Passar nos testes era só parte do trabalho. Mudanças futuras exigiriam investigar divergências no curl, na fronteira C e no Hyper. Stenberg disse que faltavam contribuidores e demanda para sustentar esse percurso. O projeto paralelo com Rustls continuou; a [iniciativa da ISRG para curl](https://www.memorysafety.org/initiative/curl/) descreve ambos. Segundo Stenberg, a interface interna de TLS era mais clara, o que facilitava manter aquela integração.
 
 ## Correções antigas não chegam sozinhas aos usuários
 
@@ -36,4 +36,4 @@ Em 2026, Samuel Henrique [documentou sete patches de segurança adaptados ao cur
 
 O [Rock-solid curl](https://daniel.haxx.se/blog/2024/11/07/rock-solid-curl/), anunciado por Stenberg e wolfSSL em 2024, oferece a clientes pagantes pelo menos cinco anos de atualizações para cada branch atendida. O serviço vende seleção, adaptação e entrega de correções de segurança e estabilidade. Não prova que essa opção reduza regressões para todo cliente; o resultado depende da aplicação e da alternativa que ela conseguiria operar.
 
-O bot de câmbio de 1996 podia trocar sua ferramenta de download conforme a vontade de Stenberg. Depois que outras aplicações passaram a usar libcurl, cada mudança começou a afetar cronogramas de terceiros. O Hyper abandonado, a ABI preservada e os backports do Debian mostram faces da mesma engenharia: manter uma interface confiável exige escolher o que mudar, quem sustentará a mudança e como uma correção alcançará quem não pode atualizar tudo de uma vez.
+O bot de câmbio de 1996 podia trocar sua ferramenta de download sem afetar outras aplicações. A libcurl, incorporada por projetos como Git, trouxe outra responsabilidade. O Hyper abandonado, a ABI preservada e os patches do Debian mostram por que Stenberg precisa considerar quem manterá cada mudança e como uma correção chegará a usuários que não podem atualizar tudo de uma vez.

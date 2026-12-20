@@ -10,7 +10,7 @@ author: "Tech Chain Editorial"
 draft: false
 ---
 
-Uma conexão aberta nem sempre está fazendo trabalho. Ela pode esperar dados de um cliente, uma resposta do banco ou um evento para enviar ao navegador. [Dan Kegel chamou de C10k](https://kegel.com/c10k.html) o desafio de manter dez mil clientes simultâneos nessas condições. O número dizia respeito a **conexões**, não a dez mil requisições concluídas por segundo.
+Uma conexão aberta pode passar quase todo o tempo esperando: dados do cliente, uma resposta do banco ou um evento para o navegador. [Dan Kegel chamou de C10k](https://kegel.com/c10k.html) o desafio de manter dez mil clientes conectados ao mesmo tempo. Ele falava de **conexões**, não de dez mil requisições concluídas por segundo.
 
 Ryan Dahl apresentou o Node.js em 2009 como uma resposta prática a esse tipo de espera. Em seu [anúncio inicial](https://groups.google.com/g/commonjs/c/tFO0rDFYAmg/m/0kDHteaMRB8J), descreveu interfaces orientadas a eventos para TCP, HTTP, timers e I/O de arquivos. O objetivo era deixar um servidor tratar outros clientes enquanto uma operação ainda não tinha resultado. Node não inventou o event loop nem eliminou threads. Transformou a disciplina de não bloquear a execução principal em parte do modo normal de escrever serviços de rede em JavaScript.
 
@@ -20,7 +20,7 @@ Em um servidor bloqueante simples, uma requisição ocupa um contexto de execuç
 
 Outros servidores e bibliotecas já usavam eventos. Na [apresentação de Dahl na JSConf EU de 2009](https://tinyclouds.org/jsconf.pdf), NGINX, EventMachine e Twisted apareciam como referências. A pergunta era como levar a abordagem até o código da aplicação. Se uma biblioteca de banco ou uma leitura de arquivo bloqueasse a thread do loop, o servidor inteiro deixaria de atender os outros sockets enquanto esperava.
 
-Dahl propôs que uma chamada de disco, rede ou processo iniciasse a operação e retornasse imediatamente; um callback receberia o resultado depois. As funções de JavaScript permitiam descrever a continuação junto da operação. Em vez de manter uma pilha de execução parada, o programador precisava dizer o que fazer **quando** os dados chegassem.
+Dahl propôs iniciar uma operação de disco, rede ou processo e devolver o controle imediatamente. Um callback receberia o resultado mais tarde. Em JavaScript, o programador podia escrever essa continuação junto da chamada: o que fazer **quando** os dados chegassem, sem deixar uma pilha de execução parada à espera.
 
 ## O runtime dividia o trabalho
 
@@ -38,4 +38,4 @@ O loop principal também executa callbacks JavaScript um por vez. Um cálculo lo
 
 Callbacks tornavam a espera explícita, mas coordenar muitos passos dependentes e seus erros podia ser difícil. Em uma discussão do anúncio inicial, um participante sugeriu promises; Dahl preferiu callbacks simples sobre os quais promises poderiam ser construídas. Na retrospectiva de 2018, ele lamentou ter removido o suporte inicial a promises. A arquitetura de I/O resolvia uma pressão de recursos do servidor e deixava em aberto a ergonomia do trabalho assíncrono.
 
-O mérito do Node em 2009 foi tornar viável escrever um servidor JavaScript que não reserva uma thread à espera para cada cliente. Se uma aplicação específica sustentaria dez mil conexões úteis continuava a depender de seus callbacks, bibliotecas, limites do sistema e padrão de tráfego. O C10k foi a pressão que orientou o design, não um resultado de desempenho demonstrado pelo anúncio.
+O Node tornou prático escrever um servidor JavaScript sem reservar uma thread em espera para cada cliente. Sustentar dez mil conexões úteis ainda exigia callbacks curtos, bibliotecas adequadas e recursos suficientes para o tráfego real. O C10k orientou o design de 2009; o anúncio não demonstrava esse resultado de desempenho.

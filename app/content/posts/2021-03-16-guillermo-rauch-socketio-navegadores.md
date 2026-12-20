@@ -10,7 +10,7 @@ author: "Tech Chain Editorial"
 draft: false
 ---
 
-Em 2010, enviar uma atualização de um servidor Node.js ao navegador parecia uma tarefa simples até a conexão atravessar um proxy corporativo ou chegar a uma versão antiga do Internet Explorer. No [anúncio do Socket.IO 0.6](https://groups.google.com/g/socket_io/c/eI81lLmxaJk), Guillermo Rauch descreveu polling com JSONP, detecção de desconexões e uma tentativa de outro transporte quando o primeiro falhava. Chegou a citar uma conexão WebSocket baseada em Flash bloqueada por um proxy. A biblioteca nasceu desse trabalho de compatibilidade, não apenas do desejo de ter uma API de eventos agradável.
+Em 2010, enviar atualizações de um servidor Node.js ao navegador podia falhar em um proxy corporativo ou numa versão antiga do Internet Explorer. No [anúncio do Socket.IO 0.6](https://groups.google.com/g/socket_io/c/eI81lLmxaJk), Guillermo Rauch descreveu polling com JSONP, detecção de desconexões e troca de transporte após uma falha. Citou até uma conexão WebSocket baseada em Flash bloqueada por um proxy. Era esse problema de compatibilidade que a biblioteca precisava resolver.
 
 Rauch [contou em uma apresentação de 2012](https://speakerdeck.com/rauchg/the-rise-of-server-side-javascript) que havia lançado o projeto no início de 2010, pouco depois da chegada do Node.js. Queria que o servidor pudesse enviar dados ao cliente sem obrigar cada aplicação a resolver as diferenças entre navegadores. O retorno de outros desenvolvedores, inclusive Ryan Dahl, ajudou a ampliar a ideia inicial, próxima da API WebSocket. A contribuição foi colocar uma interface de mensagens relativamente estável sobre conexões que nem sempre eram estáveis.
 
@@ -20,7 +20,7 @@ WebSocket oferecia uma conexão bidirecional persistente, mas o protocolo só se
 
 Um desses caminhos era o HTTP long-polling: o cliente abre uma requisição, o servidor responde quando há dados ou quando o prazo expira, e o cliente abre outra. Funciona sem WebSocket, à custa de requisições repetidas e de um estado de sessão que precisa sobreviver entre elas. A versão 0.6 também passou a servir o cliente JavaScript a partir do servidor Node, diminuindo o risco de incompatibilidade entre as duas pontas. Eram soluções para um ecossistema fragmentado, não propriedades do protocolo WebSocket.
 
-A abstração exposta à aplicação ia além da conexão. Rauch comparou o Socket.IO a um *EventEmitter* para a web: cliente e servidor trocavam eventos com nomes do domínio da aplicação, enquanto a biblioteca cuidava do transporte. A versão 0.6 já codificava objetos em JSON; o [lançamento do Socket.IO 1.0](https://socket.io/blog/introducing-socket-io-1-0) acrescentou suporte a dados binários nos payloads. A API escondia parte da variabilidade da rede, mas não eliminava seus custos.
+Rauch comparou o Socket.IO a um *EventEmitter* para a web. Cliente e servidor trocavam eventos com nomes da aplicação; a biblioteca cuidava do transporte. A versão 0.6 já codificava objetos em JSON, e o [Socket.IO 1.0](https://socket.io/blog/introducing-socket-io-1-0) acrescentou dados binários aos payloads. Para quem escrevia a aplicação, a rede parecia mais uniforme. Os custos das conexões continuavam lá.
 
 ## Primeiro conectar, depois melhorar o transporte
 
@@ -36,4 +36,4 @@ Usar WebSocket como transporte não torna o Socket.IO interoperável com qualque
 
 Também há uma diferença entre **reconectar** e **recuperar eventos**. Segundo as [garantias de entrega do Socket.IO](https://socket.io/docs/v4/delivery-guarantees/), eventos entregues mantêm a ordem, inclusive durante uma migração de transporte, mas a entrega padrão é *no máximo uma vez*. O servidor não guarda automaticamente o que um cliente perdeu enquanto estava desconectado. Se uma atualização não pode desaparecer, a aplicação precisa de armazenamento durável e de um modo de retomar a partir do último evento recebido.
 
-A trajetória de Rauch mostra duas camadas do mesmo problema. O Socket.IO tornou viável uma interface comum para navegadores e redes desiguais; a mudança de estratégia em 2014 reduziu o tempo para obter uma conexão funcional. A aplicação, porém, ainda precisa decidir o que fazer quando a conexão cai, qual evento deve sobreviver e como entregá-lo novamente.
+O Socket.IO ofereceu uma interface comum mesmo quando navegadores e redes exigiam transportes diferentes. A mudança de 2014 tornou a primeira conexão útil mais rápida. Para eventos que não podem se perder, a equipe ainda precisa decidir o que guardar e de onde retomar após uma desconexão.

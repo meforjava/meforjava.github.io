@@ -11,7 +11,7 @@ draft: false
 
 Imagine um portal de benefícios **hipotético**. Uma pessoa corrige seu endereço, mas uma exportação CSV enviada de madrugada a uma contratada ainda contém o valor antigo. O banco principal está certo; a próxima carta chega ao endereço errado. Para corrigir o problema, a equipe precisa descobrir quem gerou a cópia, para onde ela foi e quando o destinatário a substituirá.
 
-A [Lei Geral de Proteção de Dados (LGPD)](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm) assegura direitos sobre dados pessoais e exige proteção contra acesso não autorizado, perda e tratamento inadequado. A maior parte de suas disposições começou a valer em [18 de setembro de 2020, segundo a ANPD](https://www.gov.br/anpd/pt-br/acesso-a-informacao/perguntas-frequentes). A lei estabelece obrigações; não informa onde o CSV está nem qual job precisa mudar. Essa parte depende de quem projeta e opera o sistema.
+A [Lei Geral de Proteção de Dados (LGPD)](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm) assegura direitos sobre dados pessoais e exige proteção contra acesso não autorizado, perda e tratamento inadequado. A maior parte de suas disposições começou a valer em [18 de setembro de 2020, segundo a ANPD](https://www.gov.br/anpd/pt-br/acesso-a-informacao/perguntas-frequentes). Para cumprir essas obrigações no exemplo, alguém precisa localizar o CSV e mudar o processo que o gerou. É trabalho de quem projeta e opera o sistema.
 
 ## Uma correção precisa alcançar suas cópias
 
@@ -27,7 +27,7 @@ Um atendente autenticado pode acessar o caso que lhe foi atribuído sem ganhar a
 
 Dê a cada serviço uma identidade própria e teste mudanças de atribuição, contas desativadas e exportações que pedem campos fora da finalidade aprovada. Registros de auditoria podem guardar quem acessou o dado, quando e por qual serviço, sem copiar o conteúdo pessoal para o log. Logs também precisam de acesso e retenção definidos. O [NIST Privacy Framework](https://csrc.nist.gov/pubs/cswp/10/nist-privacy-framework-version-10/final) oferece práticas de inventário e gestão de riscos; é orientação voluntária, não certificação de conformidade com a LGPD.
 
-Mais restrições podem quebrar integrações antigas. Alguém precisa aprovar usos legítimos e acompanhar o efeito da redução de permissões. O software só consegue impor a política que a organização definiu.
+Reduzir permissões pode quebrar integrações antigas. A organização precisa aprovar os usos legítimos e acompanhar o efeito da mudança; a equipe de engenharia então consegue impor e testar a política.
 
 ## Recuperar o serviço também faz parte da proteção
 
@@ -37,4 +37,4 @@ O backup cria uma dependência semelhante. Se os dados estão criptografados, re
 
 Guardar mais backups pode facilitar a recuperação de um estado antigo e prolongar a vida de dados pessoais. Um job de backup concluído não prova que a restauração funcionará. A organização precisa justificar a retenção, testar o retorno do serviço e manter responsáveis por revisar essas escolhas quando exportações, contratadas e chaves mudam.
 
-A engenharia torna a proteção verificável quando consegue demonstrar por onde um dado passou, quem podia usá-lo, como uma correção alcança os destinatários e quanto tempo leva para recuperar o sistema. A lei e os responsáveis pelo tratamento definem as obrigações concretas. Código, testes e operação mostram se elas foram cumpridas no fluxo real.
+No portal do exemplo, a correção só está completa quando alcança também a exportação e a contratada. O mesmo raciocínio vale para acesso e recuperação: registre quem podia usar os dados e teste quanto tempo leva para restaurar o serviço. Os responsáveis pelo tratamento definem as obrigações aplicáveis; código e operação precisam demonstrar seu cumprimento.

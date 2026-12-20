@@ -10,7 +10,7 @@ draft: false
 
 *Nota do editor (dezembro de 2026): esta versão usa dois relatos de Graydon Hoare publicados depois da data original do artigo, 6 de maio de 2025: [um ensaio sobre dez anos de Rust estável](https://rustfoundation.org/media/10-years-of-stable-rust-an-infrastructure-story/) e [um relato dos compiladores de bootstrap](https://gist.github.com/graydon/d86b6cbe55e45218fc58cd8aee03c31d). A data de publicação foi mantida.*
 
-Graydon Hoare começou o projeto que se tornaria Rust em 2006 e admitiu que um elevador quebrado o havia frustrado. Ele também alertou contra transformar o episódio na explicação da linguagem. Seu primeiro compilador mal verificava tipos, gerava código lento e rodava em poucas máquinas. A linguagem lançada em 2015 resultou de mudanças de equipe, compilador e modelo de memória. A parte interessante da história é como **propriedade e empréstimo** se tornaram uma regra comum no lugar de vários mecanismos especiais.
+Graydon Hoare começou o projeto que se tornaria Rust em 2006, depois de se frustrar com um elevador quebrado. Ele próprio alertou que o episódio não explica a linguagem. O primeiro compilador mal verificava tipos, gerava código lento e rodava em poucas máquinas. Até o lançamento de 2015, equipe, compilador e modelo de memória mudaram. Nesse percurso, **propriedade e empréstimo** substituíram vários mecanismos especiais por uma regra comum.
 
 ## Um protótipo precisava virar ferramenta de equipe
 
@@ -26,7 +26,7 @@ O modelo de memória não nasceu pronto nem excluía gerenciamento automático. 
 
 O empréstimo ofereceu uma ponte entre esses caminhos. [Niko Matsakis explicou em 2012](https://smallcultfollowing.com/babysteps/blog/2012/04/25/references/) que uma referência podia apontar temporariamente para uma alocação exclusiva, gerenciada ou na pilha sem se tornar proprietária. O compilador precisava provar que o objeto viveria durante todo o empréstimo. Também não podia permitir que um valor exclusivo fosse movido enquanto alguém ainda o usava por referência. Tempos de vida simbólicos davam forma verificável a esse contrato.
 
-Isso exigia mais do programador. O Rust de 2012 distinguia estaticamente categorias de memória e ponteiros, obtendo controle sobre segurança e desempenho ao preço de tornar essas diferenças explícitas. Também exigia mais do compilador, que precisava manter coerentes os diversos mecanismos especiais.
+No Rust de 2012, o programador precisava declarar diferenças entre categorias de memória e ponteiros. Ganhava controle sobre segurança e desempenho, mas trabalhava com mais regras. O compilador também tinha de manter coerentes os mecanismos especiais.
 
 ## Propriedade virou o princípio organizador
 
@@ -42,4 +42,4 @@ O princípio alcança a concorrência. Um canal pode mover a propriedade de uma 
 
 O Rust 1.0 oferecia uma garantia importante, mas o verificador de empréstimos precisava rejeitar programas cuja segurança não conseguia demonstrar, inclusive alguns que poderiam ser seguros. Hoare observou depois que aquela versão ainda não possuía a representação intermediária usada em melhorias posteriores, como tempos de vida não lexicais. A estabilidade de 2015 fez das regras um contrato sobre o qual terceiros podiam construir, sem encerrar a evolução das análises do compilador.
 
-A história do elevador é memorável; a engenharia decisiva foi outra. Uma equipe trocou um conjunto de caminhos de memória integrados por uma disciplina de propriedade expressiva para referências temporárias, destruição determinística e bibliotecas de concorrência. Hoare iniciou a experiência. O projeto Rust tornou a regra suficientemente prática e estável para que outros engenheiros pudessem depender dela.
+Hoare iniciou o experimento. A equipe que levou Rust à versão 1.0 trocou caminhos de memória integrados por regras de propriedade que sustentavam referências temporárias, destruição determinística e bibliotecas de concorrência. Foi essa mudança, amadurecida ao longo de anos, que deu a outros engenheiros uma base estável para construir.

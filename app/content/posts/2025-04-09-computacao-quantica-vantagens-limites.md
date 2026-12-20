@@ -9,7 +9,7 @@ image: "https://cdn.pixabay.com/photo/2023/07/08/07/24/ai-generated-8113881_1280
 
 Em 2019, pesquisadores do Google usaram 53 qubits para amostrar a saída de um circuito aleatório projetado para o experimento. O [trabalho publicado](https://www.nature.com/articles/s41586-019-1666-5) mostrou controle de um sistema quântico difícil de simular. Não mostrou uma máquina capaz de projetar medicamentos ou planejar rotas. Pesquisadores da IBM depois [propuseram uma simulação clássica diferente](https://arxiv.org/abs/1910.09534), lembrando que uma alegação de vantagem depende da tarefa escolhida e do melhor método clássico disponível.
 
-Essa diferença entre demonstração e uso prático orienta a leitura de qualquer promessa quântica. É preciso perguntar que problema foi resolvido, qual precisão foi obtida e quanto custou preparar, executar e verificar a resposta.
+Antes de chamar um resultado de vantagem prática, vale olhar a tarefa resolvida, a precisão alcançada e o custo de preparar, executar e verificar a resposta.
 
 ## Por que mais qubits não significam qualquer resposta mais rápida
 
@@ -47,4 +47,4 @@ O [algoritmo quântico de Peter Shor](https://arxiv.org/abs/quant-ph/9508027) mo
 
 A resposta defensiva não exige um computador quântico. Em 2024, o NIST [finalizou três padrões de criptografia pós-quântica](https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved): o FIPS 203 para estabelecimento de chaves e os FIPS 204 e 205 para assinaturas digitais. São algoritmos destinados a rodar em computadores clássicos. A migração é uma tarefa de engenharia que envolve suporte nos protocolos, inventários de software, interoperabilidade e dados que precisam permanecer confidenciais por anos. Ela não deve ser confundida com distribuição quântica de chaves, uma tecnologia diferente com outros requisitos de infraestrutura.
 
-Química, otimização e criptografia exigem evidências diferentes. Em química, importa a qualidade de uma previsão diante de métodos clássicos e medições; em otimização, o resultado nas mesmas instâncias e restrições; em segurança, a capacidade de uma máquina tolerante a falhas e o prazo para migrar protocolos. Uma lista de setores possíveis diz pouco. Um resultado confiável para um problema definido, com custo total e comparação clássica explícitos, diz muito mais.
+Cada área pede uma prova diferente. Em química, compare a previsão com métodos clássicos e medições. Em otimização, use as mesmas instâncias e restrições dos solvers atuais. Em segurança, acompanhe a capacidade de máquinas tolerantes a falhas e o prazo de migração dos protocolos. É esse teste específico, com custo total explícito, que dá significado a uma alegação de vantagem.

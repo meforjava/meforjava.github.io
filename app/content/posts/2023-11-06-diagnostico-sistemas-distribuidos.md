@@ -10,7 +10,7 @@ draft: false
 
 Em um checkout **hipotético**, o gateway registra uma requisição lenta, o banco mostra consultas normais e o trace destaca uma chamada demorada ao serviço de pagamentos. O desenho da cascata parece apontar um culpado. Só que aquele intervalo pode incluir espera por uma conexão local, tentativas após timeout e tempo efetivamente gasto pelo provedor. O trace localizou o atraso; ainda não explicou sua causa.
 
-É assim que investigações em sistemas distribuídos se complicam. O cliente vê um tempo total. Serviços, bibliotecas e redes registram pedaços desse tempo, com limites e relógios próprios. O trabalho do investigador é ligar observações do mesmo caminho causal e escolher a próxima medição capaz de separar hipóteses. Coletar mais dados sem essa pergunta pode ampliar o ruído.
+O cliente vê o tempo total; serviços, bibliotecas e redes registram pedaços dele, cada qual com seus limites e relógios. Para descobrir a causa, a equipe precisa ligar observações da mesma requisição e medir o que separa as hipóteses restantes. Mais dados sem uma pergunta clara podem trazer apenas mais ruído.
 
 ## Uma requisição, várias visões do tempo
 
@@ -26,7 +26,7 @@ Volte ao exemplo do checkout como ilustração, não como incidente documentado.
 
 A próxima observação deve ser escolhida por sua capacidade de separar essas hipóteses. Meça o tempo para obter uma conexão separadamente do tempo após o envio da requisição. Registre a contagem de tentativas e timeouts com um identificador estável de requisição ou trace. Se o provedor expõe seu tempo de processamento, compare esse intervalo com o tempo entre o envio e o recebimento medido pelo cliente. Um intervalo maior no cliente com processamento estável no provedor aponta para tempo fora do trabalho medido por ele, embora não distinga, sozinho, o trânsito na rede de um atraso do lado do cliente. Compare versões afetadas e não afetadas sob tráfego semelhante; um rollback que reverta o sintoma fortalece a hipótese ligada ao deploy, mas não revela qual mecanismo interno mudou.
 
-Por isso, linhas do tempo de incidentes devem distinguir observação de interpretação. “Os spans do cliente de pagamentos ficaram mais longos” é uma observação. “O provedor ficou mais lento” é uma hipótese que precisa de evidências do lado dele ou de medições em limites específicos. Um pico simultâneo em dois serviços pode refletir uma mudança comum upstream, uma dependência downstream ou um ciclo de realimentação provocado por novas tentativas. Um relato tecnicamente honesto pode apontar várias condições contribuintes e declarar onde a atribuição permanece incerta.
+Na linha do tempo do incidente, “os spans do cliente de pagamentos ficaram mais longos” é uma observação. “O provedor ficou mais lento” ainda é uma hipótese, que pede medições do lado dele ou em limites específicos. Um pico simultâneo em dois serviços pode vir de uma mudança comum upstream, de uma dependência downstream ou de novas tentativas que alimentam a sobrecarga. Se as evidências apontam para mais de uma causa possível, o relato deve dizer isso.
 
 ## Um trace que parece completo pode estar incompleto
 
@@ -42,4 +42,4 @@ Instrumentar cada linha não é viável nem necessariamente útil. Cada evento r
 
 O melhor investimento é uma medição em um limite disputado. Medir a espera pelo pool pode distinguir contenção local do tempo de resposta downstream. Spans separados para cada tentativa podem revelar que uma chamada aparente foi, na verdade, várias. Medir a idade de uma mensagem na fila pode revelar um atraso entre produtor e worker que não aparece no span do handler de nenhum dos dois serviços. Cada acréscimo deve responder a uma pergunta cuja resposta mudaria uma decisão operacional. Se não mudar, os dados podem aumentar o custo sem melhorar o diagnóstico.
 
-O diagnóstico começa pelo conjunto de requisições afetadas, passa pelo caminho que a telemetria conseguiu registrar e avança para o intervalo ainda incerto. Às vezes a evidência identifica uma causa; às vezes revela várias condições contribuintes ou delimita o que não foi possível observar. Qualquer um desses resultados orienta melhor a próxima ação do que atribuir culpa ao span mais longo.
+Comece pelas requisições afetadas e pelo trecho de seu caminho que a telemetria registrou. Meça então o intervalo que ainda admite várias explicações. Às vezes será possível apontar uma causa; em outras, apenas reduzir as possibilidades. Isso já ajuda a escolher a próxima ação sem culpar automaticamente o span mais longo.

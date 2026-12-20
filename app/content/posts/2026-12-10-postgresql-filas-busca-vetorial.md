@@ -10,7 +10,7 @@ draft: false
 
 Um usuário envia um documento. A aplicação precisa guardá-lo, agendar a extração de texto e, depois, criar um embedding para busca semântica. Em um serviço **hipotético** como esse, manter documentos, jobs e vetores no PostgreSQL simplifica duas coisas: registrar documento e job na mesma transação e consultar embeddings junto às regras de acesso atuais. Também concentra no mesmo banco o trabalho dos workers, as atualizações da fila e as consultas vetoriais.
 
-A decisão, portanto, não depende de um número mágico de jobs ou vetores. Depende de uma pergunta mensurável: **essas cargas conseguem coexistir sem prejudicar a latência, a recuperação e a qualidade da busca exigidas pela aplicação?** Antes de separar sistemas, vale entender o benefício que se perderia e o tipo de interferência que se quer remover.
+Não há uma quantidade de jobs ou vetores que obrigue a separação. A equipe precisa medir se as cargas convivem sem prejudicar a latência, a recuperação e a qualidade da busca exigidas pelo serviço. Também precisa saber que benefício perderá ao mover uma delas para outro sistema.
 
 ## O que o banco único simplifica
 
@@ -29,11 +29,11 @@ LIMIT 10;
 
 O exemplo pressupõe que esses predicados representam **todas** as regras de elegibilidade relevantes; se há outras regras de autorização, elas também precisam ser aplicadas. Manter os dados juntos evita conciliar uma cópia de busca assíncrona antes de consultar essas regras. Isso não garante que o modelo de embeddings classifique bem os documentos. A vantagem aqui é poder consultar o estado relacional atual no mesmo comando.
 
-Essa simplicidade tem um preço: tabelas e esquemas separados continuam compartilhando CPU, memória, disco, WAL, autovacuum e a disponibilidade do primário. O benefício de consistência não equivale a isolamento de recursos.
+Mesmo em tabelas ou esquemas separados, filas, vetores e dados transacionais usam a CPU, a memória, o disco, o WAL, o autovacuum e a disponibilidade do mesmo primário. A transação compartilhada simplifica a consistência, mas cada carga ainda pode atrasar as outras.
 
 ## A fila precisa de um contrato para falhas
 
-Uma tabela de jobs é mais do que uma consulta que encontra linhas pendentes. O PostgreSQL permite usar [`FOR UPDATE SKIP LOCKED` para evitar disputa entre consumidores de uma tabela semelhante a fila](https://www.postgresql.org/docs/19/sql-select.html). Como linhas já bloqueadas são ignoradas, a visão é inconsistente: a técnica ajuda workers a reivindicar jobs diferentes, mas não garante execução estrita em ordem de chegada sob concorrência e tentativas repetidas.
+Uma fila em tabela precisa definir como cada worker reivindica um job. O PostgreSQL permite usar [`FOR UPDATE SKIP LOCKED` para evitar disputa entre consumidores de uma tabela semelhante a fila](https://www.postgresql.org/docs/19/sql-select.html). Como linhas já bloqueadas são ignoradas, a visão é inconsistente: a técnica ajuda workers a reivindicar jobs diferentes, mas não garante execução estrita em ordem de chegada sob concorrência e tentativas repetidas.
 
 Também é preciso decidir por quanto tempo dura a reivindicação. Se o worker mantém a transação aberta durante uma chamada de rede lenta, ocupa uma conexão e prolonga o bloqueio. Uma alternativa é registrar o worker ou o prazo de uma concessão em uma transação curta, confirmar essa mudança, executar a tarefa e depois registrar a conclusão. Se o worker cair, o job deve voltar a ser elegível quando a concessão expirar.
 
@@ -71,4 +71,4 @@ Se as metas de latência, recuperação e qualidade da busca são atendidas com 
 
 Separar também cria novos contratos. O broker precisa receber eventos de forma confiável a partir da transação de negócio, e seus consumidores devem tolerar duplicatas. A busca externa precisa de regras para atraso de indexação, exclusões e mudanças de autorização; pode ser necessário conferir a permissão na fonte da verdade antes de exibir o resultado.
 
-A decisão final é operacional: mantenha as cargas juntas enquanto a transação compartilhada e a consulta relacional compensarem a interferência medida. Separe a carga que faz o primário descumprir uma meta concreta e teste o novo contrato de consistência que essa separação introduz. Idade dos jobs, recall sob filtros, pressão de manutenção e latência transacional sob carga conjunta indicam onde está esse limite.
+Mantenha as cargas juntas enquanto a transação comum e a busca sobre dados atuais compensarem a interferência observada. Se uma delas fizer o primário descumprir uma meta, separe essa carga e teste o novo contrato de consistência. Idade dos jobs, recall sob filtros, pressão de manutenção e latência transacional medidas ao mesmo tempo mostram quando esse passo passou a valer o custo.

@@ -10,7 +10,7 @@ image: "https://cdn.pixabay.com/photo/2018/09/26/09/24/board-3704096_1280.jpg"
 
 Uma fatura de nuvem mostra quanto uma equipe consumiu naquele mês. A cotação de um servidor mostra quanto custa adquirir capacidade, antes de pagar por espaço, energia, operação e substituição. Colocar os dois valores lado a lado pode produzir uma resposta convincente para a pergunta errada.
 
-A comparação começa quando se define a mesma carga, o mesmo nível de serviço e o mesmo horizonte de tempo para ambos os ambientes. É preciso incluir picos, recuperação, tráfego de rede e trabalho humano. Só então “mais barato” passa a descrever uma alternativa de engenharia, em vez de uma diferença entre duas formas de cobrança.
+Para comparar os ambientes, use a mesma carga, o mesmo nível de serviço e o mesmo período. Inclua picos, recuperação, tráfego de rede e trabalho humano. Assim, “mais barato” passa a se referir ao mesmo serviço, e não a itens diferentes em duas faturas.
 
 ## Primeiro, defina o serviço que precisa continuar funcionando
 
@@ -26,7 +26,7 @@ A nuvem pública transforma grande parte das despesas de infraestrutura em cobra
 
 Equipamentos próprios seguem outra curva. O custo de compra ou aluguel é assumido antes de a carga chegar, e a capacidade ociosa ainda ocupa espaço e exige atenção operacional. Se uma carga estável mantém essa capacidade produtivamente ocupada, o custo fixo pode ser distribuído por mais trabalho. Se a demanda cai, o mesmo hardware fica mais caro por transação. Se ela ultrapassa a capacidade instalada, o operador talvez precise comprar com antecedência, aceitar um limite de serviço ou encontrar outra fonte de capacidade.
 
-Os preços de nuvem também seguem mais de uma curva. [Preços baseados em compromisso](https://docs.aws.amazon.com/wellarchitected/latest/framework/cost07.html) podem reduzir a tarifa para uso previsível, mas dimensionar o compromisso para um pico temporário pode deixar o comprador pagando por capacidade não utilizada. A modalidade On-Demand preserva flexibilidade por outra tarifa. Uma comparação honesta confronta uma configuração de nuvem otimizada com uma infraestrutura interna cuja utilização seja realista, em vez de comparar a opção de nuvem mais cara com um servidor presumido em plena capacidade.
+Na nuvem, a forma de contratação também pesa. [Preços baseados em compromisso](https://docs.aws.amazon.com/wellarchitected/latest/framework/cost07.html) podem reduzir a tarifa para uso previsível, mas um compromisso dimensionado para um pico temporário deixa capacidade paga sem uso. On-Demand custa outra tarifa e preserva flexibilidade. Compare uma configuração de nuvem bem dimensionada com uma estimativa realista de utilização da infraestrutura interna.
 
 ## A conta inclui rede, operação e recuperação
 
@@ -44,4 +44,4 @@ Considere um serviço **hipotético** de processamento de pedidos, com uma carga
 
 Para cada desenho viável, calcule o custo total no mesmo horizonte e divida-o por uma unidade útil de trabalho, como pedidos concluídos dentro do nível de serviço exigido. As [orientações de custo da AWS](https://docs.aws.amazon.com/wellarchitected/latest/framework/cost02-bp02.html) fazem a mesma distinção entre gasto total e custo por resultado de negócio. Registre as premissas capazes de mudar a resposta: utilização, crescimento, vida útil do hardware, preço da energia, pessoal, transferência de dados e custo de atingir as metas de recuperação. Refaça o cálculo com demanda baixa, esperada e de pico. Um resultado que se inverte quando uma premissa plausível muda é uma conclusão condicional, não uma recomendação universal.
 
-A equipe pode defender a nuvem quando a demanda incerta torna valiosa a capacidade de crescer e reduzir recursos. Pode defender infraestrutura interna para uma carga previsível e bem utilizada, se dispõe de operação e recuperação compatíveis com o serviço exigido. Em ambos os casos, a conclusão deve sobreviver a cenários plausíveis de demanda e mostrar quem pagará — e quem responderá — quando algo falhar.
+Se a demanda oscila muito, a capacidade de acrescentar e reduzir recursos pode justificar a nuvem. Para uma carga previsível e bem utilizada, infraestrutura interna pode custar menos, desde que a equipe consiga operar e recuperar o serviço no nível exigido. A comparação só fica completa quando mostra quanto custa cada cenário e quem responde por uma falha.

@@ -9,7 +9,7 @@ draft: false
 
 O primeiro Elixir já rodava sobre a máquina virtual do Erlang, mas José Valim encontrou um problema ao usá-lo em 2011: precisava escrever uma camada de adaptação para cada módulo Erlang que quisesse chamar. A nova linguagem herdava o runtime sem aproveitar facilmente suas bibliotecas. Nas [notas do Elixir 0.5.0](https://elixir-lang.org/blog/2012/05/25/elixir-v0-5-0-released/), Valim explicou por que reescreveu o protótipo. Se cada biblioteca exigisse uma tradução, o Elixir estaria sempre tentando alcançar o Erlang.
 
-Essa escolha define o projeto melhor do que uma simples comparação de sintaxe. Valim queria facilitar a construção de software concorrente sem recriar a máquina virtual, a recuperação de falhas e o ecossistema que já funcionavam no Erlang.
+Valim queria facilitar a construção de software concorrente sem recriar a máquina virtual, a recuperação de falhas e as bibliotecas do Erlang. Para isso, o Elixir precisava conversar diretamente com a plataforma que já existia.
 
 ## O problema que ele conhecia no Rails
 
@@ -17,7 +17,7 @@ Em [entrevista sobre a criação do Elixir](https://semaphore.io/blog/elixir-cre
 
 O Erlang oferecia uma resposta para além de um tipo de dado. Sua máquina virtual, BEAM, agenda processos leves que trocam mensagens. O [trabalho de Joe Armstrong sobre sistemas confiáveis](https://erlang.org/download/armstrong_thesis_2003.pdf) descreve a motivação nas telecomunicações: continuar prestando serviço mesmo quando parte do software falha. O OTP organiza processos em árvores de supervisão; um [Supervisor](https://elixir.hexdocs.pm/1.18.4/Supervisor.html) pode reiniciar um worker conforme uma política definida.
 
-Isso não restaura automaticamente todo estado. Em um serviço **hipotético** com um processo por cliente conectado, um supervisor pode substituir a sessão que falhou. Dados mantidos apenas no processo encerrado se perdem; reinícios demais podem fazer o supervisor escalar a falha a outro nível. O framework fornece o mecanismo e o lugar da decisão, não uma política universal de recuperação.
+Em um serviço **hipotético** com um processo por cliente conectado, um supervisor pode substituir a sessão que falhou. Os dados que existiam apenas naquele processo se perdem. Se as falhas se repetem, o supervisor pode escalar o problema a outro nível. A aplicação precisa definir que estado recuperar e quando parar de reiniciar.
 
 ## Uma linguagem nova, uma plataforma existente
 
@@ -37,4 +37,4 @@ Criar um remetente independente para cada mensagem podia alterar a ordem vista p
 
 Algumas melhorias retornaram à camada compartilhada. Valim foi coautor da [EEP 48](https://www.erlang.org/eeps/eep-0048), proposta para armazenar documentação de APIs em um formato comum a linguagens da BEAM, adotado pelo Erlang/OTP 24. Ferramentas de Elixir e Erlang puderam se beneficiar de uma capacidade colocada onde ambas se encontravam.
 
-Valim mudou a experiência de programar sem reconstruir o mecanismo que agenda processos e organiza falhas. O protótipo abandonado mostrou o preço de esconder o Erlang atrás de adaptadores; o Elixir que chegou a 1.0 deu acesso direto a esse legado e espaço a novas ferramentas. O runtime oferece boas unidades de isolamento. As aplicações ainda decidem que estado conservar, que trabalho paralelizar e que ordem preservar.
+O protótipo mostrou a Valim o custo de esconder o Erlang atrás de adaptadores. O Elixir que chegou à versão 1.0 usou diretamente suas bibliotecas e acrescentou ferramentas próprias. No Discord, essa base sustentou muitos processos isolados, mas a equipe ainda precisou redesenhar a entrega dentro de uma guild grande. O runtime ajuda a organizar falhas; cada aplicação decide que estado guardar e como repartir o trabalho.
