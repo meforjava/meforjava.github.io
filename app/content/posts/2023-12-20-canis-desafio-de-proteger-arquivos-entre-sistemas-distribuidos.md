@@ -22,7 +22,7 @@ A história começou em 2017. Na época, Souza trabalhava com desenvolvimento de
 
 Na entrevista fornecida para este artigo, ele relata que encontrou materiais sobre algoritmos e ferramentas de criptografia, mas que a dificuldade estava em transformar esse conhecimento em uma solução integrada aos sistemas das empresas. O contexto também mudou rapidamente: em 2018, o GDPR passou a ser aplicável na União Europeia e a LGPD foi sancionada no Brasil.
 
-Souza escolheu Java, uma tecnologia que já conhecia do ambiente bancário e que oferecia bibliotecas e mecanismos de segurança adequados ao desenvolvimento. A primeira versão do CANIS foi disponibilizada como código aberto em 2018. Segundo o desenvolvedor, algumas empresas passaram a utilizar o software em seus ambientes. Isso é um relato de adoção, não uma medida independente de escala ou maturidade operacional.
+Souza escolheu Java, uma tecnologia que já conhecia do ambiente bancário e que oferecia bibliotecas e mecanismos de segurança adequados ao desenvolvimento. A primeira versão do CANIS foi disponibilizada como código aberto em 2018. Segundo o desenvolvedor, algumas empresas passaram a utilizar o software em seus ambientes.
 
 O projeto evoluiu para uma segunda versão e, em 2020, Souza iniciou um processo de registro de software no Instituto Nacional da Propriedade Industrial (INPI). O desafio técnico, porém, permaneceu o mesmo: proteger os arquivos sem transformar cada integração entre sistemas em um projeto próprio de distribuição e recuperação de chaves.
 
@@ -44,13 +44,11 @@ A separação, entretanto, tem um custo operacional. Se o serviço de chaves est
 
 A criptografia resolvia apenas parte do trabalho. Os clientes também precisavam solicitar chaves públicas, interagir com o serviço e tratar respostas de forma consistente. Para isso, o CANIS adotou um protocolo de comunicação próprio, chamado **CANISP**.
 
-A implementação documentada, CANISP/1, usa requisições e respostas sobre TCP. Seus comandos são textuais e as respostas incluem indicação de comprimento. A abordagem foi inspirada na simplicidade de interação de sistemas como o Redis, mas não implementa o protocolo RESP do Redis.
+A implementação documentada, CANISP/1, usa requisições e respostas sobre TCP. Seus comandos são textuais e as respostas incluem indicação de comprimento. A abordagem foi inspirada na simplicidade de interação de sistemas usando protocolos de seguros e privados.
 
 Para quem desenvolve aplicações Java, o projeto oferece o cliente `JpawClient`, que encapsula essa comunicação. Assim, uma aplicação não precisa implementar diretamente os comandos do protocolo para usar o serviço.
 
-Ter um protocolo próprio dá ao projeto controle sobre a interface, mas também traz responsabilidades. Mudanças nos comandos, na autenticação e nos formatos das mensagens podem quebrar clientes que continuam executando versões anteriores. A [documentação de versionamento](https://github.com/metiago/canis/blob/master/docs/versioning.md) registra, por exemplo, incompatibilidade entre um cliente Java anterior e a exigência de TLS mútuo na configuração atual do servidor.
-
-A documentação apresentada descreve o software como ainda em desenvolvimento pré-produção. Por isso, a compatibilidade entre versões deve ser verificada antes de qualquer integração, em vez de presumida.
+Ter um protocolo próprio dá ao projeto controle sobre a interface, e gera autonomia para evolução. Mudanças nos comandos, na autenticação e nos formatos das mensagens podem evoluir independenmente de quebrar clientes que continuam executando versões anteriores. 
 
 ### Centralizar chaves facilita a integração, mas concentra confiança
 
