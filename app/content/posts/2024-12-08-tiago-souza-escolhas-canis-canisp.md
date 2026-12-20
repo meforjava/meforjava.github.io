@@ -76,5 +76,3 @@ A disponibilização do código-fonte possibilitou que algumas empresas utilizas
 **Tiago Souza:** Desde que iniciei a pesquisa, em 2017, o cenário tecnológico passou por grandes transformações. A expansão da computação em nuvem, da inteligência artificial e da integração entre plataformas trouxe novos desafios relacionados à proteção de dados.
 
 Acredito que a segurança da informação precisa fazer parte das decisões de arquitetura desde o início do desenvolvimento de qualquer sistema, e não ser tratada apenas como uma preocupação posterior. Em relação ao CANIS, minha perspectiva é acompanhar essas transformações e continuar estudando possibilidades de evolução da solução diante das novas necessidades do mercado.
-
-*Atualização em 20 de dezembro de 2026: a entrevista original foi adaptada para o formato do site. As respostas foram condensadas, foram acrescentados links para a legislação e a documentação do projeto, e o relato de adoção passou a ser identificado como não verificado de forma independente.*
