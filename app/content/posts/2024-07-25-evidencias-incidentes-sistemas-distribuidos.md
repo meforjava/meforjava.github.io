@@ -8,9 +8,9 @@ author: "Tech Chain Editorial"
 draft: false
 ---
 
-Um serviço de pedidos publica um job de verificação de fraude e espera o resultado. A operação de publicação é rápida. A chamada do worker ao provedor antifraude também é rápida. Ainda assim, o cliente espera. Entre essas duas operações medidas, o job pode ter ficado parado em um broker, sido entregue a um consumidor ocupado, esperado em um pool local de workers ou passado por uma nova tentativa após uma falha anterior. As duas extremidades da passagem podem parecer saudáveis enquanto ela domina o tempo de resposta.
+Imagine um serviço de pedidos que publica um job de verificação de fraude e espera a resposta. A publicação é rápida; a chamada do worker ao provedor também. Mesmo assim, o cliente espera. O job pode ter passado esse tempo no broker, em um consumidor ocupado, em um pool local ou em uma nova tentativa. As duas pontas medidas parecem saudáveis enquanto o intervalo entre elas domina a experiência.
 
-Esse é um cenário ilustrativo, não o relato de um incidente real. Ele mostra uma fragilidade específica nas investigações de sistemas distribuídos: o trabalho assíncrono cria intervalos sem um responsável evidente. Um trace pode registrar que uma operação levou a outra sem medir o tempo entre elas. A pergunta central não é apenas como coletar mais logs ou spans. É como localizar o intervalo ausente com precisão suficiente para escolher uma resposta defensável.
+O cenário é **ilustrativo**. Ele mostra por que uma investigação de trabalho assíncrono precisa medir a passagem entre produtor e consumidor, além de medir cada um deles. Um trace pode ligar duas operações sem registrar quanto tempo o job permaneceu em cada estado intermediário. A próxima medida deve localizar a espera de modo que a equipe consiga escolher uma resposta.
 
 ## A fila é mais do que uma linha entre spans
 
@@ -30,7 +30,7 @@ Meça a espera em disputa no componente responsável por ela. A idade observada 
 
 Suponha, ainda hipoteticamente, que a classe de jobs afetada apresente acúmulo crescente de mensagens prontas enquanto a vazão dos workers cai após um deploy. O padrão favorece uma hipótese de capacidade ou agendamento antes da chamada ao provedor. Não estabelece se mudou um limite de concorrência, se os handlers ficaram mais lentos ou se uma partição parou de avançar. Compare a ocupação dos workers, as distribuições de duração do processamento, as contagens de falhas e reentregas e o estado das partições ou do grupo de consumidores antes de escolher uma medida. Um rollback sob carga comparável pode fortalecer a hipótese de uma regressão ligada ao deploy; não torna observado por mágica um intervalo que não foi medido.
 
-## Um ID de trace compartilhado não mede a espera
+## Relacionar spans não mede o tempo entre eles
 
 A propagação de contexto é necessária para conectar as evidências do produtor e do consumidor. O produtor deve anexar o contexto do trace aos metadados da mensagem, e o consumidor precisa extraí-lo. As [convenções de mensagens do OpenTelemetry](https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/) geralmente usam links entre spans para relacionar o trabalho do consumidor ao contexto de criação da mensagem, inclusive quando lotes ou vários consumidores tornam inadequada uma única relação de pai e filho. Para uma única mensagem, o consumidor pode usar esse contexto como pai. Essas relações respondem *quais trabalhos estão conectados*; não revelam quanto tempo a mensagem esperou em cada estado intermediário.
 
@@ -44,12 +44,4 @@ Um incidente pode afetar o sistema que o registra. Filas de exportação podem e
 
 O objetivo prático é um conjunto pequeno de medições que separe escolhas operacionais. Contagens de mensagens prontas e não confirmadas apontam para estados diferentes no RabbitMQ. O atraso do consumidor e a taxa de processamento distinguem acúmulo de uma breve rajada de tráfego no Kafka, embora o atraso não seja tempo decorrido. Um timer local de agendamento separa o trabalho já entregue daquele ainda no broker. A correlação de mensagens e os links entre traces conectam o mesmo job nessas visões. Nenhuma medida é resposta universal; juntas, escolhidas para a fila em uso, elas podem transformar uma lacuna inexplicada em um relato testável.
 
-Incidentes assíncronos são difíceis porque um segundo ausente pode pertencer a vários componentes sem aparecer no span do handler de nenhum deles. A investigação mais forte identifica qual transição não foi medida, coleta evidências do componente responsável por ela e declara o que permanece incerto. Essa disciplina produz uma correção melhor do que atribuir uma causa ao span visível mais próximo.
-
-## Referências
-
-- OpenTelemetry, [convenções semânticas de mensagens](https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/), [modelo de dados de traces](https://opentelemetry.io/docs/specs/otel/trace/data-model/) e [resiliência do Collector](https://opentelemetry.io/docs/collector/resiliency/).
-- RabbitMQ, [monitoramento com Prometheus e Grafana](https://www.rabbitmq.com/docs/prometheus).
-- Apache Kafka, [monitoramento](https://kafka.apache.org/36/operations/monitoring/).
-- Amazon Web Services, [métricas do CloudWatch disponíveis para o Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html).
-- Prometheus, [nomes de métricas e labels](https://prometheus.io/docs/practices/naming/).
+Se um segundo desaparece entre produtor e worker, primeiro identifique quais transições foram medidas e quais ficaram fora do trace. Depois consulte o componente responsável pelo intervalo incerto, com atenção aos limites da métrica escolhida. A resposta pode localizar a espera ou apenas estreitar as hipóteses. Declarar essa incerteza é mais útil do que atribuir uma causa ao span visível mais próximo.

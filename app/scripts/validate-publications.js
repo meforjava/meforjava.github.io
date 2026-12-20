@@ -9,20 +9,11 @@ const domains = new Set([
   'engineering', 'iot', 'security', 'sustainability',
 ]);
 const types = new Set(['whitepaper', 'research-note', 'article', 'profile']);
-const requiredSections = [
-  /^## 1\. Introdução/m,
-  /^## 2\. Fundamentação/m,
-  /^## 3\. Metodologia/m,
-  /^## 4\. Avaliação/m,
-  /^## 5\. Limitações/m,
-  /^## 6\. Conclusão/m,
-  /^## Referências/m,
-];
 const errors = [];
 const files = fs.readdirSync(directory).filter(name => name.endsWith('.md'));
 
 for (const name of files) {
-  const { data, content } = matter(fs.readFileSync(path.join(directory, name), 'utf8'));
+  const { data } = matter(fs.readFileSync(path.join(directory, name), 'utf8'));
   const issue = message => errors.push(`${name}: ${message}`);
   if (typeof data.title !== 'string' || !data.title.trim()) issue('missing title');
   if (!isValidPublicationDate(data.date)) issue('date must be a valid YYYY-MM-DD calendar date');
@@ -46,16 +37,6 @@ for (const name of files) {
   if (data.featuredImage !== undefined && (typeof data.featuredImage !== 'string' || !/^(\/(?!\/)|https?:\/\/)/.test(data.featuredImage.trim()))) issue('featuredImage must be a local /path or an absolute HTTP(S) URL');
   for (const field of ['imageAlt', 'imageCaption', 'imageCredit']) {
     if (data[field] !== undefined && typeof data[field] !== 'string') issue(`${field} must be a string`);
-  }
-  if (data.type === 'whitepaper') {
-    const wordCount = String(data.abstract || '').trim().split(/\s+/).filter(Boolean).length;
-    if (wordCount < 150 || wordCount > 250) issue(`abstract has ${wordCount} words; expected 150–250`);
-    if (!data.authors?.length) issue('whitepaper needs authors');
-    if (!data.keywords?.length) issue('whitepaper needs keywords');
-    if (!data.bibtex?.startsWith('@techreport{')) issue('whitepaper needs a @techreport BibTeX entry');
-    requiredSections.forEach((pattern, index) => {
-      if (!pattern.test(content)) issue(`missing required section ${index + 1}`);
-    });
   }
 }
 

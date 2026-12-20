@@ -7,11 +7,11 @@ author: "Tech Chain Editorial"
 image: "https://cdn.pixabay.com/photo/2023/07/08/07/24/ai-generated-8113881_1280.jpg"
 ---
 
-Em 2019, pesquisadores do Google usaram um processador de 53 qubits para amostrar a saída de um circuito quântico aleatório criado especialmente para isso. O [experimento publicado](https://www.nature.com/articles/s41586-019-1666-5) foi um teste importante da capacidade de controlar um sistema quântico difícil. Não demonstrou que um computador quântico pudesse projetar um medicamento ou otimizar uma rede de entregas. Depois, pesquisadores da IBM [propuseram outro método de simulação clássica](https://arxiv.org/abs/1910.09534) para circuitos desse tipo, ilustrando como alegações de velocidade dependem da tarefa e da melhor comparação clássica disponível.
+Em 2019, pesquisadores do Google usaram 53 qubits para amostrar a saída de um circuito aleatório projetado para o experimento. O [trabalho publicado](https://www.nature.com/articles/s41586-019-1666-5) mostrou controle de um sistema quântico difícil de simular. Não mostrou uma máquina capaz de projetar medicamentos ou planejar rotas. Pesquisadores da IBM depois [propuseram uma simulação clássica diferente](https://arxiv.org/abs/1910.09534), lembrando que uma alegação de vantagem depende da tarefa escolhida e do melhor método clássico disponível.
 
-Essa distinção está no centro da computação quântica. Quais problemas uma máquina quântica pode resolver de modo útil, com uma vantagem que resista ao custo de preparar as entradas, controlar os erros e extrair uma resposta?
+Essa diferença entre demonstração e uso prático orienta a leitura de qualquer promessa quântica. É preciso perguntar que problema foi resolvido, qual precisão foi obtida e quanto custou preparar, executar e verificar a resposta.
 
-## De onde vem a diferença computacional
+## Por que mais qubits não significam qualquer resposta mais rápida
 
 Um bit clássico assume o valor 0 ou 1. Um qubit pode ser preparado em uma superposição cujos dois resultados possíveis de medição têm amplitudes diferentes. Vários qubits também podem ficar emaranhados, de modo que seu estado conjunto não pode ser descrito como estados independentes de cada qubit. Portas quânticas alteram essas amplitudes; um algoritmo organiza a interferência para suprimir resultados indesejados e aumentar a probabilidade dos úteis.
 
@@ -19,7 +19,7 @@ O espaço de estados cresce rapidamente com a quantidade de qubits, mas uma medi
 
 As aplicações propostas merecem graus diferentes de confiança. Alguns algoritmos quânticos têm uma vantagem matemática clara sob premissas definidas. Outras propostas são linhas de pesquisa cujo desempenho em instâncias práticas ainda não está resolvido. Demonstrações de hardware, por sua vez, podem mostrar excelente controle sem resolver um problema industrial.
 
-## A química é um alvo plausível, mas o teste é exigente
+## Na química, o cálculo precisa prever algo útil
 
 Moléculas são sistemas quânticos. Calcular seu comportamento eletrônico com precisão pode exigir recursos que crescem acentuadamente com o tamanho do sistema, o que torna química e ciência dos materiais candidatas naturais à simulação quântica. Um processador quântico poderia codificar uma aproximação do hamiltoniano de uma molécula, preparar um estado e estimar uma propriedade como sua energia. Esse resultado ainda precisaria ser transformado em uma previsão quimicamente relevante e comparado com métodos clássicos consolidados.
 
@@ -27,7 +27,7 @@ A distância entre um cálculo de laboratório e uma ferramenta útil de descobe
 
 Mesmo um cálculo bem-sucedido seria apenas um componente de um processo científico mais longo. A modelagem molecular não substitui síntese, medição, testes de segurança nem as muitas outras etapas do desenvolvimento de um medicamento ou material. A contribuição possível é mais restrita e concreta: respostas melhores para problemas de simulação selecionados que são difíceis para computadores clássicos.
 
-## Otimização é outra proposta, ainda menos definida
+## Em otimização, o concorrente é um solver clássico sólido
 
 Traçar rotas para veículos ou programar a produção parecem usos óbvios de um computador poderoso, mas esses são problemas clássicos de otimização. Um algoritmo quântico precisa de uma maneira eficiente de codificar as restrições, executar operações confiáveis em quantidade suficiente e devolver uma solução superior à de um solver clássico bem ajustado nas mesmas instâncias. O tempo gasto na preparação do problema e na repetição das medições faz parte dessa comparação.
 
@@ -47,4 +47,4 @@ O [algoritmo quântico de Peter Shor](https://arxiv.org/abs/quant-ph/9508027) mo
 
 A resposta defensiva não exige um computador quântico. Em 2024, o NIST [finalizou três padrões de criptografia pós-quântica](https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved): o FIPS 203 para estabelecimento de chaves e os FIPS 204 e 205 para assinaturas digitais. São algoritmos destinados a rodar em computadores clássicos. A migração é uma tarefa de engenharia que envolve suporte nos protocolos, inventários de software, interoperabilidade e dados que precisam permanecer confidenciais por anos. Ela não deve ser confundida com distribuição quântica de chaves, uma tecnologia diferente com outros requisitos de infraestrutura.
 
-A computação quântica pode um dia ser valiosa para cargas de trabalho científicas ou comerciais específicas, mas seu impacto será desigual. Química, otimização e criptografia levantam perguntas diferentes e exigem evidências diferentes. A medida de progresso mais útil é saber se uma máquina consegue entregar um resultado confiável para um problema real a um custo total competitivo. Até lá, experimentos criteriosos e benchmarks clássicos sólidos dizem mais do que uma lista de setores que ela talvez transforme no futuro.
+Química, otimização e criptografia exigem evidências diferentes. Em química, importa a qualidade de uma previsão diante de métodos clássicos e medições; em otimização, o resultado nas mesmas instâncias e restrições; em segurança, a capacidade de uma máquina tolerante a falhas e o prazo para migrar protocolos. Uma lista de setores possíveis diz pouco. Um resultado confiável para um problema definido, com custo total e comparação clássica explícitos, diz muito mais.

@@ -79,36 +79,12 @@ for (const [start, target] of destinations) {
   if (destinations.has(target)) errors.push(`${start}: redirect chain or loop through ${target}`);
 }
 
-const editorialDir = path.join(root, 'docs/editorial');
-for (const name of ['README.md', 'EDITORIAL_STANDARDS.md']) {
-  const file = path.join(editorialDir, name);
+for (const name of ['EDITORIAL_STANDARDS.md', 'EDITORIAL_WRITING_GUIDE.md', 'AGENTS.md']) {
+  const file = path.join(root, name);
   if (!fs.existsSync(file)) { errors.push(`missing editorial document ${name}`); continue; }
   const body = fs.readFileSync(file, 'utf8');
   if (!body.startsWith('# ')) errors.push(`${name}: missing primary Markdown heading`);
   if ([...body.matchAll(/^\s*```/gm)].length % 2) errors.push(`${name}: unbalanced code fences`);
-}
-const snapshotFile = path.join(editorialDir, 'EDITORIAL_AUDIT.json');
-if (!fs.existsSync(snapshotFile)) errors.push('missing editorial collection snapshot EDITORIAL_AUDIT.json');
-else {
-  try {
-    const snapshot = JSON.parse(fs.readFileSync(snapshotFile, 'utf8'));
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(snapshot.snapshotDate || '')) errors.push('collection snapshot needs a YYYY-MM-DD snapshotDate');
-    if (!Array.isArray(snapshot.articles) || !snapshot.articles.length) errors.push('collection snapshot needs article entries');
-    else {
-      const paths = snapshot.articles.map(article => article.path);
-      if (new Set(paths).size !== paths.length) errors.push('collection snapshot has duplicate article paths');
-      for (const article of snapshot.articles) {
-        if (typeof article.path !== 'string' || !article.path.startsWith('app/content/posts/') ||
-            typeof article.title !== 'string' || !article.title.trim() ||
-            typeof article.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(article.date) ||
-            !['published', 'draft'].includes(article.status)) {
-          errors.push(`invalid collection snapshot entry: ${article.path || '(missing path)'}`);
-        }
-      }
-    }
-  } catch (error) {
-    errors.push(`invalid editorial collection snapshot: ${error.message}`);
-  }
 }
 
 const sitemap = path.join(root, 'public/sitemap.xml');

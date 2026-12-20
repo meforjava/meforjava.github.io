@@ -9,9 +9,9 @@ image: "https://cdn.pixabay.com/photo/2022/10/09/15/41/chess-7509509_1280.jpg"
 draft: false
 ---
 
-Uma dependência pode ser gratuita para baixar e cara para confiar. Em março de 2024, investigadores encontraram um backdoor nas versões 5.6.0 e 5.6.1 do xz/liblzma. O [aviso da Red Hat](https://access.redhat.com/security/cve/cve-2024-3094) descreve um processo de build que extraía um objeto malicioso de um arquivo de teste disfarçado e alterava a biblioteca resultante. O caso não significa que todo projeto de código aberto seja suspeito. Ele mostra que o código que um engenheiro pode consultar, o arquivo de lançamento obtido pelo gerenciador de pacotes e o binário executado pelo sistema são objetos distintos, ligados por uma cadeia de confiança.
+Em março de 2024, as versões 5.6.0 e 5.6.1 do xz/liblzma levaram um backdoor ao processo de distribuição de uma biblioteca amplamente usada. O [aviso da Red Hat](https://access.redhat.com/security/cve/cve-2024-3094) descreve como um objeto malicioso, escondido em um arquivo de teste, era extraído durante o build e alterava o resultado. Um engenheiro podia examinar o repositório e ainda assim precisava saber qual artefato havia sido gerado e implantado. Código-fonte, pacote de lançamento e binário em execução não são a mesma evidência.
 
-Para uma organização, a pergunta útil não é se o código aberto é bom ou ruim. É qual trabalho ela assume ao incorporar o software de outro projeto ao seu serviço. Pode não haver licenças a pagar, mas gerenciamento de versões, resposta a incidentes de segurança, testes de integração e migrações ainda precisam de responsáveis. O acesso ao código-fonte permite inspecionar e corrigir; não garante que alguém tenha inspecionado uma versão específica ou vá mantê-la no ritmo de que a equipe usuária precisa.
+O caso não condena o código aberto. Expõe o trabalho que uma organização assume ao depender de um projeto externo: acompanhar versões e artefatos, responder a falhas de segurança, testar integrações e preparar migrações. A possibilidade de inspecionar e corrigir o código é valiosa; não garante que alguém tenha feito isso para a versão usada pelo serviço.
 
 ## Uma dependência inclui seu processo de lançamento
 
@@ -19,7 +19,7 @@ Uma equipe costuma avaliar uma biblioteca lendo seu repositório e experimentand
 
 Um lockfile ou uma versão fixada torna o build mais reproduzível, mas também mantém a equipe em uma versão vulnerável até que ela a atualize. Alertas automáticos de dependências ajudam a identificar avisos de segurança publicados; não conseguem detectar um backdoor desconhecido. As [orientações do GitHub sobre dependências](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review) explicam como a revisão de mudanças no lockfile e de avisos pode encontrar problemas conhecidos antes de um merge. A decisão de engenharia é estabelecer um caminho controlado para atualizações: saber o que está em execução, avaliar as mudanças propostas, testá-las com a aplicação e manter a capacidade de implantar uma correção rapidamente.
 
-## Sinais de manutenção são indícios, não vereditos
+## O histórico do projeto informa, mas não certifica
 
 Um projeto com muitos commits recentes não é necessariamente seguro; um componente maduro e estável pode mudar pouco por bons motivos. Vale perguntar se os mantenedores respondem a relatos de segurança, se os lançamentos e as políticas de suporte são claros, se mais de uma pessoa pode revisar mudanças sensíveis e se o projeto testa os ambientes relevantes para seus usuários. As respostas variam conforme a dependência. Um parser exposto a entradas não confiáveis merece análise mais rigorosa do que uma ferramenta de formatação usada apenas durante o build, ainda que ambas tenham a mesma popularidade.
 
@@ -31,8 +31,8 @@ Quando um projeto de origem lança uma correção de segurança, a equipe que o 
 
 O suporte comercial pode oferecer um compromisso de resposta ou pacotes testados, mas o escopo do contrato importa. Ele talvez não cubra uma extensão específica, um modo de implantação ou o código de integração da própria organização. Da mesma forma, criar um fork dá controle, mas traz a obrigação de incorporar futuras correções de segurança e manter o build. A liberdade aparente de modificar o código só ajuda se alguém puder sustentar esse fork ao longo do tempo. A análise da licença faz parte da mesma decisão, pois obrigações de redistribuição e modificação podem afetar a entrega do produto; é preciso verificar a licença relevante e o modelo de distribuição, em vez de tirar conclusões da expressão “código aberto”.
 
-## Adote conforme as consequências
+## O risco da dependência define a revisão necessária
 
 Para uma dependência crítica, mapeie onde ela é usada, registre a versão exata resolvida e teste o caminho para atualizá-la ou substituí-la. Analise as práticas de lançamento e manutenção antes de torná-la indispensável. Defina em quanto tempo uma atualização de segurança precisa chegar à produção, qual equipe a aprovará e o que o serviço poderá fazer se a dependência ficar indisponível ou deixar de ser mantida. São decisões proporcionais: uma ferramenta interna de baixo risco não precisa passar pela mesma revisão que uma biblioteca que processa entradas controladas por clientes em um serviço público.
 
-O código aberto é valioso, em parte, porque permite a quem depende de um software inspecioná-lo, adaptá-lo e participar de seu desenvolvimento. Essas possibilidades só aumentam a resiliência quando a organização investe no trabalho de manutenção que elas viabilizam. A decisão séria de adoção, portanto, é contínua: qual código externo é essencial, quais indícios tornam seus lançamentos suficientemente confiáveis e quem reagirá quando esses indícios mudarem.
+Inspecionar, adaptar e contribuir com um projeto são possibilidades reais do código aberto. Elas ajudam quando há capacidade para exercê-las. Para cada dependência essencial, a decisão continua depois da instalação: quem conhece o artefato em produção, quem avalia um alerta e quão rápido a equipe consegue corrigir, substituir ou isolar o componente?

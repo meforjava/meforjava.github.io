@@ -7,11 +7,11 @@ author: "Tech Chain Editorial"
 draft: false
 ---
 
-Em um incidente **hipotético** de checkout, o gateway ainda registra pedidos concluídos, mas a latência dos pagamentos aumenta e o provedor recebe muito mais chamadas do que os checkouts iniciados pelos clientes. As primeiras respostas lentas acionaram novas tentativas. Elas ocuparam mais conexões e capacidade dos workers, tornando as respostas seguintes ainda mais lentas. Um mecanismo criado para absorver uma falha transitória passou a contribuir para a falha contínua.
+Em um checkout **hipotético**, os pedidos ainda terminam, mas cada pagamento demora mais e o provedor recebe mais chamadas do que o número de clientes justificaria. Respostas lentas acionam novas tentativas; as tentativas ocupam conexões e workers, que passam a responder ainda mais devagar. O mecanismo que deveria absorver uma falha breve começa a sustentar a sobrecarga.
 
 A distinção entre uma requisição do cliente e suas tentativas nos serviços seguintes é essencial. Um painel de resultados HTTP finais pode parecer tranquilizador enquanto o trabalho necessário para produzir cada sucesso cresce rapidamente. Uma nova tentativa melhora a disponibilidade quando a primeira falha foi breve e há uma chance razoável de a próxima dar certo. Sob sobrecarga persistente, ela pede mais trabalho à mesma dependência já pressionada. A [análise da Builders' Library da Amazon sobre timeouts e novas tentativas](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) e o [capítulo do Google SRE sobre falhas em cascata](https://sre.google/sre-book/addressing-cascading-failures/) descrevem essa amplificação como um risco operacional, não como argumento contra toda e qualquer nova tentativa.
 
-## A multiplicação acontece entre as camadas
+## Duas políticas de repetição podem multiplicar seis chamadas
 
 Suponha que o serviço hipotético de pedidos chame um adaptador de pagamentos cuja biblioteca cliente esteja configurada para fazer até três tentativas junto ao provedor em falhas elegíveis. O serviço de pedidos também tenta novamente uma vez sua chamada ao adaptador. Um checkout lógico pode, assim, produzir **até seis chamadas ao provedor**: duas invocações do adaptador, cada uma com até três tentativas. A uma taxa ilustrativa de chegada de 100 checkouts por segundo, essa configuração permite um limite superior de 600 chamadas por segundo ao provedor se todas as tentativas o alcançarem e cada falha elegível persistir. É um cálculo de capacidade, não uma taxa observada em um incidente; o número real depende de onde as chamadas falham, quais respostas permitem nova tentativa e quando os prazos se esgotam.
 
@@ -19,7 +19,7 @@ Cada tentativa adicional consome capacidade em mais de um ponto. Pode esperar po
 
 O local onde ocorre uma nova tentativa é uma escolha arquitetural. Tentar novamente apenas no cliente do provedor evita repetir o trabalho do serviço de pedidos, mas esse cliente talvez não saiba qual é o prazo visível ao consumidor nem se o resultado do pagamento ainda será útil. Uma nova tentativa do serviço de pedidos junto ao adaptador repete o trabalho do adaptador; repetir todo o checkout no gateway também pode repetir autenticação e operações de banco de dados. A camada superior tem mais contexto de negócio, mas pode gastar mais trabalho por tentativa. Antes de escolher a camada responsável, a equipe precisa inventariar o comportamento de novas tentativas no código da aplicação, nos service meshes, proxies e SDKs. Os padrões de uma biblioteca integram a política efetiva mesmo quando nenhum desenvolvedor da aplicação escreveu um loop de repetição. Por exemplo, a [documentação do gRPC](https://grpc.io/docs/guides/retry/) descreve tentativas transparentes limitadas sem uma política explícita, além de comportamentos configuráveis de repetição e limitação; o comportamento exato depende da configuração do cliente.
 
-## Um timeout deixa o resultado incerto
+## Um timeout não desfaz um pagamento
 
 Um timeout significa que quem chamou parou de esperar. Não demonstra que o provedor de pagamentos deixou de agir. Ele pode ter confirmado a cobrança e a resposta ter se perdido no caminho de volta. Repetir um pagamento com um novo identificador de operação poderia gerar outra cobrança; recusar toda nova tentativa pode deixar um checkout legítimo sem resolução. Esse modo de falha é diferente da sobrecarga: até uma única tentativa extra pode ser insegura quando a operação tem efeitos colaterais.
 
@@ -39,7 +39,7 @@ O backoff atrasa cada nova tentativa; o jitter espalha tentativas que, de outro 
 
 Quando a dependência já está saturada, admitir menos trabalho pode proteger mais requisições concluídas do que aumentar as tentativas. Limites de concorrência e descarte de carga podem rejeitar requisições cedo, em vez de deixá-las na fila além do prazo. Um circuit breaker pode evitar chamadas repetidas a uma dependência com falha, mas seus estados aberto e de recuperação acrescentam comportamentos que precisam ser testados; um breaker que permanece aberto após a recuperação pode prolongar a indisponibilidade. O controle adequado depende de as falhas serem transitórias, existir capacidade sobrando em outro lugar, uma resposta degradada ser aceitável e a velocidade de recuperação da dependência. Para um pagamento, devolver um estado pendente claro e conciliar depois pode ser mais seguro do que repetir indefinidamente ou declarar falha enquanto a cobrança é incerta.
 
-## Meça o trabalho por trás de cada sucesso
+## Conte tentativas, não apenas pedidos concluídos
 
 Durante um incidente, compare a taxa de **checkouts lógicos** com a de invocações do adaptador e tentativas junto ao provedor. A proporção revela uma amplificação que um gráfico da taxa de sucesso final pode esconder. Separe as tentativas pelo motivo, pela camada de origem e pelo resultado final; examine o tempo na fila, as conexões ativas, a espera no pool, a latência de resposta do provedor e o prazo restante. Traces correlacionados podem mostrar chamadas repetidas, mas um span do cliente, sozinho, não comprova que o provedor processou determinada tentativa. Registros do lado do provedor ou um endpoint de conciliação são necessários para resolver resultados de pagamento ambíguos. A contagem de tentativas só é evidência de um ciclo de realimentação quando comparada com a demanda recebida e a capacidade disponível.
 
@@ -47,4 +47,4 @@ A política também precisa de testes de falha antes que o tráfego de produçã
 
 Novas tentativas são úteis porque chamadas distribuídas falham de maneiras que uma segunda tentativa às vezes consegue corrigir. O perigo é que cada tentativa impõe trabalho novo a um sistema cuja capacidade e cujo estado já podem ser incertos. Uma política resiliente de repetição é, portanto, uma afirmação limitada sobre tempo, carga e efeitos colaterais: a operação continua segura para repetir, outra tentativa pode terminar antes do prazo de quem chamou e a dependência tem um caminho plausível para atendê-la. Quando qualquer uma dessas condições deixa de valer, interromper ou adiar o trabalho faz parte da confiabilidade, não de uma falta de empenho.
 
-Leitura relacionada: [Por que sistemas distribuídos continuam difíceis de diagnosticar](/posts/2023-11-06-why-distributed-systems-remain-hard-to-diagnose).
+Uma [análise do diagnóstico de sistemas distribuídos](/posts/2023-11-06-diagnostico-sistemas-distribuidos) mostra como separar o tempo de espera entre serviços.

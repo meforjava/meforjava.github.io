@@ -6,14 +6,13 @@ category: "cloud-computing"
 author: "Tech Chain Editorial"
 image: "https://cdn.pixabay.com/photo/2018/09/26/09/24/board-3704096_1280.jpg"
 ---
-
 *Nota do editor (novembro de 2026): este artigo foi revisado desde sua publicação original em 2023. A data e a URL originais foram mantidas.*
 
-Uma fatura mensal de nuvem e o preço de compra de um servidor respondem a perguntas diferentes. A fatura registra um período de consumo, muitas vezes distribuído entre vários serviços. O preço de compra adquire uma capacidade que precisa de espaço, energia, operação e, no futuro, substituição. Declarar que um ambiente é mais barato com base apenas nesses dois números pode esconder os custos que determinam o resultado.
+Uma fatura de nuvem mostra quanto uma equipe consumiu naquele mês. A cotação de um servidor mostra quanto custa adquirir capacidade, antes de pagar por espaço, energia, operação e substituição. Colocar os dois valores lado a lado pode produzir uma resposta convincente para a pergunta errada.
 
-A pergunta útil é mais específica: **quanto custará entregar a mesma carga de trabalho, com o mesmo nível de serviço, diante de uma faixa plausível de demanda?** Tanto a nuvem pública quanto a infraestrutura operada internamente podem ser econômicas. Suas estruturas de custo são diferentes, assim como as responsabilidades de engenharia incluídas no preço.
+A comparação começa quando se define a mesma carga, o mesmo nível de serviço e o mesmo horizonte de tempo para ambos os ambientes. É preciso incluir picos, recuperação, tráfego de rede e trabalho humano. Só então “mais barato” passa a descrever uma alternativa de engenharia, em vez de uma diferença entre duas formas de cobrança.
 
-## Compare serviços equivalentes
+## Primeiro, defina o serviço que precisa continuar funcionando
 
 Comece pelo trabalho que o sistema precisa realizar: transações ou tarefas concluídas, dados armazenados, pico de demanda, latência, alcance geográfico e disponibilidade exigida. Depois, defina os objetivos de recuperação, o prazo de retenção dos backups, os controles de segurança e o horizonte de planejamento. Uma única máquina virtual na nuvem não equivale a um servidor físico se uma proposta inclui armazenamento replicado e failover e a outra não. Tampouco um banco de dados gerenciado equivale a um operado pela própria equipe sem considerar administração, atualizações, monitoramento e recuperação.
 
@@ -21,7 +20,7 @@ A comparação também deve distinguir infraestrutura como serviço, plataformas
 
 Para uma carga de trabalho existente, a demanda medida é um ponto de partida mais sólido do que a estimativa de um fornecedor. Registre o uso normal e de pico dos recursos, o crescimento do armazenamento, os fluxos de rede e os períodos em que a capacidade pode realmente ser desligada. Para uma carga nova, use cenários explícitos de demanda baixa, esperada e alta em vez de uma única previsão confiante. O nível de serviço exigido deve permanecer o mesmo em cada cenário.
 
-## A utilização muda as contas
+## O tempo ocioso pesa de maneiras diferentes
 
 A nuvem pública transforma grande parte das despesas de infraestrutura em cobranças por uso. Isso ajuda quando a demanda é incerta, uma carga de trabalho tem vida curta ou a capacidade precisa crescer rapidamente. Não significa que todo recurso deixe de custar quando a aplicação está ociosa. Uma [instância On-Demand do Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-on-demand-instances.html), por exemplo, é cobrada enquanto está em execução, mesmo que a CPU fique quase sem uso. Armazenamento, backups e outros serviços provisionados podem continuar gerando cobranças após o desligamento da capacidade de processamento.
 
@@ -29,7 +28,7 @@ Equipamentos próprios seguem outra curva. O custo de compra ou aluguel é assum
 
 Os preços de nuvem também seguem mais de uma curva. [Preços baseados em compromisso](https://docs.aws.amazon.com/wellarchitected/latest/framework/cost07.html) podem reduzir a tarifa para uso previsível, mas dimensionar o compromisso para um pico temporário pode deixar o comprador pagando por capacidade não utilizada. A modalidade On-Demand preserva flexibilidade por outra tarifa. Uma comparação honesta confronta uma configuração de nuvem otimizada com uma infraestrutura interna cuja utilização seja realista, em vez de comparar a opção de nuvem mais cara com um servidor presumido em plena capacidade.
 
-## Coloque todos os custos no mesmo escopo
+## A conta inclui rede, operação e recuperação
 
 O lado da nuvem inclui mais do que horas de processamento. Precifique a combinação real de máquinas virtuais ou serviços gerenciados, bancos de dados, camadas de armazenamento, snapshots, logs, monitoramento, suporte, licenças e caminhos de rede. O tráfego para usuários, entre regiões ou entre zonas de disponibilidade pode seguir regras de cobrança diferentes. As [orientações da AWS para modelar transferência de dados](https://docs.aws.amazon.com/wellarchitected/2022-03-31/framework/cost_data_transfer_modeling.html) recomendam mapear o movimento dos dados antes de calcular seu custo; uma única linha para “largura de banda” pode esconder a arquitetura que gera a conta.
 
@@ -45,4 +44,4 @@ Considere um serviço **hipotético** de processamento de pedidos, com uma carga
 
 Para cada desenho viável, calcule o custo total no mesmo horizonte e divida-o por uma unidade útil de trabalho, como pedidos concluídos dentro do nível de serviço exigido. As [orientações de custo da AWS](https://docs.aws.amazon.com/wellarchitected/latest/framework/cost02-bp02.html) fazem a mesma distinção entre gasto total e custo por resultado de negócio. Registre as premissas capazes de mudar a resposta: utilização, crescimento, vida útil do hardware, preço da energia, pessoal, transferência de dados e custo de atingir as metas de recuperação. Refaça o cálculo com demanda baixa, esperada e de pico. Um resultado que se inverte quando uma premissa plausível muda é uma conclusão condicional, não uma recomendação universal.
 
-A decisão entre nuvem e infraestrutura interna, portanto, depende de comparar serviços equivalentes e medir a demanda. A nuvem pode ser atraente para cargas variáveis ou incertas; a capacidade interna já disponível pode ser convincente para cargas previsíveis, desde que a organização consiga operá-la bem. A escolha mais defensável é aquela cujo custo integral e cujas responsabilidades em caso de falha continuam aceitáveis nas condições que a carga provavelmente enfrentará.
+A equipe pode defender a nuvem quando a demanda incerta torna valiosa a capacidade de crescer e reduzir recursos. Pode defender infraestrutura interna para uma carga previsível e bem utilizada, se dispõe de operação e recuperação compatíveis com o serviço exigido. Em ambos os casos, a conclusão deve sobreviver a cenários plausíveis de demanda e mostrar quem pagará — e quem responderá — quando algo falhar.

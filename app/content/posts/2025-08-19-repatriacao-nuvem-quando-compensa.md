@@ -7,11 +7,11 @@ author: "Tech Chain Editorial"
 image: "/images/cloud-repatriation.jpeg"
 ---
 
-Em 2024, a empresa de software 37signals disse que sua conta anual de nuvem havia caído de um patamar anterior de US$ 3,2 milhões para US$ 1,3 milhão depois de transferir sete aplicações, incluindo o HEY, da AWS para servidores próprios. Informou também ter gasto cerca de US$ 700 mil em hardware novo. A ressalva importa tanto quanto o número principal: a empresa já contava com racks em data centers, capacidade elétrica e uma equipe de operações. Os valores vêm do [relato da própria 37signals](https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd), e a diferença entre duas faturas de nuvem não equivale, por si só, a uma comparação independente e auditada dos custos operacionais totais.
+Após mover sete aplicações da AWS para servidores próprios, a 37signals [relatou em 2024](https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd) que sua conta anual de nuvem havia caído de US$ 3,2 milhões para US$ 1,3 milhão. A empresa informou cerca de US$ 700 mil em hardware novo. Já dispunha, porém, de racks, capacidade elétrica e equipe de operações. A diferença entre duas faturas de nuvem não é uma comparação independente dos custos totais das duas arquiteturas.
 
-O caso aponta para uma pergunta sobre a carga de trabalho: **em quais condições uma carga específica funciona melhor, ou custa menos ao longo de sua vida útil, em uma infraestrutura controlada por seu operador?** Repatriar da nuvem significa transferir uma carga de trabalho existente na nuvem pública, ou seus dados, para uma infraestrutura própria, alugada ou operada privadamente. A mudança pode ser seletiva; uma organização pode transferir o banco de dados e manter outros serviços na nuvem pública. Essa escolha cria uma nova arquitetura a ser operada, não apenas uma mudança de endereço.
+O caso é útil porque mostra quanto a infraestrutura já disponível muda a conta. Repatriar uma carga da nuvem pública para um ambiente próprio, alugado ou operado privadamente pode ser uma escolha seletiva: mover o banco e manter a aplicação na nuvem, por exemplo. Essa decisão cria uma nova arquitetura para medir e operar, não apenas outro endereço para o servidor.
 
-## A justificativa econômica depende da utilização
+## Capacidade ocupada muda a comparação
 
 A nuvem pública transforma grande parte do gasto com infraestrutura em uma conta variável. Isso é valioso quando a demanda é incerta, a capacidade precisa estar disponível rapidamente ou o uso oscila muito. Um data center compromete o operador com determinada capacidade antes de a demanda aparecer. Se um serviço a utiliza de modo constante, o investimento fixo pode ser diluído por um grande volume de trabalho; se a utilização é baixa, servidores ociosos continuam consumindo dinheiro e atenção.
 
@@ -21,7 +21,7 @@ Vale otimizar também a base de custos da nuvem. Instâncias subutilizadas, cama
 
 A 37signals ilustra tanto a oportunidade quanto o limite da comparação. A redução informada nas despesas de nuvem veio após uma mudança para hardware que cabia nos limites de racks e energia já disponíveis, e a empresa disse não ter aumentado sua equipe de operações. Uma empresa que precise criar essas capacidades do zero enfrentará outra curva de custos. O tráfego de migração feito uma única vez também pode ter preço diferente da saída de dados comum: a [AWS anunciou, em março de 2024, uma isenção para transferências de migração elegíveis](https://aws.amazon.com/blogs/aws/free-data-transfer-out-to-internet-when-moving-out-of-aws/). Os termos de qualquer isenção precisam ser verificados para a mudança específica. O tráfego contínuo entre um serviço mantido na nuvem e um sistema repatriado constitui outro custo, potencialmente recorrente.
 
-## O limite da carga de trabalho pode importar mais que o servidor
+## As dependências definem o que pode ser movido
 
 A latência depende de onde estão usuários, dados e sistemas relacionados, além da quantidade e da duração das chamadas entre eles. Aproximar uma aplicação de um controlador industrial ou de um grande conjunto de dados local pode eliminar um salto de rede caro. Afastar seu banco de dados dos servidores de aplicação que permanecem na nuvem pode acrescentar um salto a cada requisição. Uma região de nuvem próxima talvez atenda os usuários finais melhor do que um data center corporativo distante.
 
@@ -43,4 +43,4 @@ Para uma mudança proposta, estabeleça uma base de custo por unidade útil de t
 
 A repatriação é mais convincente quando um operador consegue transformar demanda previsível e capacidade operacional existente em uma vantagem duradoura. O caso da 37signals mostra como a capacidade já disponível em data centers pode mudar a economia; outras organizações precisam estabelecer sua própria base de comparação. Um servidor mais barato só é uma evidência útil se, após a mudança, a carga de trabalho continuar atendendo às exigências de desempenho, segurança e recuperação.
 
-Para uma comparação de custos mais ampla, consulte [Nuvem pública ou infraestrutura interna: os fatores de custo](/posts/2023-07-20-public-cloud-vs-internal-infrastructure-cost-comparison).
+Uma [comparação mais ampla dos custos de nuvem e infraestrutura interna](/posts/2023-07-20-custos-nuvem-publica-infraestrutura-interna) ajuda a estabelecer a base antes de calcular a migração.

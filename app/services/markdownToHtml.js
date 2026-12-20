@@ -19,7 +19,7 @@ export default async function markdownToHtml(markdown) {
   const usedIds = new Map();
   const result = await remark()
     .use(remarkGfm)
-    .use(remarkMath)
+    .use(remarkMath, { singleDollarTextMath: false })
     .use(() => tree => {
       for (const node of tree.children) {
         if (node.type === 'heading' && node.depth >= 2 && node.depth <= 3) {

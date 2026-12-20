@@ -1,16 +1,18 @@
-# TechChain Editorial Standards v1.0
+# TechChain Editorial Standards v2.0
 
-**Adopted as an editorial target:** 2026-11-25. **Operational status:** the earlier 80-article audit and backlog have been retired. The review, disclosure, correction and research workflows below are proposed gates for future work. TechChain does not currently claim independent peer review, IEEE or ACM affiliation, DOI registration or an editorial board.
+**Editorial policy in force:** 2026-12-20. The earlier 80-article audit and backlog have been retired. The review, disclosure, correction and research workflows below are proposed gates for future work. TechChain does not currently claim independent peer review, IEEE or ACM affiliation, DOI registration or an editorial board.
 
 ## 1. Mission and scope
 
 TechChain publishes original, useful analysis of computing and engineering decisions. Depth, evidence and intellectual honesty matter more than volume or topical novelty. The core domains are software engineering, software architecture, distributed systems, computing infrastructure, artificial intelligence, cybersecurity and engineering practice. Work outside them needs a clear computing contribution.
 
-The editorial quality benchmarks are IEEE Software, IEEE Computer, IEEE Spectrum, ACM Queue and Communications of the ACM. This is an independent publication; those organizations do not endorse or certify TechChain.
+The editorial aim is engineering journalism for experienced practitioners: lead with a real problem, explain mechanisms and evidence, and make architectural choices and their costs legible. InfoQ offers a useful example of practitioner-focused clarity; IEEE Software, IEEE Computer, IEEE Spectrum, ACM Queue and Communications of the ACM remain useful references for technical depth. TechChain has its own voice and independent editorial judgment; none of these organizations endorses or certifies it. Apply the [Editorial Writing Guide](EDITORIAL_WRITING_GUIDE.md) alongside these standards.
 
 ## 2. Publication formats
 
 The target formats are `TECHNICAL_ARTICLE`, `CASE_STUDY`, `RESEARCH_ARTICLE`, `EXPERIMENTAL_STUDY`, `TECHNICAL_SURVEY`, `ENGINEERING_PERSPECTIVE`, `TECHNICAL_NOTE`, `EXPERIENCE_REPORT`, `TUTORIAL`, `INTERVIEW` and `EDITORIAL`. These labels describe editorial intent, not completed review or a publication credential. An editor selects the shortest format that can carry the contribution.
+
+The requirements below define the evidence each format needs, not a mandatory sequence of headings or a paper-style presentation.
 
 - A **technical article** defines an engineering problem, alternatives, mechanisms, trade-offs and limitations.
 - A **case study** or **experience report** requires authentic, author-verifiable implementation or professional evidence. Hypothetical examples remain hypothetical.
@@ -35,11 +37,13 @@ Name real authors who made substantive intellectual contributions and approve th
 
 Every substantial technical claim must be reproducible from a cited specification, official documentation, primary paper, authentic engineering record or demonstrated artifact. Pin versions, configuration, environment and dates for behavior that changes. A benchmark must specify workload, hardware, software, baseline, repetitions and uncertainty. Distinguish an illustrative calculation from an observed metric. Label hypotheses, assumptions and opinions. Seek a disconfirming example for broad claims. If a claim cannot be verified, narrow or remove it; do not give it a decorative citation.
 
-## 6. Sources and bibliographic practice
+## 6. Sources and references
 
-Prefer peer-reviewed research, official standards and specifications, RFCs, original papers, official technical documentation, primary experimental evidence and authoritative engineering accounts. Secondary commentary can add context but does not replace an available primary source. Record author or institution, title, publication date or version, persistent URL and access date when a page is mutable. Check that each link supports the exact claim. Avoid citation inflation and source laundering.
+Prefer official documentation, RFCs, specifications, original research, primary experimental evidence and authoritative firsthand engineering accounts. Peer-reviewed work is valuable when the claim requires it. Secondary commentary can add context but does not replace an available primary source. Record author or institution, title, publication date or version, persistent URL and access date when a page is mutable. Check that each link supports the exact claim. Avoid citation inflation and source laundering.
 
-Use numbered in-text references such as `[1]` where a structured reference list helps an in-depth technical article. The list follows order of first citation and identifies the version consulted. For shorter web-native notes, descriptive inline links are acceptable if the source and supported claim remain unambiguous. Do not fabricate a DOI, ISSN, page range or publication venue. The [IEEE Editorial Style Manual](https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-the-text-of-your-article/ieee-editorial-style-manual/) and [IEEE Reference Guide](https://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/IEEE_Reference_Guide.pdf) inform style, without making TechChain an IEEE publication.
+All article formats use descriptive, contextual hyperlinks at the claim they support. No article ends with an academic bibliography or uses numeric academic citations such as `[1]`, `[2]` or `[3]`. This also applies to experimental studies, research articles and systematic surveys: link datasets, code, experiments, original papers and reproduction material in the body where their relevance is explained. Do not replace a bibliography with an artificial “Sources” section. Link labels should name the document, mechanism or evidence, rather than say only “source” or “here.” Repeat a link when readers need the evidence again in a distant section; omit links that add no evidentiary value. A versioned URL is preferable for behavior that may change.
+
+Never remove relevant evidence merely to improve flow. If a source cannot be presented gracefully, rewrite the sentence or split the paragraph without weakening its support. Experimental studies still require a traceable method, data, limitations and reproduction conditions. Do not fabricate a DOI, ISSN, page range or publication venue.
 
 ## 7. Research integrity and ethics
 
