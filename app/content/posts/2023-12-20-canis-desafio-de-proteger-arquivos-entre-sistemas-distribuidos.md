@@ -4,6 +4,7 @@ date: "2023-12-20"
 excerpt: "Criado a partir de uma pesquisa independente sobre segurança de dados, o CANIS separa a criptografia de arquivos do gerenciamento de chaves. Entenda como a arquitetura funciona, por que ela surgiu e quais cuidados exige."
 category: "security"
 author: "Tech Chain Editorial"
+image: "https://cdn.pixabay.com/photo/2022/10/09/15/41/chess-7509509_1280.jpg"
 draft: false
 ---
 

@@ -8,8 +8,6 @@ image: "https://cdn.pixabay.com/photo/2022/10/09/15/41/chess-7509509_1280.jpg"
 draft: false
 ---
 
-*Atualização posterior: o backdoor do xz foi divulgado em 29 de março de 2024, após a publicação original deste artigo em 16 de março de 2024.*
-
 Em março de 2024, as versões 5.6.0 e 5.6.1 do xz/liblzma levaram um backdoor ao processo de distribuição de uma biblioteca amplamente usada. O [aviso da Red Hat](https://access.redhat.com/security/cve/cve-2024-3094) descreve como um objeto malicioso, escondido em um arquivo de teste, era extraído durante o build e alterava o resultado. Um engenheiro podia examinar o repositório e ainda assim precisava saber qual artefato havia sido gerado e implantado. Código-fonte, pacote de lançamento e binário em execução não são a mesma evidência.
 
 O episódio do xz obriga a equipe a olhar além do repositório. Ao usar um projeto externo, ela precisa saber que versão e artefato estão em produção, acompanhar alertas, testar atualizações e ter um caminho de migração. Poder inspecionar o código ajuda quando alguém efetivamente examina a versão usada pelo serviço.
