@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 const principles = [
-  ['Sobre a Tech Chain', 'A Tech Chain é uma publicação técnica independente sobre computação, engenharia de software e tecnologia aplicada. Valorizamos a profundidade, as evidências e as ideias de engenharia que resistem ao tempo.'],
+  ['Sobre a Tech Chain', 'A Tech Chain é uma publicação técnica independente sobre computação, engenharia de software e tecnologia aplicada. Não dependemos de publicidade ou propaganda. Seguimos a filosofia do código aberto ao compartilhar conhecimento, tornar as fontes verificáveis e acolher contribuições e correções, respeitando as licenças de cada obra. Valorizamos a profundidade, as evidências e as ideias de engenharia que resistem ao tempo.'],
   ['Abordagem editorial', 'Publicamos menos textos, com mais cuidado: cada um deve definir uma questão técnica real, examinar alternativas e limites e mostrar a origem das evidências. Essa é uma meta editorial, não uma afirmação de que todos os artigos do acervo já a cumprem.'],
   ['Autoria e atribuição', 'Toda publicação deve informar seu autor e a data original de publicação. Contribuições, entrevistas, opiniões e eventuais relações comerciais devem ser identificadas com clareza quando aplicável.'],
   ['Fontes e verificação', 'Afirmações técnicas devem ser sustentadas por fontes primárias ou evidências reproduzíveis. Exemplos hipotéticos são identificados como tais; estudos de caso reais exigem registros verificáveis da implementação.'],

@@ -30,7 +30,7 @@ export default function PostList({ posts, searchable = false }) {
     <div className="archive-list">
       {visiblePosts.map(post => <article className="archive-row" key={post.slug}>
         <time dateTime={post.date}>{displayDate(post.date)}</time>
-        <div><span className="eyebrow"><Link href={`/categories/${post.category}`}>{categoryLabel(post.category)}</Link>{post.type === 'profile' ? ' / Perfil' : ''}</span><h2><Link href={`/posts/${post.slug}`}>{post.title}</Link></h2>{(post.abstract || post.excerpt) && <p>{plainExcerpt(post.abstract || post.excerpt)}</p>}<div className="archive-byline">{byline(post)}</div><PublicationActions post={post} paper /></div>
+        <div><span className="eyebrow"><Link href={`/categories/${post.category}`}>{categoryLabel(post.category)}</Link>{post.type === 'profile' ? (post.profile_format === 'interview' ? ' / Entrevista' : ' / Perfil') : ''}</span><h2><Link href={`/posts/${post.slug}`}>{post.title}</Link></h2>{(post.abstract || post.excerpt) && <p>{plainExcerpt(post.abstract || post.excerpt)}</p>}<div className="archive-byline">{byline(post)}</div><PublicationActions post={post} paper /></div>
         <Link href={`/posts/${post.slug}`} className="archive-arrow" aria-label={`Ler ${post.title}`}>↗</Link>
       </article>)}
       {visiblePosts.length === 0 && <p className="archive-empty">Nenhum artigo encontrado. Tente outra busca ou categoria.</p>}

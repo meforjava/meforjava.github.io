@@ -51,7 +51,7 @@ No invented experiment, participant, dataset, performance result, deployment out
 
 ## 8. Editorial independence and AI tools
 
-Editorial judgments are independent of advertising, sponsorship, vendor access and personal relationships. A sponsor cannot buy a conclusion or bypass technical review. Disclose material commercial ties on the article.
+TechChain does not depend on advertising or promotional income. Its open-source philosophy favors sharing knowledge, inspectable sources, contributions and corrections while respecting each work's license. Editorial judgments are independent of advertising, sponsorship, vendor access and personal relationships. A sponsor cannot buy a conclusion or bypass technical review. Disclose material commercial ties on the article.
 
 Authors may use AI tools for drafting, coding or analysis only with human verification of every claim, citation and artifact. Disclose substantive AI use that affected research design, data selection, experiments, analysis, or published argument; name the tool and the role it played. An AI system cannot be an author or reviewer. Do not place confidential source material or participant data into a tool without authorization. Preserve prompts and outputs when they materially affect reproducibility.
 
