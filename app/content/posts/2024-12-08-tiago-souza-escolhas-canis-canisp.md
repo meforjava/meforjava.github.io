@@ -16,8 +16,6 @@ draft: false
 
 Tiago Souza começou a desenvolver o [CANIS](https://github.com/metiago/canis) depois de pesquisar como proteger arquivos compartilhados entre aplicações. Seu trabalho passou da criptografia dos arquivos à organização das operações de chaves e da comunicação entre os sistemas. O [artigo anterior do Tech Chain sobre o projeto](/posts/2023-12-20-canis-desafio-de-proteger-arquivos-entre-sistemas-distribuídos) examina o funcionamento documentado e seus limites operacionais. Nesta entrevista, Souza relata as motivações e escolhas que orientaram o desenvolvimento.
 
-Esta entrevista foi editada pela equipe editorial do Tech Chain em 8 de dezembro de 2024. As respostas foram condensadas para leitura e descrevem a experiência e a avaliação de Tiago Souza sobre o projeto; relatos de adoção por terceiros não foram verificados de forma independente.
-
 ## O problema que deu origem ao projeto
 
 **Tech Chain Editorial: Como surgiu a ideia de desenvolver o CANIS e qual problema tecnológico você buscava solucionar?**
