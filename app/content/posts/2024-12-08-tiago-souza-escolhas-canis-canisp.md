@@ -1,7 +1,7 @@
 ---
 title: "Tiago Souza explica as escolhas por trás do CANIS e do CANISP"
 date: "2024-12-08"
-excerpt: "O criador do CANIS conta por que começou o projeto, escolheu Java e desenvolveu um protocolo para integrar sistemas que trocam arquivos criptografados."
+excerpt: "O criador do CANIS conta por que começou o projeto, escolheu a tecnologia Java e desenvolveu um protocolo para integrar sistemas que trocam arquivos criptografados."
 category: "security"
 type: "profile"
 profile_format: "interview"
@@ -10,8 +10,6 @@ professional_headline: "Criador do projeto CANIS, voltado ao gerenciamento de ch
 author: "Tech Chain Editorial"
 draft: false
 ---
-
-<!-- Registro editorial: o PDF em new-article é a entrevista original; Tiago autorizou a publicação; a equipe editorial do Tech Chain editou a entrevista em 2024-12-08 e responde pela assinatura. A adaptação para o site foi feita em 2026-12-20. -->
 
 Tiago Souza começou a desenvolver o [CANIS](https://github.com/metiago/canis) depois de pesquisar como proteger arquivos compartilhados entre aplicações. Seu trabalho passou da criptografia dos arquivos à organização das operações de chaves e da comunicação entre os sistemas. O [artigo anterior do Tech Chain sobre o projeto](/posts/2023-12-20-canis-desafio-de-proteger-arquivos-entre-sistemas-distribuídos) examina o funcionamento documentado e seus limites operacionais. Nesta entrevista, Souza relata as motivações e escolhas que orientaram o desenvolvimento.
 
