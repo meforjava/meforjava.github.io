@@ -1,7 +1,6 @@
 ---
 title: "Manter software de código aberto é uma responsabilidade de engenharia"
 date: "2024-03-16"
-updated: "2026-11-24"
 excerpt: "Ter acesso ao código-fonte não garante que uma dependência seja mantida ou confiável. O backdoor do xz, divulgado após a publicação original deste artigo, mostra por que as equipes precisam examinar os artefatos de lançamento, quem controla o projeto, como chegam as atualizações e o custo de reagir quando algo dá errado."
 category: "engineering"
 author: "Tech Chain Editorial"

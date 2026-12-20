@@ -1,7 +1,6 @@
 ---
 title: "Por que sistemas distribuídos continuam difíceis de diagnosticar"
 date: "2023-11-06"
-updated: "2026-12-02"
 excerpt: "Uma requisição lenta pode apontar para vários serviços que parecem saudáveis. A dificuldade é reconstruir o caminho causal a partir de medições que cobrem limites, relógios e conjuntos de requisições diferentes."
 category: "engineering"
 author: "Tech Chain Editorial"

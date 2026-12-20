@@ -1,7 +1,6 @@
 ---
 title: "Tiago Souza explica as escolhas por trás do CANIS e do CANISP"
 date: "2024-12-08"
-updated: "2026-12-20"
 excerpt: "O criador do CANIS conta por que começou o projeto, escolheu Java e desenvolveu um protocolo para integrar sistemas que trocam arquivos criptografados."
 category: "security"
 type: "profile"

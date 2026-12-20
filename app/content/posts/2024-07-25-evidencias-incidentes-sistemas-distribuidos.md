@@ -1,7 +1,6 @@
 ---
 title: "As evidências que faltam em incidentes de sistemas distribuídos"
 date: "2024-07-25"
-updated: "2026-12-02"
 excerpt: "Quando o trabalho passa por uma fila, um produtor rápido e um worker rápido podem coexistir com uma requisição lenta para o cliente. Encontrar o atraso exige medições da passagem entre eles, não apenas das extremidades."
 category: "engineering"
 author: "Tech Chain Editorial"
