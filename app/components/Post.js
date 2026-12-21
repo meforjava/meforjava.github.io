@@ -20,7 +20,7 @@ function AuthorLine({ post, formatLabel }) {
 export default function Post({ post, content, headings, adjacent = {} }) {
   const doi = post.doi?.replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '');
   const isProfile = post.type === 'profile';
-  const formatLabel = isProfile ? (post.profile_format === 'interview' ? 'Entrevista' : 'Perfil profissional') : post.type === 'whitepaper' ? 'Documento técnico' : post.type === 'research-note' ? 'Nota de pesquisa' : 'Artigo técnico';
+  const formatLabel = isProfile ? (post.profile_format === 'interview' ? 'Entrevista técnica' : 'Perfil profissional') : post.type === 'whitepaper' ? 'Documento técnico' : post.type === 'research-note' ? 'Nota de pesquisa' : 'Artigo técnico';
   return <div className="container article-container"><article className={`editorial-article ${isProfile ? 'professional-profile' : ''}`}>
     <header className="article-heading">
       <div className="breadcrumbs"><Link href="/">Início</Link> / <Link href="/articles">Artigos</Link> / <Link href={`/categories/${post.category}`}>{categoryLabel(post.category)}</Link></div>
