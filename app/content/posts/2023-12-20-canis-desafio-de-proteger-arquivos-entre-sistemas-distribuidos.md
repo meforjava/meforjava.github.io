@@ -1,12 +1,12 @@
 ---
 title: "CANIS: o desafio de proteger arquivos entre sistemas distribuídos"
 date: "2023-12-20"
-excerpt: "Criado a partir de uma pesquisa independente sobre segurança de dados, o CANIS separa a criptografia de arquivos do gerenciamento de chaves. Entenda como a arquitetura funciona, por que ela surgiu e quais cuidados exige."
+excerpt: "Fruto de uma pesquisa independente em segurança de dados, o CANIS desacopla a criptografia de arquivos do gerenciamento de chaves. Descubra como essa arquitetura funciona, o que motivou sua criação e os cuidados necessários ao utilizá-la."
 category: "security"
 type: "profile"
 profile_format: "interview"
 professional_name: "Tiago Souza"
-professional_headline: "Criador do projeto CANIS, voltado ao gerenciamento de chaves para a troca de arquivos criptografados."
+professional_headline: "Criador do CANIS, projeto dedicado ao gerenciamento de chaves para a troca segura de arquivos criptografados."
 author: "Tech Chain Editorial"
 image: "https://cdn.pixabay.com/photo/2022/10/09/15/41/chess-7509509_1280.jpg"
 draft: false
