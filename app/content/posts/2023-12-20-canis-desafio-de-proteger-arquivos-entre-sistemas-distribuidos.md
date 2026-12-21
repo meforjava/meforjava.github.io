@@ -5,6 +5,8 @@ excerpt: "Criado a partir de uma pesquisa independente sobre segurança de dados
 category: "security"
 type: "profile"
 profile_format: "interview"
+professional_name: "Tiago Souza"
+professional_headline: "Criador do projeto CANIS, voltado ao gerenciamento de chaves para a troca de arquivos criptografados."
 author: "Tech Chain Editorial"
 image: "https://cdn.pixabay.com/photo/2022/10/09/15/41/chess-7509509_1280.jpg"
 draft: false
